@@ -1,0 +1,29 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.porsukbaskan.padel'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.porsukbaskan.padel'
+        minSdk 24
+        targetSdk 34
+        versionCode (System.getenv('VERSION_CODE') ?: '1').toInteger()
+        versionName '1.' + (System.getenv('VERSION_CODE') ?: '1')
+    }
+    signingConfigs {
+        release {
+            storeFile file('porsuk.keystore')
+            storePassword 'porsukpadel'
+            keyAlias 'porsuk'
+            keyPassword 'porsukpadel'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    sourceSets { main { assets.srcDirs = ['../../app-assets'] } }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.11.0' }
