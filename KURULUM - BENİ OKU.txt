@@ -1,0 +1,63 @@
+PORSUK BAŞKAN PADEL LİGİ - KURULUM
+==================================
+
+Bu klasör oyunun tamamıdır. İnternet gerekmez, ek program gerekmez.
+Oyun şifrelidir. Açılışta şifre sorulur.
+Oyun Türkçe ve İngilizce oynanabilir (ana menüde 🌐 düğmesi).
+
+---------------------------------------------------------------
+1) BİLGİSAYARDA OYNAMAK (Windows, Mac, Linux)
+---------------------------------------------------------------
+1. İndirdiğin ZIP dosyasına sağ tıkla, "Tümünü ayıkla" (Mac'te çift tıkla) de.
+2. Açılan klasörde "index.html" dosyasına çift tıkla.
+3. Oyun tarayıcıda (Chrome, Edge, Safari, Firefox) açılır. Hepsi bu.
+
+İpucu: Masaüstüne kısayol için index.html'e sağ tıkla > "Kısayol oluştur"
+(Mac'te: Option + Cmd ile masaüstüne sürükle).
+Kariyer kaydın bu bilgisayardaki tarayıcıda saklanır.
+
+---------------------------------------------------------------
+2) TELEFONA UYGULAMA OLARAK KURMAK (iPhone ve Android)
+---------------------------------------------------------------
+Telefonlar, bir dosyayı doğrudan uygulama olarak kuramaz. Önce klasörü
+ücretsiz bir web adresine koyman gerekir (bir kez, 1-2 dakika):
+
+  A. Bilgisayarda https://app.netlify.com/drop adresini aç
+     (ücretsiz hesap ister).
+  B. ZIP'ten çıkan "Porsuk-Baskan-Padel-Ligi" klasörünü sayfaya sürükle bırak.
+  C. Sana bir adres verir (ör. https://...netlify.app). Bu adresi telefona gönder.
+
+  Alternatif: GitHub Pages, Cloudflare Pages veya kendi web siten.
+  Klasördeki dosyaları olduğu gibi yüklemen yeterli.
+
+Sonra telefonda o adresi aç:
+
+  iPhone (Safari):  Paylaş düğmesi (□↑) > "Ana Ekrana Ekle" > Ekle
+  Android (Chrome): Sağ üstteki ⋮ menü > "Uygulamayı yükle"
+                    (ya da "Ana ekrana ekle")
+
+Ana ekranda Porsuk Başkan simgesi çıkar. Tam ekran, yatay açılır.
+İlk açılıştan sonra İNTERNETSİZ de çalışır.
+
+Aynı adres bilgisayarda da açılırsa Chrome/Edge adres çubuğundaki
+"Yükle" simgesiyle bilgisayara da ayrı bir uygulama olarak kurulur.
+
+---------------------------------------------------------------
+NOTLAR
+---------------------------------------------------------------
+- Telefonu yan çevirerek oyna. İlk dokunuşta ses açılır.
+- Oyunu güncellersen yeni klasörü aynı adrese tekrar yükle.
+- Klasördeki dosyalar:
+    index.html            oyunun kendisi
+    manifest.webmanifest  uygulama adı, simgesi, yatay ekran ayarı
+    sw.js                 internetsiz çalışmayı sağlar
+    icons/                uygulama simgeleri
+- Yazı tipleri: Anton ve Roboto (SIL Open Font License), oyunun içine gömülü.
+
+
+ENGLISH (short)
+---------------
+Computer: unzip, double-click index.html.
+Phone: upload the folder to a free host (e.g. app.netlify.com/drop),
+open the link on the phone, then "Add to Home Screen" (iPhone, Safari share
+menu) or "Install app" (Android, Chrome menu). Works offline afterwards.
