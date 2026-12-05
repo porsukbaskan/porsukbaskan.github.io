@@ -2,7 +2,7 @@ name: Android uygulaması
 on:
   push:
     branches: [main]
-    paths-ignore: ['ios/**', '.github/workflows/ios.yml']
+    paths-ignore: ['ios/**', '.github/workflows/ios*.yml', 'gizlilik.html', 'destek.html']
   workflow_dispatch:
 permissions:
   contents: write
