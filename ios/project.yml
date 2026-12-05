@@ -1,0 +1,27 @@
+name: PorsukPadel
+options:
+  bundleIdPrefix: com.porsukbaskan
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  PorsukPadel:
+    type: application
+    platform: iOS
+    sources:
+      - path: PorsukPadel
+      - path: Game
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.porsukbaskan.padel
+        PRODUCT_NAME: PorsukPadel
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: PorsukPadel/Info.plist
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""

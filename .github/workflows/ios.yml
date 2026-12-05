@@ -1,0 +1,33 @@
+name: iOS uygulaması
+on:
+  push:
+    branches: [main]
+    paths: ['ios/**', 'index.html', '.github/workflows/ios.yml']
+  workflow_dispatch:
+jobs:
+  ios:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Oyunu uygulamaya koy
+        env: { GAME_PASSWORD: '${{ secrets.GAME_PASSWORD }}' }
+        run: |
+          mkdir -p ios/Game
+          if [ -n "$GAME_PASSWORD" ]; then
+            python3 -m pip install --quiet --break-system-packages cryptography || python3 -m pip install --quiet cryptography
+            python3 ios/decrypt.py index.html ios/Game/index.html "$GAME_PASSWORD"
+          else
+            echo "GAME_PASSWORD yok: derleme denemesi şifreli sayfa ile yapılıyor"
+            cp index.html ios/Game/index.html
+          fi
+      - name: Xcode projesini oluştur
+        run: brew install xcodegen && cd ios && xcodegen generate
+      - name: Derle (imzasız, kontrol amaçlı)
+        run: |
+          cd ios
+          xcodebuild -project PorsukPadel.xcodeproj -scheme PorsukPadel -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build | tail -20
+      - name: Projeyi paketle
+        run: cd ios && rm -rf Game build && zip -qr ../PorsukPadel-Xcode.zip . -x 'decrypt.py'
+      - uses: actions/upload-artifact@v4
+        with: { name: PorsukPadel-Xcode, path: PorsukPadel-Xcode.zip }
