@@ -20,10 +20,26 @@ jobs:
           mkdir -p app-assets/icons
           cp index.html manifest.webmanifest app-assets/
           cp icons/*.png app-assets/icons/
+      - name: İmza anahtarını hazırla
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 veya ANDROID_KEYSTORE_PASSWORD eksik. Settings > Secrets and variables > Actions kısmına ekleyin."
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/porsuk.keystore"
       - name: APK derle
         working-directory: android
-        env: { VERSION_CODE: '${{ github.run_number }}' }
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          KEYSTORE_FILE: ${{ runner.temp }}/porsuk.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: gradle --no-daemon assembleRelease
+      - name: İmza anahtarını sil
+        if: always()
+        run: rm -f "$RUNNER_TEMP/porsuk.keystore"
       - name: Dosyayı adlandır
         run: cp android/app/build/outputs/apk/release/app-release.apk PorsukPadel.apk
       - uses: softprops/action-gh-release@v2

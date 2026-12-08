@@ -11,10 +11,11 @@ android {
     }
     signingConfigs {
         release {
-            storeFile file('porsuk.keystore')
-            storePassword 'porsukpadel'
+            // İmza anahtarı depoda tutulmaz. GitHub Secrets'tan ortam değişkeni olarak gelir.
+            storeFile file(System.getenv('KEYSTORE_FILE') ?: 'porsuk.keystore')
+            storePassword System.getenv('KEYSTORE_PASSWORD')
             keyAlias 'porsuk'
-            keyPassword 'porsukpadel'
+            keyPassword System.getenv('KEYSTORE_PASSWORD')
         }
     }
     buildTypes {
