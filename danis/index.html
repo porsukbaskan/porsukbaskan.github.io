@@ -169,6 +169,7 @@ body.ciddi-mod .dukkan,body.riskli .dukkan-kart{display:none!important}
 .ozel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sessiz .ses-ayar,.sessiz #sesDugme{display:none!important}
 .canli{display:inline-block;margin:4px 0 0 2px;font-size:11px;font-weight:800;letter-spacing:.04em;color:#82b441}
+.yzhata{color:var(--soft);font-weight:600;letter-spacing:0}
 .bildiri{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:#14101cf0;color:#fff;border-radius:30px;padding:9px 18px;font-size:14px;z-index:9;width:max-content;max-width:90%;text-align:center}
 </style>
 </head>
@@ -951,6 +952,7 @@ function tamamla(t, m) {
   m.balon.textContent = t.a;
   const dalga = el("div", "dalga"); dalga.innerHTML = "<i></i><i></i><i></i><i></i>"; m.balon.append(dalga);
   if (t.yz && !m.bot.querySelector(".canli")) m.balon.after(el("span", "canli", "canlı"));
+  if (t.yzHata && !m.bot.querySelector(".canli")) m.balon.after(el("span", "canli yzhata", "hazır cevap · canlı bağlantı hatası: " + t.yzHata));
   const ekstra = t.sosyal === "fal" || t.sosyal === "foto" ? [["kamera", "Fotoğraf seç", () => fotoSec(t.sosyal === "fal" ? "fal" : "gorsel")]] : [];
   m.govde.append(eylemler(t, m.bot, ekstra));
   document.body.classList.toggle("ciddi-mod", sohbet.some(x => x.serious));
@@ -1038,8 +1040,8 @@ async function isleYz(q, yedek) {
     if (!a) throw 0;
     t = { q, a, konu: yedek.konu || "genel", yz: true };
   } catch (e) {
-    t = yedek;
     const kod = e?.code || e?.message || (kontrol.signal.aborted ? "zaman aşımı" : "?");
+    t = { ...yedek, yzHata: String(kod).slice(0, 60) };
     if (e?.code === "not_granted") { claudeSample = null; durumGuncelle(); }
     bildir(`Canlı Başkan'a ulaşılamadı (${String(kod).slice(0, 40)}), hazır cevap verdim`, 6000);
   }
