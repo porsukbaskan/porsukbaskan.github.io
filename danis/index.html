@@ -822,7 +822,7 @@ function satirla(g, metin, en) {
   }
   out.push(s); return out;
 }
-const SITE = "porsukbaskan.github.io/danis";
+const SITE = "porsukbaskan.github.io/danis", HESAP = "@porsukbaskan";
 async function kartCiz(t, hikaye = false) {
   await Promise.all([document.fonts.load('60px "Alfa Slab One"'), document.fonts.load('600 40px "Figtree"'), document.fonts.load('800 40px "Figtree"')]).catch(() => {});
   const img = new Image(); img.src = $("karakter").src; await img.decode();
@@ -854,16 +854,16 @@ async function kartCiz(t, hikaye = false) {
   if (hikaye) {
     g.fillStyle = "#82b441"; kutu(190, 1680, 700, 84, [42, 42, 42, 42]);
     g.fillStyle = "#fff"; g.font = '800 36px "Figtree", sans-serif'; g.fillText("Sen de sor: " + SITE, 540, 1723);
-    g.fillStyle = "#ffdc80"; g.font = '600 30px "Figtree", sans-serif'; g.fillText("#BaşkanaDanış  •  #PorsukBaşkan", 540, 1800);
+    g.fillStyle = "#ffdc80"; g.font = '600 30px "Figtree", sans-serif'; g.fillText(HESAP + "  •  #BaşkanaDanış", 540, 1800);
   } else {
     g.fillStyle = "#82b441"; g.font = '38px "Alfa Slab One", serif'; g.fillText("Başkan'a Danış  •  " + SITE, 540, 1268);
-    g.fillStyle = "#ffdc80"; g.font = '600 30px "Figtree", sans-serif'; g.fillText("#BaşkanaDanış  •  Başkanın ürünleri: shopier.com/porsukbaskan", 540, 1315);
+    g.fillStyle = "#ffdc80"; g.font = '600 30px "Figtree", sans-serif'; g.fillText(HESAP + "  •  #BaşkanaDanış  •  shopier.com/porsukbaskan", 540, 1315);
   }
   return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error("kart")), "image/png"));
 }
 const aciklama = t => {
   const a = (t.kart || t.a).length > 220 ? (t.kart || t.a).slice(0, 217) + "..." : (t.kart || t.a);
-  return `Başkan'a sordum: "${t.q}"\nCevabı: ${a}\n\nSen de derdini sor 👉 ${SITE}\n#BaşkanaDanış #PorsukBaşkan #balporsuğu #mizah`;
+  return `Başkan'a sordum: "${t.q}"\nCevabı: ${a}\n\nSen de derdini sor 👉 ${SITE}\n${HESAP} #BaşkanaDanış #PorsukBaşkan #balporsuğu #mizah`;
 };
 const panoya = metin => navigator.clipboard ? navigator.clipboard.writeText(metin).then(() => true, () => false) : Promise.resolve(false);
 async function paylas(t, hikaye = false) {
@@ -885,23 +885,23 @@ function perdeAc(blob, ad, t, hikaye) {
   $("perdeIndir").onclick = () => { const a = el("a"); a.href = url; a.download = ad; document.body.append(a); a.click(); a.remove(); };
   $("perdeKopya").onclick = () => panoya(aciklama(t)).then(ok => bildir(ok ? "Açıklama kopyalandı" : "Kopyalanamadı"));
   $("perdeYazi").textContent = hikaye
-    ? "Görsele basılı tut, \"Fotoğraflara Kaydet\" de. Sonra Instagram'da hikâye oluştur ve bu görseli seç. Bağlantı çıkartmasıyla " + SITE + " adresini eklemeyi unutma."
+    ? "Görsele basılı tut, \"Fotoğraflara Kaydet\" de. Sonra Instagram'da hikâye oluştur ve bu görseli seç. @porsukbaskan'ı etiketle, bağlantı çıkartmasıyla " + SITE + " adresini ekle."
     : "Görsele basılı tut, \"Fotoğraflara Kaydet\" de. Sonra Instagram'da gönderi olarak paylaş ve kopyaladığın açıklamayı yapıştır.";
   p.hidden = false;
   $("perdeKapat").onclick = () => { p.hidden = true; URL.revokeObjectURL(url); };
 }
 // Sohbette paylaşma daveti
 const DAVET = [
-  "Bu raconu kendine saklama evlat. Hikâyende paylaş, arkadaşların da derdini sorsun.",
-  "Böyle bir cevap herkese lazım. Instagram'da paylaş, #BaşkanaDanış etiketini unutma.",
-  "Makamın sözü yayıldıkça güzelleşir. Hikâyene koy, bakalım kim ne diyecek.",
+  "Bu raconu kendine saklama evlat. Hikâyende paylaş, @porsukbaskan'ı etiketle; arkadaşların da derdini sorsun.",
+  "Böyle bir cevap herkese lazım. Instagram'da paylaş, @porsukbaskan'ı etiketlemeyi unutma.",
+  "Makamın sözü yayıldıkça güzelleşir. Hikâyene koy, @porsukbaskan'ı etiketle; en güzellerini makam da paylaşır.",
   "Bu cevabı arkadaşına at; derdi aynıysa o da raconunu alsın."
 ];
 function davetKarti(t, sira) {
   const k = el("div", "vitrin tesvik insta-kart");
   const b = el("button", "", "Instagram'da paylaş"); b.type = "button";
   b.onclick = () => paylas(t, true).catch(() => bildir("Kart oluşturulamadı"));
-  k.append(el("span", "", t.konu === "fal" ? "Falın çok güzel çıktı! Hikâyende paylaş, arkadaşların da fincanını göndersin." : DAVET[sira % DAVET.length]), b);
+  k.append(el("span", "", t.konu === "fal" ? "Falın çok güzel çıktı! Hikâyende paylaş, @porsukbaskan'ı etiketle; arkadaşların da fincanını göndersin." : DAVET[sira % DAVET.length]), b);
   return k;
 }
 
