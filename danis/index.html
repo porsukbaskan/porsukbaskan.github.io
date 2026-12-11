@@ -754,7 +754,7 @@ if (!SES) { ayar.ses = false; document.body.classList.add("sessiz"); }
 let bekleyen = null, gorunum = "danis";
 const KAFA = document.querySelector(".ust img").src;
 
-const bildir = metin => { const b = $("bildiri"); b.textContent = metin; b.hidden = false; clearTimeout(b.t); b.t = setTimeout(() => b.hidden = true, 2200); };
+const bildir = (metin, sure = 2200) => { const b = $("bildiri"); b.textContent = metin; b.hidden = false; clearTimeout(b.t); b.t = setTimeout(() => b.hidden = true, sure); };
 
 /* ---- Ses: cihazın kendi Türkçe sesi, internet gerektirmeyeni öncelikli ---- */
 const synth = window.speechSynthesis;
@@ -1037,7 +1037,12 @@ async function isleYz(q, yedek) {
     const a = temizle(await yzSor(q, kontrol.signal));
     if (!a) throw 0;
     t = { q, a, konu: yedek.konu || "genel", yz: true };
-  } catch { t = yedek; bildir("Canlı Başkan'a ulaşılamadı, hazır cevap verdim"); }
+  } catch (e) {
+    t = yedek;
+    const kod = e?.code || e?.message || (kontrol.signal.aborted ? "zaman aşımı" : "?");
+    if (e?.code === "not_granted") { claudeSample = null; durumGuncelle(); }
+    bildir(`Canlı Başkan'a ulaşılamadı (${String(kod).slice(0, 40)}), hazır cevap verdim`, 6000);
+  }
   clearTimeout(sure); bekleyen = null;
   kaydetTur(t); tamamla(t, m); alta();
 }
