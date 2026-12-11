@@ -866,17 +866,30 @@ const aciklama = t => {
   return `Başkan'a sordum: "${t.q}"\nCevabı: ${a}\n\nSen de derdini sor 👉 ${SITE}\n${HESAP} #BaşkanaDanış #PorsukBaşkan #balporsuğu #mizah`;
 };
 const panoya = metin => navigator.clipboard ? navigator.clipboard.writeText(metin).then(() => true, () => false) : Promise.resolve(false);
-async function paylas(t, hikaye = false) {
+// Kartlar cevap gelir gelmez arka planda hazırlanır; böylece dokununca paylaşma menüsü bekletmeden açılır
+const kartlar = new WeakMap();
+function kartHazirla(t, hikaye) {
+  let k = kartlar.get(t); if (!k) kartlar.set(t, k = {});
+  const ad = hikaye ? "h" : "g";
+  if (!k[ad]) { k[ad] = { blob: null }; k[ad].soz = kartCiz(t, hikaye).then(b => (k[ad].blob = b)).catch(() => { k[ad] = null; }); }
+  return k[ad];
+}
+function paylas(t, hikaye = false) {
+  const ad = hikaye ? "baskana-danis-hikaye.png" : "baskana-danis-racon.png", k = kartHazirla(t, hikaye);
+  panoya(aciklama(t));
+  const gonder = blob => {
+    const file = new File([blob], ad, { type: "image/png" });
+    if (!window.claude?.use && navigator.canShare?.({ files: [file] })) {
+      bildir(hikaye ? "Instagram'ı, sonra Hikâye'yi seç. Açıklama kopyalandı." : "Instagram'ı seç; açıklama kopyalandı, yapıştır.", 5000);
+      return navigator.share({ files: [file] }).catch(e => { if (e.name !== "AbortError") perdeAc(blob, ad, t, hikaye); });
+    }
+    if (window.claude?.use) return window.claude.use("downloads").then(d => d ? d.save({ filename: ad, data: blob }) : perdeAc(blob, ad, t, hikaye)).catch(() => perdeAc(blob, ad, t, hikaye));
+    perdeAc(blob, ad, t, hikaye);
+  };
+  // Kart hazırsa paylaşma menüsü dokunuşun hemen içinde açılır (tarayıcılar bunu ister)
+  if (k.blob) return Promise.resolve(gonder(k.blob));
   bildir("Kart hazırlanıyor...");
-  const blob = await kartCiz(t, hikaye), ad = hikaye ? "baskana-danis-hikaye.png" : "baskana-danis-racon.png";
-  const kopya = await panoya(aciklama(t));
-  if (window.claude?.use) { const d = await window.claude.use("downloads").catch(() => null); if (d) { await d.save({ filename: ad, data: blob }).catch(() => bildir("Kart kaydedilmedi")); return; } }
-  const file = new File([blob], ad, { type: "image/png" });
-  if (navigator.canShare?.({ files: [file] })) {
-    if (kopya) bildir(hikaye ? "Açıklama kopyalandı. Instagram'ı seç, hikâyende paylaş!" : "Açıklama kopyalandı; Instagram'da yapıştır", 4000);
-    try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === "AbortError") return; }
-  }
-  perdeAc(blob, ad, t, hikaye);
+  return k.soz.then(() => { const b = kartlar.get(t)?.[hikaye ? "h" : "g"]?.blob; if (!b) throw new Error("kart"); return gonder(b); });
 }
 // Paylaşma menüsü olmayan yerler (Instagram'ın kendi tarayıcısı, bilgisayar): görseli göster, kaydetmeyi anlat
 function perdeAc(blob, ad, t, hikaye) {
@@ -1011,6 +1024,7 @@ function dukkanKarti(t) {
 function tamamla(t, m) {
   m.balon.textContent = t.a;
   const dalga = el("div", "dalga"); dalga.innerHTML = "<i></i><i></i><i></i><i></i>"; m.balon.append(dalga);
+  if (!t.serious) setTimeout(() => kartHazirla(t, true), 400);
   if (t.yz && !m.bot.querySelector(".canli")) m.balon.after(el("span", "canli", "canlı"));
   if (t.yzHata && !m.bot.querySelector(".canli")) m.balon.after(el("span", "canli yzhata", "hazır cevap · canlı bağlantı hatası: " + t.yzHata));
   const ekstra = t.sosyal === "fal" || t.sosyal === "foto" ? [["kamera", "Fotoğraf seç", () => fotoSec(t.sosyal === "fal" ? "fal" : "gorsel")]] : [];
