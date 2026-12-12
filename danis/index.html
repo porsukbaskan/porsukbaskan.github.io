@@ -155,6 +155,11 @@ nav button[aria-current="page"] svg{width:46px;padding:2px 11px}
 .rz span{font-size:24px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--bg);filter:grayscale(1);opacity:.45}.rz.var span{filter:none;opacity:1;background:var(--gun,#fff4d6);box-shadow:0 0 0 2px var(--pot)}.rz.var{color:var(--ink);font-weight:700}
 .hsoz{padding:14px 16px}.hsoz h3{margin:0 0 6px;font-size:15px}.hsoz blockquote{margin:0 0 6px;font:400 19px/1.3 "Alfa Slab One",Georgia,serif}.hsoz small{color:var(--soft)}.hsoz ol{margin:10px 0 0;padding-left:18px;font-size:13.5px;color:var(--soft)}.hsoz a{display:inline-block;margin-top:10px;font-weight:800;color:var(--ink)}
 .altbas{font-size:16px;margin:16px 0 8px}
+.anketler .altbas{margin-top:0}.anket{padding:12px 14px;margin-bottom:10px}.anket h4{margin:4px 0 10px;font-size:16px}
+.atur{font-size:12px;font-weight:700;color:var(--soft)}.asec{display:flex;flex-wrap:wrap;gap:8px}.asec button{flex:1;min-width:120px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;font-weight:700}
+.anket .cubuk{position:relative;background:var(--bg);border-radius:10px;overflow:hidden;margin:6px 0;height:32px;display:flex;align-items:center;padding:0 10px;font-size:14px;font-weight:700}
+.anket .cubuk i{position:absolute;inset:0 auto 0 0;background:var(--line);opacity:.9}.anket .cubuk.lider i{background:var(--pot);opacity:.5}.anket .cubuk span{position:relative}
+.aalt{margin:8px 0 0;font-size:12px;color:var(--soft)}
 .oyun{display:flex;gap:12px;align-items:center;padding:12px 14px;text-decoration:none;color:inherit}.oyun .oyunik{font-size:30px}.oyun div{flex:1}.oyun small{display:block;color:var(--soft);font-size:13px}.oyun em{font-style:normal;font-size:22px;color:var(--soft)}
 .hform{background:var(--card);color:var(--ink);border-radius:20px;padding:16px;width:min(92vw,420px);max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
 .hform h3{margin:0;font:400 20px "Alfa Slab One",Georgia,serif}.hform .hnot{color:var(--soft);font-size:13.5px;text-align:left;margin:0}
@@ -1349,7 +1354,7 @@ function konuCiz() {
     liste.prepend(g);
   }
   if (!f || "gundem x twitter populer trend".includes(f)) gundemGrubu(liste);
-  if (!f) gdGrubu(liste);
+  if (!f) { anketGrubu(liste); gdGrubu(liste); }
   if (!liste.children.length) liste.append(el("div", "bos", "Bu isimde konu yok. Derdini Danış ekranına doğrudan yazabilirsin."));
 }
 /* ---- Rozetler ve seri: tamamen cihazda tutulur ---- */
@@ -1446,6 +1451,50 @@ function gdYenile() {
   const eski = $("konuListe").querySelector(".gd"); if (eski) { const y = gdKart(); y ? eski.replaceWith(y) : eski.remove(); }
 }
 function gdGrubu(liste) { const c = gdKart(); if (c) liste.prepend(c); gdAl().then(() => { if (!liste.querySelector(".gd")) { const y = gdKart(); if (y) liste.prepend(y); } }); }
+
+/* ---- Anketler: X gündeminden maç tahmini ve tercih anketleri ---- */
+const AK = { veri: null, zaman: 0, istek: null };
+const ANKET_ETIKET = { mac: "⚽ Maç tahmini", eglence: "🔥 Gündem anketi", tercih: "🎨 Tercih", sabit: "📊 Günün anketi" };
+function anketAl(zorla) {
+  if (!sunucuVar() || navigator.onLine === false) return Promise.resolve(null);
+  if (!zorla && AK.veri && Date.now() - AK.zaman < 60e3) return Promise.resolve(AK.veri);
+  return AK.istek ||= fetch(sunucuKok() + "/anketler?cihaz=" + cihazKimligi(), { cache: "no-store" }).then(r => r.json())
+    .then(j => { if (Array.isArray(j.anketler)) { AK.veri = j.anketler; AK.zaman = Date.now(); } return AK.veri; }).catch(() => AK.veri).finally(() => { AK.istek = null; });
+}
+function anketKart(a) {
+  const k = el("div", "kutu anket"); k.dataset.id = a.id;
+  k.append(el("span", "atur", ANKET_ETIKET[a.tur] || "📊 Anket"), el("h4", "", a.soru));
+  const toplam = a.oylar.reduce((x, y) => x + y, 0);
+  if (a.oyum == null && !a.bitti) {
+    const s = el("div", "asec");
+    a.secenekler.forEach((ad, i) => {
+      const b = el("button", "", ad); b.type = "button";
+      b.onclick = () => {
+        if (s.dataset.gitti) return; s.dataset.gitti = 1;
+        a.oyum = i; a.oylar[i]++; k.replaceWith(anketKart(a)); olay("oy");
+        fetch(sunucuKok() + "/anket/oy", { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ cihaz: cihazKimligi(), id: a.id, secim: i }) })
+          .then(r => r.json()).then(j => { if (j.oylar) { Object.assign(a, j); document.querySelector(`.anket[data-id="${a.id}"]`)?.replaceWith(anketKart(a)); } else if (j.hata) bildir(j.hata); }).catch(() => {});
+      };
+      s.append(b);
+    });
+    k.append(s);
+  } else {
+    const enCok = Math.max(...a.oylar);
+    a.secenekler.forEach((ad, i) => {
+      const y = toplam ? Math.round(100 * a.oylar[i] / toplam) : 0, c = el("div", "cubuk" + (a.oylar[i] === enCok && toplam ? " lider" : "")), cz = el("i");
+      cz.style.width = y + "%"; c.append(cz, el("span", "", `${a.oyum === i ? "✓ " : ""}${ad} · %${y}`)); k.append(c);
+    });
+  }
+  const alt = a.bitti ? `Sonuçlandı · ${toplam} oy` : `${toplam} oy · ${new Date(a.bitis).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })}'de kapanır`;
+  k.append(el("p", "aalt", alt + (a.tur === "mac" ? " · Eğlence içindir, bahis değildir." : "")));
+  return k;
+}
+function anketGrubu(liste) {
+  if (!sunucuVar() || navigator.onLine === false) return;
+  const g = el("div", "anketler"); g.id = "anketler"; liste.prepend(g);
+  const ciz = l => { g.textContent = ""; if (!l?.length) { g.hidden = true; return; } g.hidden = false; g.append(el("h3", "altbas", "🗳️ Anketler")); for (const a of l) g.append(anketKart(a)); };
+  ciz(AK.veri); anketAl().then(l => { if (g.isConnected) ciz(l); });
+}
 
 /* ---- Başkan'ın Hükmü ---- */
 const HK = {
@@ -1703,6 +1752,7 @@ const ADLAR = { danis: "Danış", konular: "Konular", meydan: "Meydan", dukkan: 
 document.querySelectorAll("#nav button").forEach(b => { b.innerHTML = ikon(b.dataset.v); b.append(ADLAR[b.dataset.v]); b.onclick = () => goster(b.dataset.v); });
 document.querySelector(".gonder").innerHTML = ikon("gonder");
 { const b = el("button", "", "⚖️ Başkan'ın Hükmü"); b.type = "button"; b.onclick = hukumAc; $("cipler").append(b); }
+{ const b = el("button", "", "🗳️ Anketler"); b.type = "button"; b.onclick = () => { goster("konular"); setTimeout(() => $("anketler")?.scrollIntoView({ behavior: "smooth" }), 400); }; $("cipler").append(b); }
 { const b = el("button", "", "☕ Kahve falı"); b.type = "button"; b.onclick = () => fotoSec("fal"); $("cipler").append(b); }
 for (const id of ["patron", "uyku", "ayrilik", "para", "sinav", "komsu", "erteleme", "yemek"]) {
   const b = el("button", "", Motor.KONU[id].soru); b.type = "button"; b.onclick = () => sor(Motor.KONU[id].soru, id); $("cipler").append(b);
