@@ -1088,6 +1088,7 @@ function sohbetCiz() {
   document.body.classList.toggle("riskli", sohbet.some(x => x.risk));
 }
 function kaydetTur(t) {
+  if (!t.yz && t.q) soruBiriktir();   // canlı cevaplar sunucuda sayılır; hazır cevaplar burada biriktirilip gönderilir
   if (!t.serious && !sohbet.some(x => x.serious) && (t.konu || t.yz)) {
     const p = +oku("paylasSay", 0) + 1; yaz("paylasSay", p);
     if (t.konu === "fal" || (p >= 3 && (p - 3) % 4 === 0)) t.davet = p;
@@ -1268,17 +1269,25 @@ function konuCiz() {
 /* ---- İsimsiz sayaç: cihaz günde bir kez rastgele kimlikle "açıldım" der ---- */
 const sunucuKok = () => yzAdres.replace(/\/+$/, "");
 const bugunTr = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
+let sayacZaman = null;
+function soruBiriktir() { yaz("bekleyenSoru", Math.min(500, +oku("bekleyenSoru", 0) + 1)); clearTimeout(sayacZaman); sayacZaman = setTimeout(sayacGonder, 4000); }
 function sayacGonder() {
-  if (!sunucuVar() || navigator.onLine === false || oku("sayacGun", "") === bugunTr()) return;
+  const soru = Math.min(50, +oku("bekleyenSoru", 0));
+  if (!sunucuVar() || navigator.onLine === false || (oku("sayacGun", "") === bugunTr() && !soru)) return;
   let cihaz = oku("cihaz", "");
   if (!/^[a-z0-9-]{16,40}$/.test(cihaz)) { cihaz = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 14)).toLowerCase(); yaz("cihaz", cihaz); }
-  fetch(sunucuKok() + "/sayac", { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ cihaz }), keepalive: true })
-    .then(r => r.ok && yaz("sayacGun", bugunTr())).catch(() => {});
+  fetch(sunucuKok() + "/sayac", { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ cihaz, soru }), keepalive: true })
+    .then(r => r.ok ? r.json() : null).then(j => {
+      if (!j) return;
+      yaz("sayacGun", bugunTr());
+      if (j.soru === soru && soru) yaz("bekleyenSoru", Math.max(0, +oku("bekleyenSoru", 0) - soru));
+    }).catch(() => {});
 }
+addEventListener("online", () => setTimeout(sayacGonder, 2000));
 function sayacGoster() {
   const e = $("ziyaretci"); if (!e) return;
   if (!sunucuVar() || navigator.onLine === false) { e.textContent = "İnternet varken görünür."; return; }
-  fetch(sunucuKok() + "/sayac").then(r => r.json()).then(j => {
+  fetch(sunucuKok() + "/sayac", { cache: "no-store" }).then(r => r.json()).then(j => {
     if (typeof j.bugun !== "number") throw 0;
     const n = x => Number(x).toLocaleString("tr-TR");
     e.textContent = `Bugün ${n(j.bugun)} kişi · Son 7 gün ${n(j.son7)} kişi · Bugüne kadar ${n(j.toplam)} kişi. Bugün ${n(j.soruBugun)} soru soruldu. Sayaç isimsizdir.`;
