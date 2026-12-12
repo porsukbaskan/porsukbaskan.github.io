@@ -133,11 +133,26 @@ input[type=range]{width:150px;accent-color:var(--robe);flex:none}
 .yazi textarea{flex:1;min-width:0;resize:none;max-height:110px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:11px 16px;line-height:1.4}
 .gonder{width:48px;height:48px;border-radius:50%;background:var(--pot);color:#14200a;display:grid;place-items:center;flex:none}
 
-nav{display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav{display:grid;grid-template-columns:repeat(6,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 nav button{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11.5px;font-weight:600;color:var(--soft);padding:4px 0;border-radius:12px}
 nav button[aria-current="page"]{color:var(--ink)}
 nav button[aria-current="page"] svg{background:var(--pot);color:#14200a;border-radius:14px;width:48px;height:26px;padding:2px 12px}
-nav svg.i{width:48px;height:26px;padding:2px 12px}
+nav svg.i{width:46px;height:26px;padding:2px 11px}
+nav button{font-size:11px}
+nav button[aria-current="page"] svg{width:46px;padding:2px 11px}
+.mgiris{padding:14px 16px}.mgiris p{margin:0 0 8px}.mgiris ul{margin:0 0 12px;padding-left:18px;color:var(--soft);font-size:14px}.mgiris li{margin:4px 0}
+.mad{display:block;font-weight:700;margin-bottom:10px}.mad input{display:block;width:100%;margin-top:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.monay{display:flex;gap:8px;align-items:center;margin-bottom:12px;font-size:14px}
+.mhata{color:#c0392b;font-size:13.5px;font-weight:600;margin:0 0 6px}
+.mliste{display:flex;flex-direction:column;gap:8px;padding-bottom:8px}
+.mm{max-width:86%;align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:6px 18px 18px 18px;padding:8px 12px;box-shadow:var(--golge)}
+.mm header{display:flex;gap:8px;align-items:baseline;font-size:12.5px;color:var(--soft)}.mm header b{color:var(--ink);font-size:13.5px}
+.mm p{margin:2px 0 0;white-space:pre-line;overflow-wrap:anywhere;font-size:15.5px}
+.mm .mbildir{margin-left:auto;color:var(--soft);font-size:12px;padding:0 2px}
+.mm.benim{align-self:flex-end;background:var(--deep);color:#fff;border-color:transparent;border-radius:18px 6px 18px 18px}.mm.benim header,.mm.benim header b{color:#e6dcf3}
+.mm.bsk{border:2px solid var(--pot);display:flex;gap:9px}.mm.bsk img{width:34px;height:34px;border-radius:50%;flex:none}
+.mbilgi{align-self:center;color:var(--soft);font-size:12.5px;text-align:center;padding:4px 10px}
+.mben{align-self:center;color:var(--soft);font-size:12.5px;white-space:nowrap}.mben button{color:var(--ink);font-weight:700;text-decoration:underline;font-size:12.5px}
 .vitrin{display:block;text-decoration:none;color:#fff;background:var(--deep);border-radius:18px;padding:13px 16px;margin:0 0 12px;box-shadow:var(--golge);text-align:center}
 .vitrin span{display:block;font-size:13px;color:#d9c9ee;margin-bottom:8px}
 .vitrin b{display:block;background:linear-gradient(#ffdc80,#d99a16);color:#2d1c02;border-radius:12px;padding:9px 10px;font-size:15.5px;box-shadow:0 3px 0 #00000030}
@@ -247,6 +262,25 @@ body.ciddi-mod .tesvik{display:none!important}
       <p class="bos">Dükkân Shopier'de açılır, alışveriş için internet gerekir. Güncel ürünler ve fiyatlar orada.</p>
     </section>
 
+    <section id="v-meydan" hidden>
+      <h2>Başkan'ın Meydanı</h2>
+      <div class="kutu mgiris" id="mGiris" hidden>
+        <p><b>Hayranlarla sohbet et, Başkan'ı çağır!</b> Mesajına <b>@Başkan</b> yazarsan Başkan da sohbete katılır.</p>
+        <ul>
+          <li>Takma adla yaz; gerçek adını, okulunu, yaşını, telefonunu, adresini ve sosyal medya hesabını <b>asla paylaşma</b>.</li>
+          <li>Küfür, hakaret, reklam ve link yasak; otomatik engellenir.</li>
+          <li>Seni rahatsız eden mesajı <b>⚑ Bildir</b>. Üç bildirim alan mesaj kaybolur, yönetici inceler.</li>
+          <li>Meydan herkese açıktır; özel mesaj yoktur. Mesajlar 24 saat sonra silinir.</li>
+        </ul>
+        <label class="mad">Takma adın<input id="mAd" maxlength="20" autocomplete="off" placeholder="Örn. BalKüpü_34"></label>
+        <label class="monay"><input type="checkbox" id="mOnay"> Kurallara uyacağım.</label>
+        <button type="button" class="dugme" id="mGir">Meydana gir</button>
+        <p class="mhata" id="mGirisHata" hidden></p>
+      </div>
+      <div class="bos" id="mKapali" hidden></div>
+      <div id="mListe" class="mliste" aria-live="polite"></div>
+    </section>
+
     <section id="v-defter" hidden>
       <h2>Racon defteri</h2>
       <div id="defterListe"></div>
@@ -289,9 +323,18 @@ body.ciddi-mod .tesvik{display:none!important}
     </form>
   </div>
 
+  <div class="yazi" id="mYazi" hidden>
+    <p class="mhata" id="mHata" hidden></p>
+    <div class="cipler"><button type="button" id="mCagir">@Başkan</button><span class="mben" id="mBen"></span></div>
+    <form id="mForm">
+      <textarea id="mMetin" rows="1" maxlength="300" placeholder="Meydana yaz..." aria-label="Meydan mesajı"></textarea>
+      <button type="submit" class="gonder" aria-label="Gönder"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-5 16-3.500-6.500z"/></svg></button>
+    </form>
+  </div>
   <nav id="nav">
     <button type="button" data-v="danis"></button>
     <button type="button" data-v="konular"></button>
+    <button type="button" data-v="meydan"></button>
     <button type="button" data-v="dukkan"></button>
     <button type="button" data-v="defter"></button>
     <button type="button" data-v="ayar"></button>
@@ -771,7 +814,8 @@ const IKON = {
   kamera: '<path d="M4 8h3l2-2.500h6L17 8h3v11H4z"/><circle cx="12" cy="13.500" r="3.600"/>',
   insta: '<rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>',
   x: '<path d="M4 4l16 16M20 4L4 20" stroke-width="2.200"/>',
-  gonder: '<path d="M4 12l16-8-5 16-3.500-6.500z"/>'
+  gonder: '<path d="M4 12l16-8-5 16-3.500-6.500z"/>',
+  meydan: '<circle cx="8" cy="9" r="3"/><circle cx="16.500" cy="8" r="2.500"/><path d="M2.500 19c.6-3.300 2.800-5 5.500-5s4.900 1.700 5.500 5M13.500 13.200c.9-.5 1.900-.7 3-.7 2.500 0 4.400 1.600 5 4.500"/>'
 };
 const ikon = ad => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IKON[ad]}</svg>`;
 
@@ -1266,6 +1310,87 @@ function konuCiz() {
   if (!f || "gundem x twitter populer trend".includes(f)) gundemGrubu(liste);
   if (!liste.children.length) liste.append(el("div", "bos", "Bu isimde konu yok. Derdini Danış ekranına doğrudan yazabilirsin."));
 }
+/* ---- Başkan'ın Meydanı: herkese açık hayran sohbeti ---- */
+const M = { son: 0, acik: false, zaman: null, benim: new Set(oku("mBenim", [])), gorulen: new Set(), bekliyor: false };
+function cihazKimligi() {
+  let c = oku("cihaz", "");
+  if (!/^[a-z0-9-]{16,40}$/.test(c)) { c = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 14)).toLowerCase(); yaz("cihaz", c); }
+  return c;
+}
+const mAd = () => oku("mAd", "");
+const mSaat = z => new Date(z).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+function meydanAc(ac) {
+  M.acik = ac; clearInterval(M.zaman); M.zaman = null;
+  const giris = !mAd(), sunucu = sunucuVar();
+  $("mYazi").hidden = !ac || giris || !sunucu;
+  if (!ac) return;
+  $("mKapali").hidden = sunucu;
+  if (!sunucu) { $("mKapali").textContent = "Meydan, uygulamanın internet sürümünde açık: porsukbaskan.github.io/danis"; $("mGiris").hidden = true; return; }
+  $("mGiris").hidden = !giris;
+  if (giris) { $("mListe").textContent = ""; return; }
+  $("mBen").textContent = ""; $("mBen").append("Takma ad: " + mAd() + " · ", Object.assign(el("button", "", "değiştir"), { type: "button", onclick: () => { yaz("mAd", ""); meydanAc(true); $("mAd").focus(); } }));
+  meydanCek(); M.zaman = setInterval(() => { if (!document.hidden) meydanCek(); }, 4000);
+  setTimeout(() => $("main").scrollTop = $("main").scrollHeight, 50);
+}
+function meydanCiz(m) {
+  if (M.gorulen.has(m.id)) return; M.gorulen.add(m.id);
+  const benim = M.benim.has(m.id), d = el("div", "mm" + (m.baskan ? " bsk" : "") + (benim ? " benim" : "")); d.dataset.id = m.id;
+  const ic = el("div"), bas = el("header"); bas.append(el("b", "", m.baskan ? "Porsuk Başkan 🦡" : m.ad), el("span", "", mSaat(m.zaman)));
+  if (!m.baskan && !benim) {
+    const b = el("button", "mbildir", "⚑ Bildir"); b.type = "button"; b.setAttribute("aria-label", "Bu mesajı bildir");
+    b.onclick = () => {
+      if (!confirm("Bu mesaj uygunsuz mu? Bildirilsin ve senin ekranından kaldırılsın mı?")) return;
+      fetch(sunucuKok() + "/meydan/bildir", { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ cihaz: cihazKimligi(), id: m.id }) }).catch(() => {});
+      const gz = oku("mGizli", []); gz.push(m.id); yaz("mGizli", gz.slice(-200)); d.remove(); bildir("Bildirildi. Teşekkürler!");
+    };
+    bas.append(b);
+  }
+  ic.append(bas, el("p", "", m.metin));
+  if (m.baskan) { const r = el("img"); r.src = document.querySelector(".ust img").src; r.alt = ""; d.append(r); }
+  d.append(ic);
+  $("mListe").append(d);
+  while ($("mListe").children.length > 200) $("mListe").firstElementChild.remove();
+}
+function meydanCek() {
+  if (M.bekliyor || navigator.onLine === false) return;
+  M.bekliyor = true;
+  fetch(sunucuKok() + "/meydan?son=" + M.son, { cache: "no-store" }).then(r => r.json()).then(j => {
+    if (!Array.isArray(j.mesajlar)) throw 0;
+    const liste = $("mListe"), altta = $("main").scrollHeight - $("main").scrollTop - $("main").clientHeight < 120, gizli = new Set(oku("mGizli", []));
+    if (!M.son && !j.mesajlar.length && !liste.children.length) liste.append(el("div", "mbilgi", "Meydan şimdilik sessiz. İlk mesajı sen yaz! İpucu: @Başkan yazarsan Başkan cevap verir."));
+    for (const m of j.mesajlar) { M.son = Math.max(M.son, m.id); if (!gizli.has(m.id)) { liste.querySelector(".mbilgi")?.remove(); meydanCiz(m); } }
+    for (const id of j.gizli || []) liste.querySelector(`.mm[data-id="${id}"]`)?.remove();
+    if (j.mesajlar.length && altta) $("main").scrollTop = $("main").scrollHeight;
+  }).catch(() => {}).finally(() => { M.bekliyor = false; });
+}
+const mHata = t => { $("mHata").textContent = t || ""; $("mHata").hidden = !t; };
+$("mGir").onclick = () => {
+  const ad = $("mAd").value.replace(/\s+/g, " ").trim(), h = $("mGirisHata");
+  const hata = [...ad].length < 2 || [...ad].length > 20 || !/^[\p{L}\p{N} ._]+$/u.test(ad) ? "Takma adın 2-20 karakter olmalı; harf, rakam, boşluk, nokta ve alt çizgi kullanabilirsin."
+    : /ba[sş]kan|porsuk|admin|yönetici|yonetici/i.test(ad) ? "Bu takma ad kullanılamaz, başka bir ad seç." : !$("mOnay").checked ? "Devam etmek için kuralları onayla." : "";
+  h.textContent = hata; h.hidden = !hata;
+  if (!hata) { yaz("mAd", ad); meydanAc(true); }
+};
+$("mCagir").onclick = () => { const t = $("mMetin"); if (!/@ba[sş]kan/i.test(t.value)) t.value = ("@Başkan " + t.value).trim() + " "; t.focus(); };
+$("mMetin").addEventListener("input", e => { e.target.style.height = "auto"; e.target.style.height = Math.min(110, e.target.scrollHeight) + "px"; });
+$("mMetin").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("mForm").requestSubmit(); } });
+$("mForm").onsubmit = e => {
+  e.preventDefault();
+  const t = $("mMetin"), metin = t.value.trim(), dugme = $("mForm").querySelector(".gonder");
+  if (!metin || dugme.disabled) return;
+  if (navigator.onLine === false) { mHata("İnternet yok, mesaj gönderilemedi."); return; }
+  dugme.disabled = true; mHata("");
+  fetch(sunucuKok() + "/meydan", { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ cihaz: cihazKimligi(), ad: mAd(), metin }) })
+    .then(r => r.json()).then(j => {
+      if (!j.tamam) { mHata(j.hata || "Mesaj gönderilemedi."); if (/takma ad/i.test(j.hata || "")) { yaz("mAd", ""); meydanAc(true); } return; }
+      M.benim.add(j.id); yaz("mBenim", [...M.benim].slice(-300));
+      t.value = ""; t.style.height = "auto";
+      meydanCek(); if (/@ba[sş]kan/i.test(metin)) for (const s of [2500, 6000, 11000]) setTimeout(meydanCek, s);
+      setTimeout(() => $("main").scrollTop = $("main").scrollHeight, 300);
+    }).catch(() => mHata("Bağlantı sorunu, tekrar dene.")).finally(() => { dugme.disabled = false; });
+};
+document.addEventListener("visibilitychange", () => { if (!document.hidden && M.acik && M.zaman) meydanCek(); });
+
 /* ---- İsimsiz sayaç: cihaz günde bir kez rastgele kimlikle "açıldım" der ---- */
 const sunucuKok = () => yzAdres.replace(/\/+$/, "");
 const bugunTr = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
@@ -1274,8 +1399,7 @@ function soruBiriktir() { yaz("bekleyenSoru", Math.min(500, +oku("bekleyenSoru",
 function sayacGonder() {
   const soru = Math.min(50, +oku("bekleyenSoru", 0));
   if (!sunucuVar() || navigator.onLine === false || (oku("sayacGun", "") === bugunTr() && !soru)) return;
-  let cihaz = oku("cihaz", "");
-  if (!/^[a-z0-9-]{16,40}$/.test(cihaz)) { cihaz = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 14)).toLowerCase(); yaz("cihaz", cihaz); }
+  const cihaz = cihazKimligi();
   fetch(sunucuKok() + "/sayac", { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ cihaz, soru }), keepalive: true })
     .then(r => r.ok ? r.json() : null).then(j => {
       if (!j) return;
@@ -1335,8 +1459,9 @@ function defterCiz() {
 }
 function goster(ad) {
   gorunum = ad; sus();
-  for (const v of ["danis", "konular", "dukkan", "defter", "ayar"]) $("v-" + v).hidden = v !== ad;
+  for (const v of ["danis", "konular", "meydan", "dukkan", "defter", "ayar"]) $("v-" + v).hidden = v !== ad;
   $("yazi").hidden = ad !== "danis";
+  meydanAc(ad === "meydan");
   document.querySelectorAll("#nav button").forEach(b => b.toggleAttribute("aria-current", false));
   document.querySelector(`#nav button[data-v="${ad}"]`).setAttribute("aria-current", "page");
   if (ad === "konular") konuCiz();
@@ -1371,7 +1496,7 @@ document.addEventListener("click", e => {
 });
 
 /* ---- Bağlantılar ---- */
-const ADLAR = { danis: "Danış", konular: "Konular", dukkan: "Dükkân", defter: "Defter", ayar: "Ayarlar" };
+const ADLAR = { danis: "Danış", konular: "Konular", meydan: "Meydan", dukkan: "Dükkân", defter: "Defter", ayar: "Ayarlar" };
 document.querySelectorAll("#nav button").forEach(b => { b.innerHTML = ikon(b.dataset.v); b.append(ADLAR[b.dataset.v]); b.onclick = () => goster(b.dataset.v); });
 document.querySelector(".gonder").innerHTML = ikon("gonder");
 { const b = el("button", "", "☕ Kahve falı"); b.type = "button"; b.onclick = () => fotoSec("fal"); $("cipler").append(b); }
