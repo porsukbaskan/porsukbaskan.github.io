@@ -174,6 +174,15 @@ nav button[aria-current="page"] svg{width:46px;padding:2px 11px}
 .perde .kdurum{min-height:1.2em;margin:0;font-size:14px;font-weight:600;color:var(--ink);text-align:left;max-width:none}.kdurum a{color:var(--ink)}
 .kupaBas{display:inline-block;margin-top:10px;font-weight:800;color:var(--ink);background:var(--pot);border-radius:999px;padding:8px 14px}
 .kupalarim{padding:12px 14px}.kupalarim h3{margin:0 0 6px;font-size:15px}.kp{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}.kp small{color:var(--soft);white-space:nowrap}.kp a{font-weight:800;color:var(--ink);white-space:nowrap}
+.talepdugme{position:relative}.tsayi{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;border-radius:11px;background:#e0245e;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 6px}
+nav button{position:relative}.nsayi{position:absolute;top:0;right:calc(50% - 30px);min-width:18px;height:18px;border-radius:9px;background:#e0245e;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+.tgiris{padding:14px 16px;display:flex;flex-direction:column;gap:10px}.tgiris p{margin:0;font-size:14px;color:var(--soft)}.tgiris input{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tayar{font-size:13px;color:var(--soft);margin:0 0 10px}.tayar b{color:var(--ink)}
+.talep{display:flex;gap:12px;padding:12px;margin-bottom:10px}.talep img{width:96px;height:96px;border-radius:12px;object-fit:cover;flex:none;background:#f4ece4}
+.talep .tg{flex:1;min-width:0}.talep b{display:block;font-size:15px}.talep small{display:block;color:var(--soft);font-size:12.5px;margin:3px 0}.talep .th{color:#c0392b;overflow-wrap:anywhere}
+.talep .tsira{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.talep .tsira button,.talep .tsira a{border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;text-decoration:none}
+.talep .onay{background:#82b441;color:#fff}.talep .red{background:var(--bg);color:#c0392b;border:1px solid var(--line)}.talep .tsira a{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.talep.yayinda{border-left:5px solid #82b441}.talep.red-d{opacity:.5}.talep.bekliyor,.talep.hata{border-left:5px solid #e9b949}
 .urun-oner{display:block;font-size:12px;opacity:.85;margin-top:2px}
 .mgiris{padding:14px 16px}.mgiris p{margin:0 0 8px}.mgiris ul{margin:0 0 12px;padding-left:18px;color:var(--soft);font-size:14px}.mgiris li{margin:4px 0}
 .mad{display:block;font-weight:700;margin-bottom:10px}.mad input{display:block;width:100%;margin-top:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
@@ -302,6 +311,19 @@ body.ciddi-mod .tesvik{display:none!important}
       <p class="bos">Dükkân Shopier'de açılır, alışveriş için internet gerekir. Güncel ürünler ve fiyatlar orada.</p>
     </section>
 
+    <section id="v-talepler" hidden>
+      <h2>☕ Kupa Talepleri</h2>
+      <div class="kutu tgiris" id="tGiris" hidden>
+        <p>Bu bölüm yalnızca yönetici içindir. Cloudflare'de belirlediğin yönetici parolasını gir; bu telefonda hatırlanır.</p>
+        <input type="password" id="tParola" autocomplete="current-password" placeholder="Yönetici parolası">
+        <button type="button" class="dugme" id="tGir">Giriş</button>
+        <p class="mhata" id="tHata" hidden></p>
+      </div>
+      <p class="tayar" id="tAyar"></p>
+      <div id="tListe"></div>
+      <p class="bos"><button type="button" class="kucuk ikincil" id="tCikis" hidden>Bu telefonda çıkış yap</button></p>
+    </section>
+
     <section id="v-meydan" hidden>
       <h2>Başkan'ın Meydanı</h2>
       <p class="maktif" id="mAktif" hidden></p>
@@ -350,6 +372,7 @@ body.ciddi-mod .tesvik{display:none!important}
         <div class="ayar"><div>Sohbeti sil</div><button type="button" class="dugme ikincil" id="sil">Sil</button></div>
         <div class="ayar"><div>Defteri boşalt</div><button type="button" class="dugme ikincil" id="bosalt">Boşalt</button></div>
       </div>
+      <div class="kutu"><div class="ayar"><div>Yönetici<small>Kupa taleplerini onayla, Shopier'e koy</small></div><button type="button" class="kucuk talepdugme" id="talepAc">Talepler<span class="tsayi" id="talepSayi" hidden></span></button></div></div>
       <a class="vitrin dukkan" href="https://www.shopier.com/porsukbaskan" target="_blank" rel="noopener"><span>Shopier dükkânı</span><b>Başkanın Ürünleri için Tıklayın</b></a>
       <p class="bos">Başkan mizah içindir; doktor, avukat veya uzman yerine geçmez. Acil durumda 112'yi ara.</p>
     </section>
@@ -1241,7 +1264,7 @@ function durumGuncelle() {
 }
 (navigator.onLine === false ? Promise.reject() : fetch("yz.json", { cache: "no-store" })).then(r => r.ok ? r.json() : null).then(j => {
   if (j && typeof j.adres === "string" && (j.adres === "" || j.adres.startsWith("https://"))) { yzAdres = j.adres; yaz("yzAdres", yzAdres); }
-}).catch(() => {}).finally(() => { durumGuncelle(); sayacGonder(); gdAl().then(gdYenile); });
+}).catch(() => {}).finally(() => { durumGuncelle(); sayacGonder(); gdAl().then(gdYenile); talepKontrol(); });
 if (window.claude?.use) window.claude.use("sample").then(s => { claudeSample = s; durumGuncelle(); }).catch(() => {});
 addEventListener("online", durumGuncelle); addEventListener("offline", durumGuncelle);
 const temizle = s => s.replace(/\*\*|__|^#+\s*/gm, "").replace(/^\s*[-•]\s+/gm, "").trim().slice(0, 900);
@@ -1616,6 +1639,69 @@ function kupalarimCiz() {
   }).catch(() => { k.hidden = true; });
 }
 
+/* ---- Yönetici: kupa talepleri (yalnız yönetici parolasını giren telefonda) ---- */
+const T = { anahtar: oku("yonetici", ""), sayi: 0, zaman: null };
+function talepSayisi(n) {
+  T.sayi = n; $("talepSayi").textContent = n; $("talepSayi").hidden = !n;
+  const nb = document.querySelector('#nav button[data-v="ayar"]'); let r = nb.querySelector(".nsayi");
+  if (n) { if (!r) { r = el("span", "nsayi"); nb.append(r); } r.textContent = n; } else r?.remove();
+}
+function talepIstek(ek = {}) {
+  return fetch(sunucuKok() + "/talepler", { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ anahtar: T.anahtar, ...ek }) }).then(r => r.json());
+}
+function talepKontrol() {
+  if (!T.anahtar || !sunucuVar() || navigator.onLine === false || document.hidden) return;
+  talepIstek().then(j => {
+    if (j.yetki === false) { T.anahtar = ""; yaz("yonetici", ""); talepSayisi(0); return; }
+    if (typeof j.bekleyen !== "number") return;
+    const once = +oku("talepGorulen", 0);
+    if (j.bekleyen > once && gorunum !== "talepler") bildir(`☕ ${j.bekleyen} kupa talebi onay bekliyor. Ayarlar → Talepler`, 5000);
+    yaz("talepGorulen", j.bekleyen); talepSayisi(j.bekleyen);
+    if (gorunum === "talepler") talepListe(j);
+  }).catch(() => {});
+}
+function talepListe(j) {
+  const l = $("tListe"); l.textContent = "";
+  const a = j.ayar || {};
+  $("tAyar").innerHTML = ""; $("tAyar").append("Mod: ", el("b", "", a.mod === "otomatik" ? "otomatik" : "onaylı"), " · Fiyat: ", el("b", "", a.fiyat || "AYARLANMADI"), " · Shopier anahtarı: ", el("b", "", a.shopier ? "var" : "YOK"));
+  if (!j.liste?.length) return l.append(el("div", "bos", "Henüz kupa talebi yok."));
+  for (const k of j.liste) {
+    const d = el("div", "kutu talep " + (k.durum === "red" ? "red-d" : k.durum)), img = el("img"), g = el("div", "tg"), sira = el("div", "tsira");
+    img.src = `${sunucuKok()}/kupa/${k.id}/on.jpg`; img.alt = ""; img.loading = "lazy";
+    g.append(el("b", "", "“" + k.soz + "”"), el("small", "", new Date(k.zaman).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " · " + ({ bekliyor: "Onay bekliyor", hata: "Shopier'e eklenemedi", yayinda: "Satışta", red: "Reddedildi" }[k.durum] || k.durum)));
+    if (k.hata) g.append(el("small", "th", k.hata));
+    const dugme = (yazi, sinif, islem, soru) => { const b = el("button", sinif, yazi); b.type = "button"; b.onclick = () => {
+      if (soru && !confirm(soru)) return; b.disabled = true; b.textContent = "…";
+      talepIstek({ id: k.id, islem }).then(r => { if (r.sonuc?.hata) bildir("Shopier'e eklenemedi, ayrıntı kartta.", 4000); else if (islem === "onayla") bildir("Kupa Shopier'de satışa çıktı 🎉", 4000); talepSayisi(r.bekleyen || 0); yaz("talepGorulen", r.bekleyen || 0); talepListe(r); }).catch(() => { bildir("Bağlantı sorunu"); b.disabled = false; b.textContent = yazi; });
+    }; sira.append(b); };
+    if (k.durum === "bekliyor" || k.durum === "hata") { dugme("Onayla, Shopier'e koy", "onay", "onayla", `“${k.soz}” kupası Shopier'de satışa çıksın mı?`); dugme("Reddet", "red", "reddet", "Bu talep reddedilsin mi?"); }
+    if (k.durum === "hata") dugme("Elle ekledim", "red", "elle");
+    if (k.durum === "yayinda" && k.urun) { const u = el("a", "", "Shopier ›"); u.href = k.urun; u.target = "_blank"; u.rel = "noopener"; sira.append(u); }
+    for (const [ad, yol] of [["Baskı PNG", "baski.png"], ["Arka yüz", "arka.jpg"]]) { const u = el("a", "", ad); u.href = `${sunucuKok()}/kupa/${k.id}/${yol}`; u.target = "_blank"; u.rel = "noopener"; sira.append(u); }
+    g.append(sira); d.append(img, g); l.append(d);
+  }
+}
+function talepCiz() {
+  const giris = !T.anahtar;
+  $("tGiris").hidden = !giris; $("tCikis").hidden = giris; $("tListe").textContent = ""; $("tAyar").textContent = "";
+  if (giris) { setTimeout(() => $("tParola").focus(), 100); return; }
+  if (!sunucuVar() || navigator.onLine === false) { $("tListe").append(el("div", "bos", "Talepler için internet gerekli.")); return; }
+  $("tListe").append(el("div", "bos", "Yükleniyor…")); talepKontrol();
+}
+$("talepAc").onclick = () => goster("talepler");
+$("tGir").onclick = () => {
+  const p = $("tParola").value.trim(); if (!p) return;
+  T.anahtar = p; $("tHata").hidden = true;
+  talepIstek().then(j => {
+    if (j.yetki === false) { T.anahtar = ""; $("tHata").textContent = "Parola yanlış."; $("tHata").hidden = false; return; }
+    yaz("yonetici", p); $("tParola").value = ""; talepCiz(); talepListe(j); talepSayisi(j.bekleyen || 0); yaz("talepGorulen", j.bekleyen || 0);
+  }).catch(() => { T.anahtar = ""; $("tHata").textContent = "Bağlantı sorunu."; $("tHata").hidden = false; });
+};
+$("tParola").addEventListener("keydown", e => { if (e.key === "Enter") $("tGir").click(); });
+$("tCikis").onclick = () => { T.anahtar = ""; yaz("yonetici", ""); talepSayisi(0); talepCiz(); };
+setInterval(talepKontrol, 120000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) talepKontrol(); });
+
 /* ---- Başkan'ın Hükmü ---- */
 const HK = {
   karar: ["Makam, {k} lehine karar vermiştir.", "Kürsüden ilan olunur: bu meselede {k} haklıdır.", "Mühür basıldı: kazanan {k}!", "Başkanlık kararı kesindir: {k} kazandı."],
@@ -1830,11 +1916,12 @@ function defterCiz() {
 }
 function goster(ad) {
   gorunum = ad; sus();
-  for (const v of ["danis", "konular", "meydan", "dukkan", "defter", "ayar"]) $("v-" + v).hidden = v !== ad;
+  for (const v of ["danis", "konular", "meydan", "dukkan", "defter", "ayar", "talepler"]) $("v-" + v).hidden = v !== ad;
   $("yazi").hidden = ad !== "danis";
   meydanAc(ad === "meydan");
   document.querySelectorAll("#nav button").forEach(b => b.toggleAttribute("aria-current", false));
-  document.querySelector(`#nav button[data-v="${ad}"]`).setAttribute("aria-current", "page");
+  document.querySelector(`#nav button[data-v="${ad === "talepler" ? "ayar" : ad}"]`)?.setAttribute("aria-current", "page");
+  if (ad === "talepler") talepCiz();
   if (ad === "konular") konuCiz();
   if (ad === "defter") { defterCiz(); rozetCiz(); }
   if (ad === "dukkan") { hSozCiz(); kupalarimCiz(); }
