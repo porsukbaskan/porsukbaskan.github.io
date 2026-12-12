@@ -266,6 +266,7 @@ body.ciddi-mod .tesvik{display:none!important}
         <div class="ayar"><div>Telefona kur<small id="kurBilgi">iPhone: Safari'de Paylaş, sonra Ana Ekrana Ekle. Android: tarayıcı menüsünden Uygulamayı yükle.</small></div><button type="button" class="dugme" id="kur" hidden>Kur</button></div>
         <div class="ayar"><div>İnternetsiz kullanım<small id="cevrimdisi">Cevaplar bu dosyanın içinde; hiçbir sunucuya gitmez.</small></div></div>
         <div class="ayar"><div>Uygulamayı paylaş<small>Bağlantıyı arkadaşlarına gönder</small></div><button type="button" class="kucuk" id="ayarPaylas">Paylaş</button></div>
+        <div class="ayar"><div>Başkan'a danışanlar<small id="ziyaretci">Yükleniyor…</small></div></div>
         <div class="ayar"><div>Cevap kütüphanesi<small id="sayim"></small></div></div>
         <div class="ayar"><div>Fotoğraf ve fal<small>Fotoğraflar bu cihazda incelenir, hiçbir yere gönderilmez. Başkan nesne tanımaz; ışığa, renge, netliğe ve fincandaki şekillere bakar. Fal eğlencedir.</small></div></div>
       </div>
@@ -1133,7 +1134,7 @@ function durumGuncelle() {
 }
 (navigator.onLine === false ? Promise.reject() : fetch("yz.json", { cache: "no-store" })).then(r => r.ok ? r.json() : null).then(j => {
   if (j && typeof j.adres === "string" && (j.adres === "" || j.adres.startsWith("https://"))) { yzAdres = j.adres; yaz("yzAdres", yzAdres); }
-}).catch(() => {}).finally(durumGuncelle);
+}).catch(() => {}).finally(() => { durumGuncelle(); sayacGonder(); });
 if (window.claude?.use) window.claude.use("sample").then(s => { claudeSample = s; durumGuncelle(); }).catch(() => {});
 addEventListener("online", durumGuncelle); addEventListener("offline", durumGuncelle);
 const temizle = s => s.replace(/\*\*|__|^#+\s*/gm, "").replace(/^\s*[-•]\s+/gm, "").trim().slice(0, 900);
@@ -1264,6 +1265,25 @@ function konuCiz() {
   if (!f || "gundem x twitter populer trend".includes(f)) gundemGrubu(liste);
   if (!liste.children.length) liste.append(el("div", "bos", "Bu isimde konu yok. Derdini Danış ekranına doğrudan yazabilirsin."));
 }
+/* ---- İsimsiz sayaç: cihaz günde bir kez rastgele kimlikle "açıldım" der ---- */
+const sunucuKok = () => yzAdres.replace(/\/+$/, "");
+const bugunTr = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
+function sayacGonder() {
+  if (!sunucuVar() || navigator.onLine === false || oku("sayacGun", "") === bugunTr()) return;
+  let cihaz = oku("cihaz", "");
+  if (!/^[a-z0-9-]{16,40}$/.test(cihaz)) { cihaz = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 14)).toLowerCase(); yaz("cihaz", cihaz); }
+  fetch(sunucuKok() + "/sayac", { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ cihaz }), keepalive: true })
+    .then(r => r.ok && yaz("sayacGun", bugunTr())).catch(() => {});
+}
+function sayacGoster() {
+  const e = $("ziyaretci"); if (!e) return;
+  if (!sunucuVar() || navigator.onLine === false) { e.textContent = "İnternet varken görünür."; return; }
+  fetch(sunucuKok() + "/sayac").then(r => r.json()).then(j => {
+    if (typeof j.bugun !== "number") throw 0;
+    const n = x => Number(x).toLocaleString("tr-TR");
+    e.textContent = `Bugün ${n(j.bugun)} kişi · Son 7 gün ${n(j.son7)} kişi · Bugüne kadar ${n(j.toplam)} kişi. Bugün ${n(j.soruBugun)} soru soruldu. Sayaç isimsizdir.`;
+  }).catch(() => { e.textContent = "Şu an okunamadı."; });
+}
 /* ---- X'te Gündem: sunucudan gelen güvenli gündem başlıkları ---- */
 let gundem = oku("gundem", null), gundemIstek = null;
 const gundemAdresi = () => yzAdres.replace(/\/+$/, "") + "/gundem";
@@ -1312,7 +1332,7 @@ function goster(ad) {
   document.querySelector(`#nav button[data-v="${ad}"]`).setAttribute("aria-current", "page");
   if (ad === "konular") konuCiz();
   if (ad === "defter") defterCiz();
-  if (ad === "ayar") sesDurumu();
+  if (ad === "ayar") { sesDurumu(); sayacGoster(); }
   if (ad === "danis" && sohbet.length) alta(); else $("main").scrollTop = 0;
 }
 function ayarCiz() {
