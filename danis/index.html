@@ -1556,17 +1556,17 @@ async function baskiCiz(soz) {
   await Promise.all(['400 100px "Alfa Slab One"', '800 40px "Figtree"', '700 40px "Figtree"'].map(f => document.fonts.load(f, "ğşıİçöüĞŞ")));
   const c = document.createElement("canvas"); c.width = 2550; c.height = 1050;
   const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 2550, 1050); x.textAlign = "center"; x.textBaseline = "alphabetic";
-  // İki yüz aynı: üstte söz, altta Başkan
+  // İki yüz aynı: üstte Başkan, altta söz; üstte ve altta boşluk
   const r = $("karakter"); await (r.decode?.().catch(() => {}));
-  let boy = 92, satir;
-  do { x.font = `400 ${boy}px "Alfa Slab One"`; satir = satirla(x, soz, 880); boy -= 4; } while ((satir.length > 4 || satir.length * boy * 1.15 > 380) && boy > 44);
+  const UST = 100, ALT = 100;
+  let boy = 84, satir;
+  do { x.font = `400 ${boy}px "Alfa Slab One"`; satir = satirla(x, soz, 880); boy -= 4; } while ((satir.length > 4 || satir.length * boy * 1.15 > 340) && boy > 42);
   boy += 4; const ara = boy * 1.15, yuk = satir.length * ara;
+  const yaziUst = 1050 - ALT - yuk, resimH = yaziUst - 50 - UST;
   for (const m of [637, 1912]) {
-    const ust = 70 + (380 - yuk) / 2;
-    satir.forEach((s, i) => { x.fillStyle = i === satir.length - 1 && satir.length > 1 ? "#6b3fa0" : "#2a1844"; x.fillText(s, m, ust + boy * .82 + i * ara); });
-    x.fillStyle = "#82b441"; x.beginPath(); x.roundRect(m - 60, ust + yuk + 18, 120, 8, 4); x.fill();
-    const h = 1050 - (ust + yuk + 46) - 20, w = h * r.naturalWidth / r.naturalHeight;
-    x.drawImage(r, m - w / 2, ust + yuk + 46, w, h);
+    const w = resimH * r.naturalWidth / r.naturalHeight; x.drawImage(r, m - w / 2, UST, w, resimH);
+    x.fillStyle = "#82b441"; x.beginPath(); x.roundRect(m - 60, yaziUst - 34, 120, 8, 4); x.fill();
+    satir.forEach((s, i) => { x.fillStyle = i === satir.length - 1 && satir.length > 1 ? "#6b3fa0" : "#2a1844"; x.fillText(s, m, yaziUst + boy * .82 + i * ara); });
   }
   return c;
 }
