@@ -201,7 +201,7 @@ nav button{position:relative}.nsayi{position:absolute;top:0;right:calc(50% - 30p
 .talep{display:flex;gap:12px;padding:12px;margin-bottom:10px}.talep img{width:96px;height:96px;border-radius:12px;object-fit:cover;flex:none;background:#f4ece4}
 .talep .tg{flex:1;min-width:0}.talep b{display:block;font-size:15px}.talep small{display:block;color:var(--soft);font-size:12.5px;margin:3px 0}.talep .th{color:#c0392b;overflow-wrap:anywhere}
 .talep .tsira{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.talep .tsira button,.talep .tsira a{border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;text-decoration:none}
-.talep .onay{background:#82b441;color:#fff}.talep .red{background:var(--bg);color:#c0392b;border:1px solid var(--line)}.talep .tsira a{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.talep .onay{background:#82b441;color:#fff}.talep .red{background:var(--bg);color:#c0392b;border:1px solid var(--line)}.talep .tsira a,.talep .tsira .indir{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .talep.yayinda{border-left:5px solid #82b441}.talep.red-d{opacity:.5}.talep.bekliyor,.talep.hata{border-left:5px solid #e9b949}
 .urun-oner{display:block;font-size:12px;opacity:.85;margin-top:2px}
 .mgiris{padding:14px 16px}.mgiris p{margin:0 0 8px}.mgiris ul{margin:0 0 12px;padding-left:18px;color:var(--soft);font-size:14px}.mgiris li{margin:4px 0}
@@ -457,7 +457,7 @@ body.ciddi-mod .tesvik{display:none!important}
   <p class="hnot" id="kupaSecimBas">ya da Başkan'ın sözlerinden seç:</p>
   <div class="ksecim" id="kupaSecim"></div>
   <img id="kupaOn" alt="Kupa önizlemesi">
-  <div class="sira"><p class="kdurum" id="kupaDurum" role="status"></p><button type="button" id="kupaVazgec">Kapat</button><button type="button" id="kupaIndir">Görseli indir</button><button type="button" class="ana" id="kupaGonder">Shopier'e gönder</button></div>
+  <div class="sira"><p class="kdurum" id="kupaDurum" role="status"></p><button type="button" id="kupaVazgec">Kapat</button><button type="button" class="ana" id="kupaGonder">Shopier'e gönder</button></div>
 </div></div>
 <div class="bildiri" id="bildiri" role="status" hidden></div>
 <script>
@@ -1734,7 +1734,6 @@ for (const [ad, , renk] of BORNOZ) {
 }
 $("kupaVazgec").onclick = () => { $("kupaPerde").hidden = true; };
 $("kupaTasarla").onclick = () => kupaAc("");
-$("kupaIndir").onclick = () => { if (!KUPA.on) return; const a = el("a"); a.href = KUPA.on.toDataURL("image/jpeg", .9); a.download = "Porsuk-Baskan-Kupa.jpg"; a.click(); };
 $("kupaGonder").onclick = () => {
   if (!KUPA.baski) { $("kupaDurum").textContent = "Kupa çiziliyor, bir saniye…"; return; }
   if ($("kupaGonder").disabled) return;
@@ -1787,6 +1786,13 @@ function talepKontrol() {
     if (gorunum === "talepler") talepListe(j);
   }).catch(() => {});
 }
+function talepIndir(url, ad, b) {
+  const yazi = b.textContent; b.disabled = true; b.textContent = "İndiriliyor…";
+  fetch(url, { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(blob => {
+    const u = URL.createObjectURL(blob), a = el("a"); a.href = u; a.download = ad; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 60000);
+  }).catch(() => { window.open(url, "_blank", "noopener"); }).finally(() => { b.disabled = false; b.textContent = yazi; });
+}
 function talepListe(j) {
   const l = $("tListe"); l.textContent = "";
   const a = j.ayar || {};
@@ -1804,7 +1810,11 @@ function talepListe(j) {
     if (k.durum === "bekliyor" || k.durum === "hata") { dugme("Onayla, Shopier'e koy", "onay", "onayla", `${k.soz ? "“" + k.soz.replace(/\n/g, " ") + "”" : "Yazısız Başkan"} kupası Shopier'de satışa çıksın mı?`); dugme("Reddet", "red", "reddet", "Bu talep reddedilsin mi?"); }
     if (k.durum === "hata") dugme("Elle ekledim", "red", "elle");
     if (k.durum === "yayinda" && k.urun) { const u = el("a", "", "Shopier ›"); u.href = k.urun; u.target = "_blank"; u.rel = "noopener"; sira.append(u); }
-    for (const [ad, yol] of [["Baskı PNG", "baski.png"], ["Arka yüz", "arka.jpg"]]) { const u = el("a", "", ad); u.href = `${sunucuKok()}/kupa/${k.id}/${yol}`; u.target = "_blank"; u.rel = "noopener"; sira.append(u); }
+    for (const [ad, yol, dosya] of [["⬇ Baskı dosyası (PNG)", "baski.png", "baski.png"], ["⬇ Ön yüz", "on.jpg", "on-yuz.jpg"], ["⬇ Arka yüz", "arka.jpg", "arka-yuz.jpg"]]) {
+      const b = el("button", "indir", ad); b.type = "button";
+      b.onclick = () => talepIndir(`${sunucuKok()}/kupa/${k.id}/${yol}`, `Porsuk-Baskan-Kupa-${k.id}-${dosya}`, b);
+      sira.append(b);
+    }
     g.append(sira); d.append(img, g); l.append(d);
   }
 }
