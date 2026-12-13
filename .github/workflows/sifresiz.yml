@@ -1,0 +1,27 @@
+name: Padel oyununu şifresiz yap
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sifresiz.yml', '.github/scripts/sifresiz.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ac:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Şifreyi çöz ve index.html'i değiştir
+        env: { GAME_PASSWORD: '${{ secrets.GAME_PASSWORD }}' }
+        run: |
+          if ! grep -q "const D={salt:" index.html; then echo "Oyun zaten şifresiz"; exit 0; fi
+          test -n "$GAME_PASSWORD" || { echo "GAME_PASSWORD yok"; exit 1; }
+          python3 -m pip install --quiet cryptography
+          python3 ios/decrypt.py index.html /tmp/oyun.html "$GAME_PASSWORD"
+          python3 .github/scripts/sifresiz.py /tmp/oyun.html
+          sed -i "s/const CACHE='ppl-v[0-9]*'/const CACHE='ppl-v3'/" sw.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js
+          git commit -m "Padel oyunu şifresiz"
+          git push
