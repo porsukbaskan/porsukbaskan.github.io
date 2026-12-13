@@ -1753,7 +1753,7 @@ function talepKontrol() {
 function talepListe(j) {
   const l = $("tListe"); l.textContent = "";
   const a = j.ayar || {};
-  $("tAyar").innerHTML = ""; $("tAyar").append("Mod: ", el("b", "", a.mod === "otomatik" ? "otomatik" : "onaylı"), " · Fiyat: ", el("b", "", a.fiyat || "AYARLANMADI"), " · Shopier anahtarı: ", el("b", "", a.shopier ? "var" : "YOK"));
+  $("tAyar").innerHTML = ""; $("tAyar").append("Mod: ", el("b", "", a.mod === "otomatik" ? "otomatik" : "onaylı"), " · Fiyat: ", el("b", "", a.fiyat || "AYARLANMADI"), " · Kargo: ", el("b", "", a.kargo || "90 TL sepette"), " · Shopier anahtarı: ", el("b", "", a.shopier ? "var" : "YOK"));
   if (!j.liste?.length) return l.append(el("div", "bos", "Henüz kupa talebi yok."));
   for (const k of j.liste) {
     const d = el("div", "kutu talep " + (k.durum === "red" ? "red-d" : k.durum)), img = el("img"), g = el("div", "tg"), sira = el("div", "tsira");
