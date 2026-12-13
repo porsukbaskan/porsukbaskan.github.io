@@ -133,13 +133,13 @@ input[type=range]{width:150px;accent-color:var(--robe);flex:none}
 .yazi textarea{flex:1;min-width:0;resize:none;max-height:110px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:11px 16px;line-height:1.4}
 .gonder{width:48px;height:48px;border-radius:50%;background:var(--pot);color:#14200a;display:grid;place-items:center;flex:none}
 
-nav{display:grid;grid-template-columns:repeat(6,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav{display:grid;grid-template-columns:repeat(7,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 nav button{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11.5px;font-weight:600;color:var(--soft);padding:4px 0;border-radius:12px}
 nav button[aria-current="page"]{color:var(--ink)}
 nav button[aria-current="page"] svg{background:var(--pot);color:#14200a;border-radius:14px;width:48px;height:26px;padding:2px 12px}
-nav svg.i{width:46px;height:26px;padding:2px 11px}
-nav button{font-size:11px}
-nav button[aria-current="page"] svg{width:46px;padding:2px 11px}
+nav svg.i{width:44px;height:26px;padding:2px 10px}
+nav button{font-size:10.5px}
+nav button[aria-current="page"] svg{width:44px;padding:2px 10px}
 
 .gd{padding:14px 16px;margin-bottom:14px;text-align:left}.gd h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
 .gd blockquote{margin:0 0 8px;font-weight:700;font-size:16px}.gd .gdc{margin:0 0 10px;color:var(--soft);font-size:14.5px}
@@ -419,6 +419,7 @@ body.ciddi-mod .tesvik{display:none!important}
     </form>
   </div>
   <nav id="nav">
+    <button type="button" data-v="menu" aria-label="Ana menü"></button>
     <button type="button" data-v="danis"></button>
     <button type="button" data-v="konular"></button>
     <button type="button" data-v="meydan"></button>
@@ -916,6 +917,7 @@ return { yorum, fal, kupMu, olc };
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const IKON = {
+  menu: '<path d="M4 6.5h16M4 12h16M4 17.5h16"/>',
   danis: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
   konular: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>',
   defter: '<path d="M12 20s-8-4.7-8-10.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5C20 15.300 12 20 12 20z"/>',
@@ -1751,7 +1753,8 @@ function kupalarimCiz() {
   const k = $("kupalarim"), l = kupalarim();
   if (!l.length || !sunucuVar() || navigator.onLine === false) { k.hidden = true; return; }
   fetch(sunucuKok() + "/kupa-durum?idler=" + l.map(x => x.id).join(","), { cache: "no-store" }).then(r => r.json()).then(j => {
-    const red = new Set((j.kupalar || []).filter(x => x.durum === "red").map(x => x.id));
+    const var_ = new Set((j.kupalar || []).map(x => x.id));
+    const red = new Set([...(j.kupalar || []).filter(x => x.durum === "red").map(x => x.id), ...kupalarim().map(x => x.id).filter(id => !var_.has(id))]);
     if (red.size) yaz("kupalarim", kupalarim().filter(x => !red.has(x.id)));
     const g = (j.kupalar || []).filter(x => (x.durum === "yayinda" && x.url) || x.durum === "bekliyor" || x.durum === "hata");
     k.textContent = ""; k.hidden = !g.length; if (!g.length) return;
@@ -1805,10 +1808,11 @@ function talepListe(j) {
     if (k.hata) g.append(el("small", "th", k.hata));
     const dugme = (yazi, sinif, islem, soru) => { const b = el("button", sinif, yazi); b.type = "button"; b.onclick = () => {
       if (soru && !confirm(soru.replace("“”", "Yazısız"))) return; b.disabled = true; b.textContent = "…";
-      talepIstek({ id: k.id, islem }).then(r => { if (r.sonuc?.hata) bildir("Shopier'e eklenemedi, ayrıntı kartta.", 4000); else if (islem === "onayla") bildir("Kupa Shopier'de satışa çıktı 🎉", 4000); talepSayisi(r.bekleyen || 0); yaz("talepGorulen", r.bekleyen || 0); talepListe(r); }).catch(() => { bildir("Bağlantı sorunu"); b.disabled = false; b.textContent = yazi; });
+      talepIstek({ id: k.id, islem }).then(r => { if (r.sonuc?.hata) bildir(islem === "sil" ? "Silinemedi." : "Shopier'e eklenemedi, ayrıntı kartta.", 4000); else if (islem === "sil") bildir("Talep silindi 🗑", 3000); else if (islem === "onayla") bildir("Kupa Shopier'de satışa çıktı 🎉", 4000); talepSayisi(r.bekleyen || 0); yaz("talepGorulen", r.bekleyen || 0); talepListe(r); }).catch(() => { bildir("Bağlantı sorunu"); b.disabled = false; b.textContent = yazi; });
     }; sira.append(b); };
     if (k.durum === "bekliyor" || k.durum === "hata") { dugme("Onayla, Shopier'e koy", "onay", "onayla", `${k.soz ? "“" + k.soz.replace(/\n/g, " ") + "”" : "Yazısız Başkan"} kupası Shopier'de satışa çıksın mı?`); dugme("Reddet", "red", "reddet", "Bu talep reddedilsin mi?"); }
     if (k.durum === "hata") dugme("Elle ekledim", "red", "elle");
+    dugme("🗑 Sil", "red", "sil", (k.durum === "yayinda" ? "Bu kupa Shopier'de satışta. Buradan silmek Shopier'deki ürünü kaldırmaz; onu Shopier panelinden ayrıca kaldırman gerekir.\n\n" : "") + "Bu talep ve görselleri kalıcı olarak silinsin mi?");
     if (k.durum === "yayinda" && k.urun) { const u = el("a", "", "Shopier ›"); u.href = k.urun; u.target = "_blank"; u.rel = "noopener"; sira.append(u); }
     for (const [ad, yol, dosya] of [["⬇ Baskı dosyası (PNG)", "baski.png", "baski.png"], ["⬇ Ön yüz", "on.jpg", "on-yuz.jpg"], ["⬇ Arka yüz", "arka.jpg", "arka-yuz.jpg"]]) {
       const b = el("button", "indir", ad); b.type = "button";
@@ -2092,8 +2096,8 @@ document.addEventListener("click", e => {
 });
 
 /* ---- Bağlantılar ---- */
-const ADLAR = { danis: "Danış", konular: "Konular", meydan: "Meydan", dukkan: "Dükkân", defter: "Defter", ayar: "Ayarlar" };
-document.querySelectorAll("#nav button").forEach(b => { b.innerHTML = ikon(b.dataset.v); b.append(ADLAR[b.dataset.v]); b.onclick = () => goster(b.dataset.v); });
+const ADLAR = { menu: "Menü", danis: "Danış", konular: "Konular", meydan: "Meydan", dukkan: "Dükkân", defter: "Defter", ayar: "Ayarlar" };
+document.querySelectorAll("#nav button").forEach(b => { b.innerHTML = ikon(b.dataset.v); b.append(ADLAR[b.dataset.v]); b.onclick = () => b.dataset.v === "menu" ? acilisAc() : goster(b.dataset.v); });
 document.querySelector(".gonder").innerHTML = ikon("gonder");
 { const b = el("button", "", "⚖️ Başkan'ın Hükmü"); b.type = "button"; b.onclick = hukumAc; $("cipler").append(b); }
 { const b = el("button", "", "☕ Kupanı tasarla"); b.type = "button"; b.onclick = () => kupaAc(""); $("cipler").append(b); }
@@ -2145,6 +2149,7 @@ $("kur").onclick = async () => { if (!kurOlayi) return; kurOlayi.prompt(); await
 
 ayarCiz(); sohbetCiz(); goster("danis"); sesDurumu();
 /* Açılış ekranı: her açılışta Kupanı Tasarla ve Başkan'a Danış */
+function acilisAc() { sus(); const a = $("acilis"); a.classList.remove("cik"); a.hidden = false; a.scrollTop = 0; setTimeout(() => $("acDukkan")?.focus(), 50); }
 function acilisKapat(sonra) { const a = $("acilis"); a.classList.add("cik"); setTimeout(() => { a.hidden = true; a.classList.remove("cik"); sonra?.(); }, 260); }
 $("acResim").src = $("acDanisResim").src = $("karakter").src;
 $("acDukkan").addEventListener("click", () => setTimeout(() => acilisKapat(() => goster("dukkan")), 300));
