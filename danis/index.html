@@ -168,6 +168,8 @@ nav button[aria-current="page"] svg{width:46px;padding:2px 11px}
 .htaraf{background:var(--bg);border-radius:14px;padding:10px}.htaraf input,.htaraf textarea{background:var(--card)}.htaraf textarea{margin-top:6px}
 .hukum .balon{border:2px solid #b8860b;position:relative;padding-bottom:34px}
 .hukum .balon::after{content:"MÜHÜRLÜ KARAR";position:absolute;right:10px;bottom:8px;font:400 11px "Alfa Slab One",Georgia,serif;color:#b8860b;border:2px solid #b8860b;border-radius:6px;padding:2px 6px;transform:rotate(-6deg)}
+.kyaz{font-weight:700;font-size:14px;display:block;text-align:left}.kyaz textarea{display:block;width:100%;margin-top:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 11px;color:inherit;resize:none;font:inherit;font-weight:500}
+.kupatasarla{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px;margin-bottom:12px;color:inherit}.kupatasarla span{font-size:30px}.kupatasarla div{flex:1}.kupatasarla small{display:block;color:var(--soft);font-size:13px}.kupatasarla em{font-style:normal;font-size:22px;color:var(--soft)}
 .ksecim{display:flex;flex-direction:column;gap:6px}.ksecim button{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:14px}
 .ksecim button[aria-pressed="true"]{border:2px solid var(--pot);font-weight:700}
 .kform img{width:100%;aspect-ratio:1;border-radius:14px;background:#f4ece4;object-fit:cover}.kform img[src=""]{visibility:hidden}
@@ -296,6 +298,7 @@ body.ciddi-mod .tesvik{display:none!important}
 
     <section id="v-dukkan" hidden>
       <h2>Başkanın Dükkânı</h2>
+      <button type="button" class="kutu kupatasarla" id="kupaTasarla"><span>☕</span><div><b>Kendi kupanı tasarla</b><small>Sözünü yaz, Başkan'lı kupan çizilsin, Shopier'de satışa çıksın.</small></div><em aria-hidden="true">›</em></button>
       <div class="kutu hsoz" id="hSoz" hidden></div>
       <div class="kutu kupalarim" id="kupalarim" hidden></div>
       <div class="vitrin"><span>“Racon bedava, kupası dükkânda evlat.”</span><a href="https://www.shopier.com/porsukbaskan" target="_blank" rel="noopener"><b>Başkanın Ürünleri için Tıklayın</b></a></div>
@@ -418,7 +421,9 @@ body.ciddi-mod .tesvik{display:none!important}
   <div class="sira"><button type="button" id="hVazgec">Vazgeç</button><button type="submit" class="ana">Hükmü ver</button></div>
 </form></div>
 <div class="perde" id="kupaPerde" hidden role="dialog" aria-label="Kupasını bas"><div class="hform kform">
-  <h3>☕ Kupasını bas</h3><p class="hnot">Kupaya basılacak cümleyi seç. Kupa Başkan'ın onayından sonra Shopier'de satışa çıkar. Günde en fazla 3 kupa.</p>
+  <h3>☕ Kupanı tasarla</h3><p class="hnot">Kendi sözünü yaz ya da Başkan'ın cümlelerinden birini seç. Kupa Başkan'ın onayından sonra Shopier'de satışa çıkar. Günde en fazla 3 kupa.</p>
+  <label class="kyaz">Kendi sözün<textarea id="kupaYaz" rows="2" maxlength="140" placeholder="Örn. Pazartesiye kahvesiz girilmez."></textarea></label>
+  <p class="hnot" id="kupaSecimBas">ya da Başkan'ın sözlerinden seç:</p>
   <div class="ksecim" id="kupaSecim"></div>
   <img id="kupaOn" alt="Kupa önizlemesi">
   <p class="kdurum" id="kupaDurum" role="status"></p>
@@ -1597,23 +1602,36 @@ function kupaMockup(baski, merkez) {
 }
 function kupaAc(metin) {
   if (!sunucuVar() || navigator.onLine === false) return bildir("Kupa için internet gerekli.");
-  const l = cumleler(metin);
-  if (!l.length) return bildir("Bu cevapta kupaya sığacak kısa bir cümle yok.");
-  const liste = $("kupaSecim"); liste.textContent = "";
+  const l = metin ? cumleler(metin) : [];
+  const liste = $("kupaSecim"); liste.textContent = ""; $("kupaYaz").value = "";
   l.forEach((s, i) => { const b = el("button", "", s); b.type = "button"; b.onclick = () => kupaSec(s, b); liste.append(b); if (!i) setTimeout(() => kupaSec(s, b), 0); });
+  $("kupaSecimBas").hidden = !l.length;
+  if (!l.length) { KUPA.soz = ""; KUPA.baski = null; $("kupaOn").src = ""; setTimeout(() => $("kupaYaz").focus(), 150); }
   $("kupaDurum").textContent = ""; $("kupaGonder").disabled = false; $("kupaPerde").hidden = false;
 }
+let kupaYazZaman = null;
+$("kupaYaz").addEventListener("input", () => {
+  clearTimeout(kupaYazZaman);
+  kupaYazZaman = setTimeout(() => {
+    const t = $("kupaYaz").value.replace(/\s+/g, " ").trim();
+    if ([...t].length < 8) { if (!t && !$("kupaSecim").children.length) { KUPA.soz = ""; $("kupaOn").src = ""; } $("kupaDurum").textContent = t ? "Söz en az 8 karakter olmalı." : ""; return; }
+    kupaSec(t, null);
+  }, 450);
+});
 async function kupaSec(soz, dugme) {
   KUPA.soz = soz; $("kupaSecim").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === dugme));
+  if (dugme) $("kupaYaz").value = "";
   $("kupaOn").src = ""; $("kupaDurum").textContent = "Kupa çiziliyor…";
   KUPA.baski = await baskiCiz(soz); KUPA.on = kupaMockup(KUPA.baski, 637); KUPA.arka = kupaMockup(KUPA.baski, 1912);
   if (KUPA.soz !== soz) return;
   $("kupaOn").src = KUPA.on.toDataURL("image/jpeg", .85); $("kupaDurum").textContent = "";
 }
 $("kupaVazgec").onclick = () => { $("kupaPerde").hidden = true; };
+$("kupaTasarla").onclick = () => kupaAc("");
 $("kupaIndir").onclick = () => { if (!KUPA.on) return; const a = el("a"); a.href = KUPA.on.toDataURL("image/jpeg", .9); a.download = "Porsuk-Baskan-Kupa.jpg"; a.click(); };
 $("kupaGonder").onclick = () => {
-  if (!KUPA.baski || $("kupaGonder").disabled) return;
+  if (!KUPA.baski || !KUPA.soz) { $("kupaDurum").textContent = "Önce kupaya basılacak sözü yaz ya da seç."; return; }
+  if ($("kupaGonder").disabled) return;
   $("kupaGonder").disabled = true; $("kupaDurum").textContent = "Başkan'a gönderiliyor…";
   const govde = { cihaz: cihazKimligi(), soz: KUPA.soz, on: KUPA.on.toDataURL("image/jpeg", .86), arka: KUPA.arka.toDataURL("image/jpeg", .86), baski: KUPA.baski.toDataURL("image/png") };
   fetch(sunucuKok() + "/kupa", { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(govde) }).then(r => r.json()).then(j => {
@@ -1957,6 +1975,7 @@ const ADLAR = { danis: "Danış", konular: "Konular", meydan: "Meydan", dukkan: 
 document.querySelectorAll("#nav button").forEach(b => { b.innerHTML = ikon(b.dataset.v); b.append(ADLAR[b.dataset.v]); b.onclick = () => goster(b.dataset.v); });
 document.querySelector(".gonder").innerHTML = ikon("gonder");
 { const b = el("button", "", "⚖️ Başkan'ın Hükmü"); b.type = "button"; b.onclick = hukumAc; $("cipler").append(b); }
+{ const b = el("button", "", "☕ Kupanı tasarla"); b.type = "button"; b.onclick = () => kupaAc(""); $("cipler").append(b); }
 { const b = el("button", "", "🗳️ Anketler"); b.type = "button"; b.onclick = () => { goster("konular"); setTimeout(() => $("anketler")?.scrollIntoView({ behavior: "smooth" }), 400); }; $("cipler").append(b); }
 { const b = el("button", "", "☕ Kahve falı"); b.type = "button"; b.onclick = () => fotoSec("fal"); $("cipler").append(b); }
 for (const id of ["patron", "uyku", "ayrilik", "para", "sinav", "komsu", "erteleme", "yemek"]) {
