@@ -312,7 +312,8 @@ body.ciddi-mod .tesvik{display:none!important}
     </section>
 
     <section id="v-talepler" hidden>
-      <h2>☕ Kupa Talepleri</h2>
+      <h2>🛠️ Yönetici Paneli</h2>
+      <p class="tayar">Kupa baskı talepleri burada. Onayladığın kupa Shopier mağazanda satışa çıkar.</p>
       <div class="kutu tgiris" id="tGiris" hidden>
         <p>Bu bölüm yalnızca yönetici içindir. Cloudflare'de belirlediğin yönetici parolasını gir; bu telefonda hatırlanır.</p>
         <input type="password" id="tParola" autocomplete="current-password" placeholder="Yönetici parolası">
@@ -352,6 +353,7 @@ body.ciddi-mod .tesvik{display:none!important}
 
     <section id="v-ayar" hidden>
       <h2>Ayarlar</h2>
+      <div class="kutu ypanel"><div class="ayar"><div>🛠️ Yönetici Paneli<small>Kupa baskı taleplerini gör, onayla; Shopier'de satışa çıksın.</small></div><button type="button" class="kucuk talepdugme" id="talepAc">Aç<span class="tsayi" id="talepSayi" hidden></span></button></div></div>
       <div class="kutu">
         <div class="ayar"><div>Yapay zekâ ile cevap<small id="yzDurum">Bağlantı aranıyor...</small></div><button type="button" class="anahtar" id="yzAnahtar" role="switch" aria-label="Yapay zekâ ile cevap"></button></div>
         <div class="ayar ses-ayar"><div>Sesli cevap<small id="sesDurum">Başkan cevabı yüksek sesle okur.</small></div><button type="button" class="anahtar" id="sesAnahtar" role="switch" aria-label="Sesli cevap"></button></div>
@@ -372,7 +374,6 @@ body.ciddi-mod .tesvik{display:none!important}
         <div class="ayar"><div>Sohbeti sil</div><button type="button" class="dugme ikincil" id="sil">Sil</button></div>
         <div class="ayar"><div>Defteri boşalt</div><button type="button" class="dugme ikincil" id="bosalt">Boşalt</button></div>
       </div>
-      <div class="kutu"><div class="ayar"><div>Yönetici<small>Kupa taleplerini onayla, Shopier'e koy</small></div><button type="button" class="kucuk talepdugme" id="talepAc">Talepler<span class="tsayi" id="talepSayi" hidden></span></button></div></div>
       <a class="vitrin dukkan" href="https://www.shopier.com/porsukbaskan" target="_blank" rel="noopener"><span>Shopier dükkânı</span><b>Başkanın Ürünleri için Tıklayın</b></a>
       <p class="bos">Başkan mizah içindir; doktor, avukat veya uzman yerine geçmez. Acil durumda 112'yi ara.</p>
     </section>
@@ -1555,21 +1556,18 @@ async function baskiCiz(soz) {
   await Promise.all(['400 100px "Alfa Slab One"', '800 40px "Figtree"', '700 40px "Figtree"'].map(f => document.fonts.load(f, "ğşıİçöüĞŞ")));
   const c = document.createElement("canvas"); c.width = 2550; c.height = 1050;
   const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 2550, 1050); x.textAlign = "center"; x.textBaseline = "alphabetic";
-  // A yüzü: söz
-  let boy = 112, satir;
-  do { x.font = `400 ${boy}px "Alfa Slab One"`; satir = satirla(x, soz, 960); boy -= 6; } while ((satir.length > 5 || satir.length * boy * 1.18 > 640) && boy > 52);
-  boy += 6; const ara = boy * 1.17, yuk = satir.length * ara, ust = 525 - (yuk + 260) / 2;
-  x.fillStyle = "#82b441"; x.font = '400 150px "Alfa Slab One"'; x.fillText("“", 637, ust + 110);
-  x.font = `400 ${boy}px "Alfa Slab One"`;
-  satir.forEach((s, i) => { x.fillStyle = i === satir.length - 1 && satir.length > 1 ? "#6b3fa0" : "#2a1844"; x.fillText(s, 637, ust + 150 + boy + i * ara); });
-  const alt = ust + 150 + yuk + 40;
-  x.fillStyle = "#82b441"; x.beginPath(); x.roundRect(577, alt, 120, 8, 4); x.fill();
-  x.fillStyle = "#6b3fa0"; x.font = '800 44px "Figtree"'; x.letterSpacing = "6px"; x.fillText("PORSUK BAŞKAN", 640, alt + 84); x.letterSpacing = "0px";
-  // B yüzü: karakter
+  // İki yüz aynı: üstte söz, altta Başkan
   const r = $("karakter"); await (r.decode?.().catch(() => {}));
-  const h = 780, w = h * r.naturalWidth / r.naturalHeight; x.drawImage(r, 1912 - w / 2, 40, w, h);
-  x.fillStyle = "#2a1844"; x.font = '400 72px "Alfa Slab One"'; x.letterSpacing = "3px"; x.fillText("PORSUK BAŞKAN", 1912, 905);
-  x.fillStyle = "#82b441"; x.font = '700 40px "Figtree"'; x.letterSpacing = "2px"; x.fillText("@porsukbaskan", 1912, 965); x.letterSpacing = "0px";
+  let boy = 92, satir;
+  do { x.font = `400 ${boy}px "Alfa Slab One"`; satir = satirla(x, soz, 880); boy -= 4; } while ((satir.length > 4 || satir.length * boy * 1.15 > 380) && boy > 44);
+  boy += 4; const ara = boy * 1.15, yuk = satir.length * ara;
+  for (const m of [637, 1912]) {
+    const ust = 70 + (380 - yuk) / 2;
+    satir.forEach((s, i) => { x.fillStyle = i === satir.length - 1 && satir.length > 1 ? "#6b3fa0" : "#2a1844"; x.fillText(s, m, ust + boy * .82 + i * ara); });
+    x.fillStyle = "#82b441"; x.beginPath(); x.roundRect(m - 60, ust + yuk + 18, 120, 8, 4); x.fill();
+    const h = 1050 - (ust + yuk + 46) - 20, w = h * r.naturalWidth / r.naturalHeight;
+    x.drawImage(r, m - w / 2, ust + yuk + 46, w, h);
+  }
   return c;
 }
 function kupaMockup(baski, merkez) {
