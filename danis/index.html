@@ -1595,6 +1595,9 @@ async function baskiCiz(soz, renk = "Mor") {
   const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 2550, 1050); x.textAlign = "center"; x.textBaseline = "alphabetic";
   // İki yüz aynı: üstte Başkan, altta söz; üstte ve altta boşluk
   const r = await boyaliKarakter(renk), rw = r.naturalWidth || r.width, rh = r.naturalHeight || r.height;
+  // Vurgulu satır bornozla aynı renkte; açık tonlar beyaz kupada okunsun diye biraz koyulaştırılır
+  const br = (BORNOZ.find(b => b[0] === renk) || BORNOZ[0])[1];
+  const vurgu = br ? (([h, ss, l]) => { const [a, b, c] = hsl2rgb(h, ss, Math.min(l, .44)); return `rgb(${a | 0},${b | 0},${c | 0})`; })(br) : "#6b3fa0";
   const UST = 100, ALT = 100;
   let boy = 84, satir;
   do { x.font = `400 ${boy}px "Alfa Slab One"`; satir = satirla(x, soz, 880); boy -= 4; } while ((satir.length > 4 || satir.length * boy * 1.15 > 340) && boy > 42);
@@ -1603,7 +1606,7 @@ async function baskiCiz(soz, renk = "Mor") {
   for (const m of [637, 1912]) {
     const w = resimH * rw / rh; x.drawImage(r, m - w / 2, UST, w, resimH);
     x.fillStyle = "#82b441"; x.beginPath(); x.roundRect(m - 60, yaziUst - 34, 120, 8, 4); x.fill();
-    satir.forEach((s, i) => { x.fillStyle = i === satir.length - 1 && satir.length > 1 ? "#6b3fa0" : "#2a1844"; x.fillText(s, m, yaziUst + boy * .82 + i * ara); });
+    satir.forEach((s, i) => { x.fillStyle = i === satir.length - 1 && satir.length > 1 ? vurgu : "#2a1844"; x.fillText(s, m, yaziUst + boy * .82 + i * ara); });
   }
   return c;
 }
