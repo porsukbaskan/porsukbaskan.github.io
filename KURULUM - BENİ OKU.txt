@@ -2,7 +2,7 @@ PORSUK BAŞKAN PADEL LİGİ - KURULUM
 ==================================
 
 Bu klasör oyunun tamamıdır. İnternet gerekmez, ek program gerekmez.
-Oyun şifrelidir. Açılışta şifre sorulur.
+Oyun şifresizdir; doğrudan açılır.
 Oyun Türkçe ve İngilizce oynanabilir (ana menüde 🌐 düğmesi).
 
 ---------------------------------------------------------------
