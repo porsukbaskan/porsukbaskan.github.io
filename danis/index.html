@@ -1752,11 +1752,15 @@ function kupalarimCiz() {
   const k = $("kupalarim"), l = kupalarim();
   if (!l.length || !sunucuVar() || navigator.onLine === false) { k.hidden = true; return; }
   fetch(sunucuKok() + "/kupa-durum?idler=" + l.map(x => x.id).join(","), { cache: "no-store" }).then(r => r.json()).then(j => {
-    k.textContent = ""; k.hidden = false; k.append(el("h3", "", "☕ Senin kupaların"));
-    for (const x of j.kupalar || []) {
+    const red = new Set((j.kupalar || []).filter(x => x.durum === "red").map(x => x.id));
+    if (red.size) yaz("kupalarim", kupalarim().filter(x => !red.has(x.id)));
+    const g = (j.kupalar || []).filter(x => (x.durum === "yayinda" && x.url) || x.durum === "bekliyor" || x.durum === "hata");
+    k.textContent = ""; k.hidden = !g.length; if (!g.length) return;
+    k.append(el("h3", "", "☕ Senin kupaların"));
+    for (const x of g) {
       const s = el("div", "kp"); s.append(el("span", "", (x.soz ? "“" + x.soz.replace(/\n/g, " ") + "”" : "Yazısız Başkan kupası") + (x.renk === "Noel Baba" ? " · 🎅 Noel Baba" : x.renk && x.renk !== "Mor" ? " · " + x.renk + " bornoz" : "")));
       if (x.durum === "yayinda" && x.url) { const a = el("a", "", "Shopier'den al ›"); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; s.append(a); }
-      else s.append(el("small", "", x.durum === "red" ? "Başkan onaylamadı" : "Başkan'ın onayında"));
+      else s.append(el("small", "", "Başkan'ın onayında"));
       k.append(s);
     }
   }).catch(() => { k.hidden = true; });
