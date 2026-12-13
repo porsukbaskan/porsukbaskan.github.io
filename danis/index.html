@@ -185,6 +185,9 @@ nav button[aria-current="page"] svg{width:46px;padding:2px 11px}
 .aikon{width:46px;height:62px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 4px #0003)}
 a.asecim{text-decoration:none}.asecim.dukkanim{background:linear-gradient(135deg,#a9d86a,#7fb33c)}
 .asecim.kupa{background:linear-gradient(135deg,#ffdc80,#f2b632)}.asecim.danis{background:linear-gradient(135deg,#fbf6ea,#e6dcf3)}
+.hform>*{flex-shrink:0}
+.kform .sira{position:sticky;bottom:-16px;background:var(--card);margin:0 -16px -16px;padding:10px 16px 14px;border-top:1px solid var(--line);z-index:1}
+.perde .kdurum{line-height:1.4;flex-basis:100%;margin-bottom:2px}.perde .kdurum:empty{display:none}
 .ksecim{display:flex;flex-direction:column;gap:6px}.ksecim button{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:14px}
 .ksecim button[aria-pressed="true"]{border:2px solid var(--pot);font-weight:700}
 .kform img{width:100%;aspect-ratio:1;border-radius:14px;background:#f4ece4;object-fit:cover}.kform img[src=""]{visibility:hidden}
@@ -313,7 +316,7 @@ body.ciddi-mod .tesvik{display:none!important}
 
     <section id="v-dukkan" hidden>
       <h2>Başkanın Dükkânı</h2>
-      <button type="button" class="kutu kupatasarla" id="kupaTasarla"><span>☕</span><div><b>Kendi kupanı tasarla</b><small>Sözünü yaz, Başkan'lı kupan çizilsin, Shopier'de satışa çıksın.</small></div><em aria-hidden="true">›</em></button>
+      <button type="button" class="kutu kupatasarla" id="kupaTasarla"><span>☕</span><div><b>Kendi kupanı tasarla</b><small>Sözünü yaz, Başkan'lı porselen kupan çizilsin, onaylanınca Shopier'den al.</small></div><em aria-hidden="true">›</em></button>
       <div class="kutu hsoz" id="hSoz" hidden></div>
       <div class="kutu kupalarim" id="kupalarim" hidden></div>
       <div class="vitrin"><span>“Racon bedava, kupası dükkânda evlat.”</span><a href="https://www.shopier.com/porsukbaskan" target="_blank" rel="noopener"><b>Başkanın Ürünleri için Tıklayın</b></a></div>
@@ -443,19 +446,18 @@ body.ciddi-mod .tesvik{display:none!important}
     <p>Hoş geldin evlat! Bugün ne yapıyoruz?</p>
     <a class="asecim dukkanim" id="acDukkan" href="https://www.shopier.com/porsukbaskan" target="_blank" rel="noopener"><span>🛍️</span><div><b>Başkanın Dükkânı</b><small>Kupalar, maskotlar, termoslar ve daha fazlası Shopier'de.</small></div><em aria-hidden="true">›</em></a>
 
-    <button type="button" class="asecim kupa" id="acKupa"><span>☕</span><div><b>Kupanı Tasarla</b><small>Kendi sözünü yaz, bornoz rengini seç; Başkan'lı kupan Shopier'de satışa çıksın.</small></div><em aria-hidden="true">›</em></button>
+    <button type="button" class="asecim kupa" id="acKupa"><span>☕</span><div><b>Kupanı Tasarla</b><small>Kendi sözünü yaz, bornoz rengini seç; Başkan onaylayınca kupanı Shopier'den al.</small></div><em aria-hidden="true">›</em></button>
     <button type="button" class="asecim danis" id="acDanis"><img class="aikon" id="acDanisResim" alt=""><div><b>Başkan'a Danış</b><small>Derdini anlat, Başkan raconunu kessin. Fal, hüküm, anket hepsi burada.</small></div><em aria-hidden="true">›</em></button>
  </div>
 </div>
 <div class="perde" id="kupaPerde" hidden role="dialog" aria-label="Kupasını bas"><div class="hform kform">
-  <h3>☕ Kupanı tasarla</h3><p class="hnot">Kendi sözünü yaz ya da Başkan'ın cümlelerinden birini seç. Kupa Başkan'ın onayından sonra Shopier'de satışa çıkar. Günde en fazla 3 kupa.</p>
+  <h3>☕ Kupanı tasarla</h3><p class="hnot">Kendi sözünü yaz, bornoz rengini seç ve <b>Shopier'e gönder</b>. Başkan onaylayınca kupanı Shopier'den alabilirsin. Porselen kupa, günde en fazla 3 tasarım.</p>
   <label class="kyaz">Kendi sözün<textarea id="kupaYaz" rows="3" maxlength="300" placeholder="Örn. Pazartesiye kahvesiz girilmez."></textarea></label>
   <div class="kyaz">Bornoz rengi ya da kostüm<div class="krenk" id="kupaRenk"></div></div>
   <p class="hnot" id="kupaSecimBas">ya da Başkan'ın sözlerinden seç:</p>
   <div class="ksecim" id="kupaSecim"></div>
   <img id="kupaOn" alt="Kupa önizlemesi">
-  <p class="kdurum" id="kupaDurum" role="status"></p>
-  <div class="sira"><button type="button" id="kupaVazgec">Kapat</button><button type="button" id="kupaIndir">Görseli indir</button><button type="button" class="ana" id="kupaGonder">Satışa çıksın</button></div>
+  <div class="sira"><p class="kdurum" id="kupaDurum" role="status"></p><button type="button" id="kupaVazgec">Kapat</button><button type="button" id="kupaIndir">Görseli indir</button><button type="button" class="ana" id="kupaGonder">Shopier'e gönder</button></div>
 </div></div>
 <div class="bildiri" id="bildiri" role="status" hidden></div>
 <script>
@@ -1675,7 +1677,7 @@ function kupaAc(metin) {
     ornekKupa();
     setTimeout(() => $("kupaYaz").focus(), 150);
   }
-  $("kupaDurum").textContent = ""; $("kupaGonder").disabled = false; $("kupaPerde").hidden = false;
+  $("kupaDurum").textContent = ""; $("kupaGonder").disabled = false; $("kupaGonder").textContent = "Shopier'e gönder"; $("kupaPerde").hidden = false;
 }
 let kupaYazZaman = null;
 $("kupaYaz").addEventListener("input", () => {
@@ -1683,7 +1685,7 @@ $("kupaYaz").addEventListener("input", () => {
   kupaYazZaman = setTimeout(() => {
     const t = $("kupaYaz").value.replace(/\s+/g, " ").trim();
     if ([...t].length < 2) { if (!t && !$("kupaSecim").children.length) { KUPA.soz = ""; $("kupaOn").src = ""; } $("kupaDurum").textContent = ""; return; }
-    kupaSec(t, null);
+    $("kupaGonder").disabled = false; $("kupaGonder").textContent = "Shopier'e gönder"; kupaSec(t, null);
   }, 450);
 });
 async function kupaSec(soz, dugme) {
@@ -1697,7 +1699,7 @@ async function kupaSec(soz, dugme) {
 for (const [ad, , renk] of BORNOZ) {
   const noel = ad === "Noel Baba", b = el("button", "renkb" + (noel ? " noel" : "")); b.type = "button"; b.title = ad; b.setAttribute("aria-label", noel ? "Noel Baba kostümü ve şapkası" : ad + " bornoz"); b.style.setProperty("--r", renk);
   b.append(el("i", "", noel ? "🎅" : ""), el("span", "", noel ? "🎄 Noel" : ad)); b.setAttribute("aria-pressed", ad === "Mor");
-  b.onclick = () => { KUPA.renk = ad; $("kupaRenk").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); $("kupaGonder").disabled = false; if (KUPA.soz) kupaSec(KUPA.soz, $("kupaSecim").querySelector('[aria-pressed="true"]')); else if (!$("kupaYaz").value.trim()) ornekKupa(); };
+  b.onclick = () => { KUPA.renk = ad; $("kupaRenk").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); $("kupaGonder").disabled = false; $("kupaGonder").textContent = "Shopier'e gönder"; if (KUPA.soz) kupaSec(KUPA.soz, $("kupaSecim").querySelector('[aria-pressed="true"]')); else if (!$("kupaYaz").value.trim()) ornekKupa(); };
   $("kupaRenk").append(b);
 }
 $("kupaVazgec").onclick = () => { $("kupaPerde").hidden = true; };
@@ -1706,13 +1708,14 @@ $("kupaIndir").onclick = () => { if (!KUPA.on) return; const a = el("a"); a.href
 $("kupaGonder").onclick = () => {
   if (!KUPA.baski || !KUPA.soz) { $("kupaDurum").textContent = "Önce kupaya basılacak sözü yaz ya da seç."; return; }
   if ($("kupaGonder").disabled) return;
-  $("kupaGonder").disabled = true; $("kupaDurum").textContent = "Başkan'a gönderiliyor…";
+  $("kupaGonder").disabled = true; $("kupaDurum").textContent = "Shopier'e gönderiliyor…";
   const govde = { cihaz: cihazKimligi(), soz: KUPA.soz, renk: KUPA.renk, on: KUPA.on.toDataURL("image/jpeg", .86), arka: KUPA.arka.toDataURL("image/jpeg", .86), baski: KUPA.baski.toDataURL("image/png") };
   fetch(sunucuKok() + "/kupa", { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(govde) }).then(r => r.json()).then(j => {
     if (!j.tamam) { $("kupaDurum").textContent = j.hata || "Gönderilemedi."; $("kupaGonder").disabled = false; return; }
     const k = kupalarim().filter(x => x.id !== j.id); k.unshift({ id: j.id, soz: KUPA.soz, renk: KUPA.renk }); yaz("kupalarim", k.slice(0, 20));
-    $("kupaDurum").textContent = j.durum === "yayinda" ? "Kupan Shopier'de satışta! 🎉" : j.ayni ? "Bu sözün kupası zaten hazırlanmış; Dükkân'daki 'Senin kupaların' listesine eklendi." : "Kupan Başkan'ın onayına gitti. Onaylanınca Shopier'de satışa çıkar; durumunu Dükkân'da görebilirsin.";
-    if (j.url) { const a = el("a", "", "Shopier'de gör ›"); a.href = j.url; a.target = "_blank"; a.rel = "noopener"; $("kupaDurum").append(" ", a); }
+    $("kupaGonder").textContent = "Gönderildi ✓";
+    $("kupaDurum").textContent = j.durum === "yayinda" ? "Kupan Shopier'de hazır! 🎉 Hemen alabilirsin." : j.ayni ? "Bu tasarım zaten gönderilmiş; Dükkân'daki 'Senin kupaların' listesinden takip edebilirsin." : "Kupan Shopier'e gönderildi! ☕ Başkan onaylayınca kupanı Shopier'den alabilirsin. Durumunu Dükkân → Senin kupaların bölümünden takip et.";
+    if (j.url) { const a = el("a", "", "Shopier'den al ›"); a.href = j.url; a.target = "_blank"; a.rel = "noopener"; $("kupaDurum").append(" ", a); }
   }).catch(() => { $("kupaDurum").textContent = "Bağlantı sorunu, tekrar dene."; $("kupaGonder").disabled = false; });
 };
 function kupalarimCiz() {
@@ -1722,8 +1725,8 @@ function kupalarimCiz() {
     k.textContent = ""; k.hidden = false; k.append(el("h3", "", "☕ Senin kupaların"));
     for (const x of j.kupalar || []) {
       const s = el("div", "kp"); s.append(el("span", "", "“" + x.soz + "”" + (x.renk === "Noel Baba" ? " · 🎅 Noel Baba" : x.renk && x.renk !== "Mor" ? " · " + x.renk + " bornoz" : "")));
-      if (x.durum === "yayinda" && x.url) { const a = el("a", "", "Satışta ›"); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; s.append(a); }
-      else s.append(el("small", "", x.durum === "red" ? "Uygun bulunmadı" : "Onay bekliyor"));
+      if (x.durum === "yayinda" && x.url) { const a = el("a", "", "Shopier'den al ›"); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; s.append(a); }
+      else s.append(el("small", "", x.durum === "red" ? "Başkan onaylamadı" : "Başkan'ın onayında"));
       k.append(s);
     }
   }).catch(() => { k.hidden = true; });
