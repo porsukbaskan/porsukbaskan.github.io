@@ -1612,8 +1612,16 @@ function cumleler(metin) {
   return [...new Set(l.map(s => s.charAt(0).toLocaleUpperCase("tr-TR") + s.slice(1)))].slice(0, 6);
 }
 function satirla(ctx, metin, genislik) {
-  const kelime = metin.split(" "), satir = []; let s = "";
-  for (const k of kelime) { const d = s ? s + " " + k : k; if (ctx.measureText(d).width > genislik && s) { satir.push(s); s = k; } else s = d; }
+  // Kelimeleri satırlara dizer; tek başına sığmayan uzun kelimeyi harf harf böler
+  const parcalar = [];
+  for (const k of metin.split(/\s+/).filter(Boolean)) {
+    if (ctx.measureText(k).width <= genislik) { parcalar.push(k); continue; }
+    let p = "";
+    for (const h of k) { if (ctx.measureText(p + h + "-").width > genislik && p) { parcalar.push(p + "-"); p = h; } else p += h; }
+    if (p) parcalar.push(p);
+  }
+  const satir = []; let s = "";
+  for (const k of parcalar) { const d = s ? s + " " + k : k; if (ctx.measureText(d).width > genislik && s) { satir.push(s); s = k; } else s = d; }
   if (s) satir.push(s); return satir;
 }
 async function baskiCiz(soz, renk = "Mor") {
@@ -1626,9 +1634,15 @@ async function baskiCiz(soz, renk = "Mor") {
   const br = (BORNOZ.find(b => b[0] === renk) || BORNOZ[0])[1];
   const vurgu = br ? (([h, ss, l]) => { const [a, b, c] = hsl2rgb(h, ss, Math.min(l, .44)); return `rgb(${a | 0},${b | 0},${c | 0})`; })(br) : "#6b3fa0";
   const UST = 100, ALT = 100;
-  let boy = 84, satir;
-  do { x.font = `400 ${boy}px "Alfa Slab One"`; satir = satirla(x, soz, 880); boy -= 4; } while ((satir.length > 8 || satir.length * boy * 1.15 > (satir.length > 4 ? 520 : 340)) && boy > 26);
-  boy += 4; const ara = boy * 1.15, yuk = satir.length * ara;
+  // Yazı yüzün ortasındaki güvenli alana sığana kadar küçülür (öbür yüze ve kenar kıvrımına taşmaz)
+  const GENIS = 760, YUKSEK = 470;
+  let boy = 92, satir;
+  for (; boy >= 18; boy -= 2) {
+    x.font = `400 ${boy}px "Alfa Slab One"`; satir = satirla(x, soz, GENIS);
+    if (satir.length * boy * 1.15 <= YUKSEK && satir.every(t => x.measureText(t).width <= GENIS)) break;
+  }
+  boy = Math.max(boy, 18); x.font = `400 ${boy}px "Alfa Slab One"`;
+  const ara = boy * 1.15, yuk = satir.length * ara;
   const yaziUst = 1050 - ALT - yuk, resimH = yaziUst - 50 - UST;
   for (const m of [637, 1912]) {
     const w = resimH * rw / rh; x.drawImage(r, m - w / 2, UST, w, resimH);
