@@ -451,8 +451,8 @@ body.ciddi-mod .tesvik{display:none!important}
  </div>
 </div>
 <div class="perde" id="kupaPerde" hidden role="dialog" aria-label="Kupasını bas"><div class="hform kform">
-  <h3>☕ Kupanı tasarla</h3><p class="hnot">Kendi sözünü yaz, bornoz rengini seç ve <b>Shopier'e gönder</b>. Başkan onaylayınca kupanı Shopier'den alabilirsin. Porselen kupa, istediğin kadar tasarla.</p>
-  <label class="kyaz">Kendi sözün<textarea id="kupaYaz" rows="3" maxlength="300" placeholder="Örn. Pazartesiye kahvesiz girilmez."></textarea></label>
+  <h3>☕ Kupanı tasarla</h3><p class="hnot">Sözünü yaz (ya da boş bırak), bornoz rengini seç ve <b>Shopier'e gönder</b>. Başkan onaylayınca kupanı Shopier'den alabilirsin. Porselen kupa, istediğin kadar tasarla.</p>
+  <label class="kyaz">Kendi sözün <small>(isteğe bağlı; Enter ile alt satıra geç)</small><textarea id="kupaYaz" rows="3" maxlength="300" placeholder="Örn. Pazartesiye kahvesiz girilmez."></textarea></label>
   <div class="kyaz">Bornoz rengi ya da kostüm<div class="krenk" id="kupaRenk"></div></div>
   <p class="hnot" id="kupaSecimBas">ya da Başkan'ın sözlerinden seç:</p>
   <div class="ksecim" id="kupaSecim"></div>
@@ -1612,17 +1612,24 @@ function cumleler(metin) {
   return [...new Set(l.map(s => s.charAt(0).toLocaleUpperCase("tr-TR") + s.slice(1)))].slice(0, 6);
 }
 function satirla(ctx, metin, genislik) {
-  // Kelimeleri satırlara dizer; tek başına sığmayan uzun kelimeyi harf harf böler
-  const parcalar = [];
-  for (const k of metin.split(/\s+/).filter(Boolean)) {
-    if (ctx.measureText(k).width <= genislik) { parcalar.push(k); continue; }
-    let p = "";
-    for (const h of k) { if (ctx.measureText(p + h + "-").width > genislik && p) { parcalar.push(p + "-"); p = h; } else p += h; }
-    if (p) parcalar.push(p);
+  // Enter ile girilen her satır ayrı paragraftır; kelimeler dizilir, tek başına sığmayan uzun kelime harf harf bölünür
+  const satir = [];
+  for (const paragraf of String(metin).split("\n")) {
+    const parcalar = [];
+    for (const k of paragraf.split(/[ \t]+/).filter(Boolean)) {
+      if (ctx.measureText(k).width <= genislik) { parcalar.push(k); continue; }
+      let p = "";
+      for (const h of k) { if (ctx.measureText(p + h + "-").width > genislik && p) { parcalar.push(p + "-"); p = h; } else p += h; }
+      if (p) parcalar.push(p);
+    }
+    if (!parcalar.length) { satir.push(""); continue; }
+    let s = "";
+    for (const k of parcalar) { const d = s ? s + " " + k : k; if (ctx.measureText(d).width > genislik && s) { satir.push(s); s = k; } else s = d; }
+    if (s) satir.push(s);
   }
-  const satir = []; let s = "";
-  for (const k of parcalar) { const d = s ? s + " " + k : k; if (ctx.measureText(d).width > genislik && s) { satir.push(s); s = k; } else s = d; }
-  if (s) satir.push(s); return satir;
+  while (satir.length && !satir.at(-1)) satir.pop();
+  while (satir.length && !satir[0]) satir.shift();
+  return satir;
 }
 async function baskiCiz(soz, renk = "Mor") {
   await Promise.all(['400 100px "Alfa Slab One"', '800 40px "Figtree"', '700 40px "Figtree"'].map(f => document.fonts.load(f, "ğşıİçöüĞŞ")));
@@ -1636,6 +1643,12 @@ async function baskiCiz(soz, renk = "Mor") {
   const UST = 100, ALT = 100;
   // Yazı yüzün ortasındaki güvenli alana sığana kadar küçülür (öbür yüze ve kenar kıvrımına taşmaz)
   const GENIS = 760, YUKSEK = 470;
+  if (!String(soz).trim()) {
+    // Yazısız kupa: yalnız Başkan, yüzün ortasında büyük
+    const h = 1050 - UST - ALT, w = h * rw / rh;
+    for (const m of [637, 1912]) x.drawImage(r, m - w / 2, UST, w, h);
+    return c;
+  }
   let boy = 92, satir;
   for (; boy >= 18; boy -= 2) {
     x.font = `400 ${boy}px "Alfa Slab One"`; satir = satirla(x, soz, GENIS);
@@ -1647,7 +1660,7 @@ async function baskiCiz(soz, renk = "Mor") {
   for (const m of [637, 1912]) {
     const w = resimH * rw / rh; x.drawImage(r, m - w / 2, UST, w, resimH);
     x.fillStyle = "#82b441"; x.beginPath(); x.roundRect(m - 60, yaziUst - 34, 120, 8, 4); x.fill();
-    satir.forEach((s, i) => { x.fillStyle = i === satir.length - 1 && satir.length > 1 ? vurgu : "#2a1844"; x.fillText(s, m, yaziUst + boy * .82 + i * ara); });
+    satir.forEach((s, i) => { if (!s) return; x.fillStyle = i === satir.length - 1 && satir.length > 1 ? vurgu : "#2a1844"; x.fillText(s, m, yaziUst + boy * .82 + i * ara); });
   }
   return c;
 }
@@ -1677,7 +1690,8 @@ function kupaMockup(baski, merkez) {
   return c;
 }
 function ornekKupa() {
-  kupaSec("Pazartesiye kahvesiz girilmez.", null).then(() => { if (!$("kupaYaz").value.trim()) { KUPA.soz = ""; $("kupaDurum").textContent = "Örnek kupa. Sözünü yaz, kupan anında değişsin."; } });
+  // Söz yazılmadıysa: yalnız Başkan görselli kupa; bu da Shopier'e gönderilebilir
+  kupaSec("", null).then(() => { if (!$("kupaYaz").value.trim()) $("kupaDurum").textContent = "Sadece Başkan görselli kupa. İstersen sözünü yaz, kupan anında değişsin."; });
 }
 function kupaAc(metin) {
   if (!sunucuVar() || navigator.onLine === false) return bildir("Kupa için internet gerekli.");
@@ -1694,12 +1708,14 @@ function kupaAc(metin) {
   $("kupaDurum").textContent = ""; $("kupaGonder").disabled = false; $("kupaGonder").textContent = "Shopier'e gönder"; $("kupaPerde").hidden = false;
 }
 let kupaYazZaman = null;
+const kupaMetni = v => String(v || "").split("\n").map(l => l.replace(/[ \t]+/g, " ").trim()).join("\n").replace(/\n{3,}/g, "\n\n").trim();
 $("kupaYaz").addEventListener("input", () => {
   clearTimeout(kupaYazZaman);
   kupaYazZaman = setTimeout(() => {
-    const t = $("kupaYaz").value.replace(/\s+/g, " ").trim();
-    if ([...t].length < 2) { if (!t && !$("kupaSecim").children.length) { KUPA.soz = ""; $("kupaOn").src = ""; } $("kupaDurum").textContent = ""; return; }
-    $("kupaGonder").disabled = false; $("kupaGonder").textContent = "Shopier'e gönder"; kupaSec(t, null);
+    const t = kupaMetni($("kupaYaz").value);
+    $("kupaGonder").disabled = false; $("kupaGonder").textContent = "Shopier'e gönder";
+    if (!t) { const secili = $("kupaSecim").querySelector('[aria-pressed="true"]'); secili ? kupaSec(secili.textContent, secili) : ornekKupa(); return; }
+    $("kupaDurum").textContent = ""; kupaSec(t, null);
   }, 450);
 });
 async function kupaSec(soz, dugme) {
@@ -1720,7 +1736,7 @@ $("kupaVazgec").onclick = () => { $("kupaPerde").hidden = true; };
 $("kupaTasarla").onclick = () => kupaAc("");
 $("kupaIndir").onclick = () => { if (!KUPA.on) return; const a = el("a"); a.href = KUPA.on.toDataURL("image/jpeg", .9); a.download = "Porsuk-Baskan-Kupa.jpg"; a.click(); };
 $("kupaGonder").onclick = () => {
-  if (!KUPA.baski || !KUPA.soz) { $("kupaDurum").textContent = "Önce kupaya basılacak sözü yaz ya da seç."; return; }
+  if (!KUPA.baski) { $("kupaDurum").textContent = "Kupa çiziliyor, bir saniye…"; return; }
   if ($("kupaGonder").disabled) return;
   $("kupaGonder").disabled = true; $("kupaDurum").textContent = "Shopier'e gönderiliyor…";
   const govde = { cihaz: cihazKimligi(), soz: KUPA.soz, renk: KUPA.renk, on: KUPA.on.toDataURL("image/jpeg", .86), arka: KUPA.arka.toDataURL("image/jpeg", .86), baski: KUPA.baski.toDataURL("image/png") };
@@ -1738,7 +1754,7 @@ function kupalarimCiz() {
   fetch(sunucuKok() + "/kupa-durum?idler=" + l.map(x => x.id).join(","), { cache: "no-store" }).then(r => r.json()).then(j => {
     k.textContent = ""; k.hidden = false; k.append(el("h3", "", "☕ Senin kupaların"));
     for (const x of j.kupalar || []) {
-      const s = el("div", "kp"); s.append(el("span", "", "“" + x.soz + "”" + (x.renk === "Noel Baba" ? " · 🎅 Noel Baba" : x.renk && x.renk !== "Mor" ? " · " + x.renk + " bornoz" : "")));
+      const s = el("div", "kp"); s.append(el("span", "", (x.soz ? "“" + x.soz.replace(/\n/g, " ") + "”" : "Yazısız Başkan kupası") + (x.renk === "Noel Baba" ? " · 🎅 Noel Baba" : x.renk && x.renk !== "Mor" ? " · " + x.renk + " bornoz" : "")));
       if (x.durum === "yayinda" && x.url) { const a = el("a", "", "Shopier'den al ›"); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; s.append(a); }
       else s.append(el("small", "", x.durum === "red" ? "Başkan onaylamadı" : "Başkan'ın onayında"));
       k.append(s);
@@ -1775,13 +1791,13 @@ function talepListe(j) {
   for (const k of j.liste) {
     const d = el("div", "kutu talep " + (k.durum === "red" ? "red-d" : k.durum)), img = el("img"), g = el("div", "tg"), sira = el("div", "tsira");
     img.src = `${sunucuKok()}/kupa/${k.id}/on.jpg`; img.alt = ""; img.loading = "lazy";
-    g.append(el("b", "", "“" + k.soz + "”"), el("small", "", (k.renk === "Noel Baba" ? "🎅 Noel Baba kostümü" : "Bornoz: " + (k.renk || "Mor")) + " · " + new Date(k.zaman).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " · " + ({ bekliyor: "Onay bekliyor", hata: "Shopier'e eklenemedi", yayinda: "Satışta", red: "Reddedildi" }[k.durum] || k.durum)));
+    g.append(el("b", "", k.soz ? "“" + k.soz.replace(/\n/g, " / ") + "”" : "(Yazısız, sadece Başkan görseli)"), el("small", "", (k.renk === "Noel Baba" ? "🎅 Noel Baba kostümü" : "Bornoz: " + (k.renk || "Mor")) + " · " + new Date(k.zaman).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " · " + ({ bekliyor: "Onay bekliyor", hata: "Shopier'e eklenemedi", yayinda: "Satışta", red: "Reddedildi" }[k.durum] || k.durum)));
     if (k.hata) g.append(el("small", "th", k.hata));
     const dugme = (yazi, sinif, islem, soru) => { const b = el("button", sinif, yazi); b.type = "button"; b.onclick = () => {
-      if (soru && !confirm(soru)) return; b.disabled = true; b.textContent = "…";
+      if (soru && !confirm(soru.replace("“”", "Yazısız"))) return; b.disabled = true; b.textContent = "…";
       talepIstek({ id: k.id, islem }).then(r => { if (r.sonuc?.hata) bildir("Shopier'e eklenemedi, ayrıntı kartta.", 4000); else if (islem === "onayla") bildir("Kupa Shopier'de satışa çıktı 🎉", 4000); talepSayisi(r.bekleyen || 0); yaz("talepGorulen", r.bekleyen || 0); talepListe(r); }).catch(() => { bildir("Bağlantı sorunu"); b.disabled = false; b.textContent = yazi; });
     }; sira.append(b); };
-    if (k.durum === "bekliyor" || k.durum === "hata") { dugme("Onayla, Shopier'e koy", "onay", "onayla", `“${k.soz}” kupası Shopier'de satışa çıksın mı?`); dugme("Reddet", "red", "reddet", "Bu talep reddedilsin mi?"); }
+    if (k.durum === "bekliyor" || k.durum === "hata") { dugme("Onayla, Shopier'e koy", "onay", "onayla", `${k.soz ? "“" + k.soz.replace(/\n/g, " ") + "”" : "Yazısız Başkan"} kupası Shopier'de satışa çıksın mı?`); dugme("Reddet", "red", "reddet", "Bu talep reddedilsin mi?"); }
     if (k.durum === "hata") dugme("Elle ekledim", "red", "elle");
     if (k.durum === "yayinda" && k.urun) { const u = el("a", "", "Shopier ›"); u.href = k.urun; u.target = "_blank"; u.rel = "noopener"; sira.append(u); }
     for (const [ad, yol] of [["Baskı PNG", "baski.png"], ["Arka yüz", "arka.jpg"]]) { const u = el("a", "", ad); u.href = `${sunucuKok()}/kupa/${k.id}/${yol}`; u.target = "_blank"; u.rel = "noopener"; sira.append(u); }
