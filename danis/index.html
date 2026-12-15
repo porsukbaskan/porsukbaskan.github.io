@@ -487,7 +487,7 @@ body.ciddi-mod .tesvik{display:none!important}
   <h3>☕ Hangi kupayı tasarlıyoruz?</h3>
   <button type="button" class="kturb baskan" id="kturBaskan"><img id="kturBaskanImg" alt=""><div><b>Başkan'ın Kupasını Tasarla</b><small>Bornozlu Başkan, senin sözün. 10 bornoz rengi ve Noel kostümü.</small></div></button>
   <button type="button" class="kturb konuk" id="kturKonuk"><span class="kturyuz" id="kturKonukYuz"></span><div><b>Başkan'ın Konuklarının Kupasını Tasarla</b><small id="kturKonukNot">Kangal, Koala, martı, aslan… Konuğunu seç, sözünü yaz.</small></div></button>
-  <button type="button" class="kturb foto" id="kturFoto"><span class="kturyuz kfotoik">📷</span><div><b>Başkan'ın Kupasına Kendi Görselini Ekle</b><small>Başkan'ın yanına kendi fotoğrafın ya da çizimin. Altına da sözün.</small></div></button>
+  <button type="button" class="kturb foto" id="kturFoto"><span class="kturyuz kfotoik">📷</span><div><b>Kupana Kendi Görselini Ekle</b><small>Kendi fotoğrafın ya da çizimin kupaya basılsın. İstersen altına sözün.</small></div></button>
   <div class="sira"><button type="button" id="kturVazgec">Vazgeç</button></div>
 </div></div>
 <div class="perde" id="kupaPerde" hidden role="dialog" aria-label="Kupasını bas"><div class="hform kform">
@@ -1718,15 +1718,10 @@ async function baskiCiz(soz, renk = "Mor", ust = PUNTO_OTO) {
   const foto = !konuk && KUPA.mod === "gorsel" ? KUPA.foto : null;
   const ciz = (m, ust, yuk) => {
     if (foto) {
-      // Başkan solda, kişinin görseli sağda; ikisi birlikte yüzün ortasında
-      const pw = foto.width, ph = foto.height; let bh = yuk, bw = bh * rw / rh;
-      let fh = yuk * .9, fw = fh * pw / ph; if (fw > 560) { fw = 560; fh = fw * ph / pw; }
-      let top = bw + 36 + fw; const k = top > 1000 ? 1000 / top : 1; bw *= k; bh *= k; fw *= k; fh *= k; top *= k;
-      const sol = m - top / 2, alt = ust + yuk;
-      x.drawImage(r, sol, alt - bh, bw, bh);
-      const fx = sol + bw + 36 * k, fy = alt - fh - 6;
-      x.save(); x.shadowColor = "rgba(0,0,0,.18)"; x.shadowBlur = 18; x.shadowOffsetY = 6; x.fillStyle = "#fff"; x.beginPath(); x.roundRect(fx - 10, fy - 10, fw + 20, fh + 20, 30); x.fill(); x.restore();
-      x.save(); x.beginPath(); x.roundRect(fx, fy, fw, fh, 22); x.clip(); x.drawImage(foto, fx, fy, fw, fh); x.restore();
+      // Kupada yalnız kişinin görseli: alana sığacak kadar büyük, köşeleri hafif yuvarlak
+      let fh = yuk, fw = fh * foto.width / foto.height; if (fw > 1000) { fw = 1000; fh = fw * foto.height / foto.width; }
+      const fx = m - fw / 2, fy = ust + (yuk - fh);
+      x.save(); x.beginPath(); x.roundRect(fx, fy, fw, fh, 24); x.clip(); x.drawImage(foto, fx, fy, fw, fh); x.restore();
       return;
     }
     let h = yuk, w = h * rw / rh; if (w > 900) { w = 900; h = w * rh / rw; } x.drawImage(r, m - w / 2, ust + (yuk - h), w, h);
@@ -1802,14 +1797,14 @@ $("puntoCok").onclick = () => puntoDegis(1);
 $("puntoOto").onclick = () => puntoDegis(0);
 function ornekKupa() {
   // Söz yazılmadıysa: yalnız Başkan (ya da konuk) görselli kupa; bu da Shopier'e gönderilebilir
-  kupaSec("", null).then(() => { if (!$("kupaYaz").value.trim()) $("kupaDurum").textContent = KUPA.mod === "gorsel" ? (KUPA.foto ? "" : "📷 Görsel ekle'ye dokun; görselin Başkan'ın yanına yerleşsin.") : KUPA.mod === "konuk" ? "Sadece " + KUPA.renk + " görselli kupa. İstersen sözünü yaz, kupan anında değişsin." : "Sadece Başkan görselli kupa. İstersen sözünü yaz, kupan anında değişsin."; });
+  kupaSec("", null).then(() => { if (!$("kupaYaz").value.trim()) $("kupaDurum").textContent = KUPA.mod === "gorsel" ? (KUPA.foto ? "" : "📷 Görsel ekle'ye dokun; görselin kupaya yerleşsin.") : KUPA.mod === "konuk" ? "Sadece " + KUPA.renk + " görselli kupa. İstersen sözünü yaz, kupan anında değişsin." : "Sadece Başkan görselli kupa. İstersen sözünü yaz, kupan anında değişsin."; });
 }
 function kupaModu(mod) {
   KUPA.mod = mod; KUPA.varsayilan = ""; const konuk = mod === "konuk", fotolu = mod === "gorsel";
-  $("kupaRenkSatir").hidden = konuk; $("kupaKonukSatir").hidden = !konuk; $("kupaFotoSatir").hidden = !fotolu;
+  $("kupaRenkSatir").hidden = konuk || fotolu; $("kupaKonukSatir").hidden = !konuk; $("kupaFotoSatir").hidden = !fotolu;
   if (!fotolu) fotoAyarla(null);
   $("kupaBaslik").textContent = konuk ? "🐾 Konuk kupanı tasarla" : fotolu ? "📷 Kendi görselinle kupa" : "☕ Kupanı tasarla";
-  $("kupaNot").innerHTML = fotolu ? "Görselini ekle; Başkan'ın yanına yerleşsin. İstersen sözünü yaz, bornoz rengini seç ve <b>Shopier'e gönder</b>. Başkan onaylayınca kupanı Shopier'den alabilirsin. Porselen kupa." : konuk ? "Konuğunu seç; kupaya hazır sözü gelir, istersen değiştir. Sonra <b>Shopier'e gönder</b>. Başkan onaylayınca kupanı Shopier'den alabilirsin. Porselen kupa." : "Sözünü yaz (ya da boş bırak), bornoz rengini seç ve <b>Shopier'e gönder</b>. Başkan onaylayınca kupanı Shopier'den alabilirsin. Porselen kupa, istediğin kadar tasarla.";
+  $("kupaNot").innerHTML = fotolu ? "Görselini ekle; kupanın iki yüzüne de basılsın. İstersen altına sözünü yaz ve <b>Shopier'e gönder</b>. Başkan onaylayınca kupanı Shopier'den alabilirsin. Porselen kupa." : konuk ? "Konuğunu seç; kupaya hazır sözü gelir, istersen değiştir. Sonra <b>Shopier'e gönder</b>. Başkan onaylayınca kupanı Shopier'den alabilirsin. Porselen kupa." : "Sözünü yaz (ya da boş bırak), bornoz rengini seç ve <b>Shopier'e gönder</b>. Başkan onaylayınca kupanı Shopier'den alabilirsin. Porselen kupa, istediğin kadar tasarla.";
   const secili = konuk ? KONUKLAR[0][1] : "Mor"; KUPA.renk = secili;
   $(konuk ? "kupaKonuk" : "kupaRenk").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", konuk ? i === 0 : b.title === "Mor"));
   if (konuk) $("kupaKonuk").scrollLeft = 0;
@@ -1928,7 +1923,7 @@ function kupalarimCiz() {
     k.textContent = ""; k.hidden = !g.length; if (!g.length) return;
     k.append(el("h3", "", "☕ Senin kupaların"));
     for (const x of g) {
-      const s = el("div", "kp"); s.append(el("span", "", (x.soz ? "“" + x.soz.replace(/\n/g, " ") + "”" : konukBul(x.renk) ? "Yazısız " + x.renk + " kupası" : "Yazısız Başkan kupası") + (/\+Görsel$/.test(x.renk || "") ? " · 📷 Kendi görselli" : konukBul(x.renk) ? " · 🐾 " + x.renk : x.renk === "Noel Baba" ? " · 🎅 Noel Baba" : x.renk && x.renk !== "Mor" ? " · " + x.renk + " bornoz" : "")));
+      const s = el("div", "kp"); s.append(el("span", "", (x.soz ? "“" + x.soz.replace(/\n/g, " ") + "”" : konukBul(x.renk) ? "Yazısız " + x.renk + " kupası" : "Yazısız Başkan kupası") + (/Görsel/.test(x.renk || "") ? " · 📷 Kendi görselli" : konukBul(x.renk) ? " · 🐾 " + x.renk : x.renk === "Noel Baba" ? " · 🎅 Noel Baba" : x.renk && x.renk !== "Mor" ? " · " + x.renk + " bornoz" : "")));
       if (x.durum === "yayinda" && x.url) { const a = el("a", "", "Shopier'den al ›"); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; s.append(a); }
       else s.append(el("small", "", "Başkan'ın onayında"));
       k.append(s);
@@ -1972,7 +1967,7 @@ function talepListe(j) {
   for (const k of j.liste) {
     const d = el("div", "kutu talep " + (k.durum === "red" ? "red-d" : k.durum)), img = el("img"), g = el("div", "tg"), sira = el("div", "tsira");
     img.src = `${sunucuKok()}/kupa/${k.id}/on.jpg`; img.alt = ""; img.loading = "lazy";
-    g.append(el("b", "", k.soz ? "“" + k.soz.replace(/\n/g, " / ") + "”" : konukBul(k.renk) ? "(Yazısız, sadece " + k.renk + " görseli)" : "(Yazısız, sadece Başkan görseli)"), el("small", "", (/\+Görsel$/.test(k.renk || "") ? "📷 Kendi görselli · Bornoz: " + k.renk.replace("+Görsel", "") : konukBul(k.renk) ? "🐾 Konuk: " + k.renk : k.renk === "Noel Baba" ? "🎅 Noel Baba kostümü" : "Bornoz: " + (k.renk || "Mor")) + " · " + new Date(k.zaman).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " · " + ({ bekliyor: "Onay bekliyor", hata: "Shopier'e eklenemedi", yayinda: "Satışta", red: "Reddedildi" }[k.durum] || k.durum)));
+    g.append(el("b", "", k.soz ? "“" + k.soz.replace(/\n/g, " / ") + "”" : konukBul(k.renk) ? "(Yazısız, sadece " + k.renk + " görseli)" : "(Yazısız, sadece Başkan görseli)"), el("small", "", (/Görsel/.test(k.renk || "") ? "📷 Kendi görselli kupa" : konukBul(k.renk) ? "🐾 Konuk: " + k.renk : k.renk === "Noel Baba" ? "🎅 Noel Baba kostümü" : "Bornoz: " + (k.renk || "Mor")) + " · " + new Date(k.zaman).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " · " + ({ bekliyor: "Onay bekliyor", hata: "Shopier'e eklenemedi", yayinda: "Satışta", red: "Reddedildi" }[k.durum] || k.durum)));
     if (k.hata) g.append(el("small", "th", k.hata));
     const dugme = (yazi, sinif, islem, soru) => { const b = el("button", sinif, yazi); b.type = "button"; b.onclick = () => {
       if (soru && !confirm(soru.replace("“”", "Yazısız"))) return; b.disabled = true; b.textContent = "…";
