@@ -1717,6 +1717,20 @@ async function baskiCiz(soz, renk = "Mor", ust = PUNTO_OTO) {
   // Görsel yüzden taşmasın: geniş karakterler (horoz gibi) en fazla bu genişlikte çizilir
   const foto = !konuk && KUPA.mod === "gorsel" ? KUPA.foto : null;
   const ciz = (m, ust, yuk) => {
+    if (!foto && !konuk && KUPA.mod === "gorsel") {
+      // Görsel henüz eklenmedi: kupada yerine "Görselini Ekle" yer tutucusu
+      const fw = Math.min(760, yuk * 1.15), fh = yuk, fx = m - fw / 2, fy = ust;
+      x.save(); x.fillStyle = "#f3eefa"; x.strokeStyle = "#9b7fc4"; x.lineWidth = 8; x.setLineDash([28, 18]);
+      x.beginPath(); x.roundRect(fx, fy, fw, fh, 36); x.fill(); x.stroke(); x.restore();
+      const b = Math.max(40, Math.min(110, fh / 5));
+      x.save(); x.textAlign = "center"; x.textBaseline = "middle";
+      x.font = `${b * 1.5}px sans-serif`; x.fillText("📷", m, fy + fh / 2 - b * .95);
+      x.fillStyle = "#6b3fa0"; x.font = `400 ${b}px "Alfa Slab One", Georgia, serif`;
+      const yw = x.measureText("Görselini Ekle").width; if (yw > fw * .84) x.font = `400 ${b * fw * .84 / yw}px "Alfa Slab One", Georgia, serif`;
+      x.fillText("Görselini Ekle", m, fy + fh / 2 + b * .55);
+      x.restore();
+      return;
+    }
     if (foto) {
       // Kupada yalnız kişinin görseli: alana sığacak kadar büyük, köşeleri hafif yuvarlak
       let fh = yuk, fw = fh * foto.width / foto.height; if (fw > 1000) { fw = 1000; fh = fw * foto.height / foto.width; }
