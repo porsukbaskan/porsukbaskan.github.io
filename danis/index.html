@@ -1655,8 +1655,8 @@ async function boyaliKarakter(ad) {
 }
 
 // Başkan'ın konukları: [kimlik, ad, kupaya hazır söz, vurgu rengi]; görseller konuklar/<kimlik>.webp
-// 🎄 2027 Yılbaşı Serisi — sınırlı: 7 Ocak 2027'den sonra listeden kendiliğinden kalkar
-const YILBASI_SON = new Date("2027-01-07T00:00:00+03:00");
+// 🎄 2027 Yılbaşı Serisi — sınırlı: son gün 31 Aralık 2026, 1 Ocak'ta listeden kendiliğinden kalkar
+const YILBASI_SON = new Date("2027-01-01T00:00:00+03:00");
 const YILBASI = Date.now() < YILBASI_SON ? [
   ["kangal-yilbasi", "Yılbaşı Kangal", "Bacadan gireni\nben karşılarım.", "#c0392b"],
   ["van-kedisi-yilbasi", "Yılbaşı Van Kedisi", "Yeni yılda bir gözüm mavi,\nbir gözüm hediyede.", "#c0392b"],
@@ -1928,7 +1928,7 @@ for (const [kimlik, ad, soz] of KONUKLAR) {
   $("kupaKonuk").append(b);
 }
 $("konukSayi").textContent = YILBASI.length ? `(${KONUKLAR.length - YILBASI.length} konuk + 🎄 ${YILBASI.length} yılbaşı)` : `(${KONUKLAR.length} konuk)`;
-if (YILBASI.length) $("kturKonukNot").textContent = "🎄 Sınırlı Yılbaşı Serisi geldi! Noel şapkalı konuklar 6 Ocak'a kadar.";
+if (YILBASI.length) $("kturKonukNot").textContent = "🎄 Sınırlı Yılbaşı Serisi geldi! Son gün 31 Aralık!";
 $("kturBaskanImg").src = $("karakter").src;
 KONUKLAR.slice(YILBASI.length ? 5 : 1, YILBASI.length ? 6 : 2).forEach(([kimlik]) => { const i = el("img"); i.src = `konuklar/${kimlik}-k.webp`; i.alt = ""; $("kturKonukYuz").append(i); });
 $("kturBaskan").onclick = () => { $("kupaTurPerde").hidden = true; kupaAc("", "baskan"); };
