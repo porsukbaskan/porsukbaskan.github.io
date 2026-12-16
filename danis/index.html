@@ -188,6 +188,7 @@ nav button[aria-current="page"] svg{width:44px;padding:2px 10px}
 .kturyuz{display:grid;place-items:center;flex:none;width:58px;height:84px}.kturb .kturyuz img{width:62px;height:62px;filter:drop-shadow(0 2px 3px #0003)}
 .kkonuk .renkb{width:66px}.kkonuk .renkb i{width:54px;height:54px;border-radius:14px;background:#f4ece4 center/contain no-repeat;background-image:var(--g);box-shadow:inset 0 0 0 1px #0001}
 .kkonuk .renkb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:66px}
+.kkonuk .renkb.yilbasi i{background-color:#fde8e4;box-shadow:inset 0 0 0 2px #c0392b}.kkonuk .renkb.yilbasi span{color:#c0392b;font-weight:800}
 .krenk{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 4px;scrollbar-width:none}.krenk::-webkit-scrollbar{display:none}
 .renkb{display:flex;flex-direction:column;align-items:center;gap:3px;flex:none;width:58px;font-size:11px;font-weight:600;color:var(--soft)}
 .renkb i{width:34px;height:34px;border-radius:50%;background:var(--r);box-shadow:inset 0 0 0 2px #0002}.renkb.noel i{display:grid;place-items:center;font-size:20px;font-style:normal;background:radial-gradient(circle at 50% 70%,#fff 0 28%,#c8192d 30%)}
@@ -1654,7 +1655,17 @@ async function boyaliKarakter(ad) {
 }
 
 // Başkan'ın konukları: [kimlik, ad, kupaya hazır söz, vurgu rengi]; görseller konuklar/<kimlik>.webp
-const KONUKLAR = [
+// 🎄 2027 Yılbaşı Serisi — sınırlı: 7 Ocak 2027'den sonra listeden kendiliğinden kalkar
+const YILBASI_SON = new Date("2027-01-07T00:00:00+03:00");
+const YILBASI = Date.now() < YILBASI_SON ? [
+  ["kangal-yilbasi", "Yılbaşı Kangal", "Yeni yılda da\nkapın bende.", "#c0392b"],
+  ["van-kedisi-yilbasi", "Yılbaşı Van Kedisi", "Bir gözüm şansta,\nbir gözüm sende.", "#c0392b"],
+  ["panda-yilbasi", "Yılbaşı Panda", "Yeni yıl dileğim:\nbol bambu, az dert.", "#2e7d32"],
+  ["kapibara-yilbasi", "Yılbaşı Kapibara", "Yeni yıl gelir,\nkapibara sakin.", "#c0392b"],
+  ["penguen-yilbasi", "Yılbaşı Penguen", "Kar benim işim,\nyeni yıl senin.", "#2e7d32"],
+  ["koala-yilbasi", "Yılbaşı Koala", "Yeni yılda bol uyku,\nbol okaliptüs.", "#c0392b"]
+] : [];
+const KONUKLAR = [...YILBASI,
   ["kangal", "Kangal", "Başkan konuşur,\nKangal bekler.", "#4e6b34"],
   ["koala", "Koala", "Acele işe\nKoala karışmaz.", "#a8790a"],
   ["van-kedisi", "Van Kedisi", "İki gözüm,\niki ayrı görüş.", "#7d4fb3"],
@@ -1904,8 +1915,8 @@ for (const [ad, , renk] of BORNOZ) {
   $("kupaRenk").append(b);
 }
 for (const [kimlik, ad, soz] of KONUKLAR) {
-  const b = el("button", "renkb"); b.type = "button"; b.title = ad; b.setAttribute("aria-label", ad);
-  const i = el("i"); i.style.setProperty("--g", `url("konuklar/${kimlik}-k.webp")`); b.append(i, el("span", "", ad)); b.setAttribute("aria-pressed", "false");
+  const yb = kimlik.endsWith("-yilbasi"), b = el("button", "renkb" + (yb ? " yilbasi" : "")); b.type = "button"; b.title = ad; b.setAttribute("aria-label", yb ? ad + " (sınırlı yılbaşı serisi)" : ad);
+  const i = el("i"); i.style.setProperty("--g", `url("konuklar/${kimlik}-k.webp")`); b.append(i, el("span", "", yb ? "🎄 " + ad.replace("Yılbaşı ", "") : ad)); b.setAttribute("aria-pressed", "false");
   b.onclick = () => {
     KUPA.renk = ad; $("kupaKonuk").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
     $("kupaGonder").disabled = false; $("kupaGonder").textContent = "Shopier'e gönder";
@@ -1916,9 +1927,10 @@ for (const [kimlik, ad, soz] of KONUKLAR) {
   };
   $("kupaKonuk").append(b);
 }
-$("konukSayi").textContent = `(${KONUKLAR.length} konuk)`;
+$("konukSayi").textContent = YILBASI.length ? `(${KONUKLAR.length - YILBASI.length} konuk + 🎄 ${YILBASI.length} yılbaşı)` : `(${KONUKLAR.length} konuk)`;
+if (YILBASI.length) $("kturKonukNot").textContent = "🎄 Sınırlı Yılbaşı Serisi geldi! Noel şapkalı konuklar 6 Ocak'a kadar.";
 $("kturBaskanImg").src = $("karakter").src;
-KONUKLAR.slice(1, 2).forEach(([kimlik]) => { const i = el("img"); i.src = `konuklar/${kimlik}-k.webp`; i.alt = ""; $("kturKonukYuz").append(i); });
+KONUKLAR.slice(YILBASI.length ? 5 : 1, YILBASI.length ? 6 : 2).forEach(([kimlik]) => { const i = el("img"); i.src = `konuklar/${kimlik}-k.webp`; i.alt = ""; $("kturKonukYuz").append(i); });
 $("kturBaskan").onclick = () => { $("kupaTurPerde").hidden = true; kupaAc("", "baskan"); };
 $("kturKonuk").onclick = () => { $("kupaTurPerde").hidden = true; kupaAc("", "konuk"); };
 $("kturFoto").onclick = () => { $("kupaTurPerde").hidden = true; kupaAc("", "gorsel"); };
