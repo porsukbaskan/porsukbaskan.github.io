@@ -188,6 +188,7 @@ nav button[aria-current="page"] svg{width:44px;padding:2px 10px}
 .kturyuz{display:grid;place-items:center;flex:none;width:58px;height:84px}.kturb .kturyuz img{width:62px;height:62px;filter:drop-shadow(0 2px 3px #0003)}
 .kkonuk .renkb{width:66px}.kkonuk .renkb i{width:54px;height:54px;border-radius:14px;background:#f4ece4 center/contain no-repeat;background-image:var(--g);box-shadow:inset 0 0 0 1px #0001}
 .kkonuk .renkb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:66px}
+.krenk .renkb[disabled]{opacity:.35;pointer-events:none}
 .kkonuk .renkb.yilbasi i{background-color:#fde8e4;box-shadow:inset 0 0 0 2px #c0392b}.kkonuk .renkb.yilbasi span{color:#c0392b;font-weight:800}
 .krenk{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 4px;scrollbar-width:none}.krenk::-webkit-scrollbar{display:none}
 .renkb{display:flex;flex-direction:column;align-items:center;gap:3px;flex:none;width:58px;font-size:11px;font-weight:600;color:var(--soft)}
@@ -496,6 +497,7 @@ body.ciddi-mod .tesvik{display:none!important}
   <label class="kyaz">Kendi sözün <small>(isteğe bağlı; Enter ile alt satıra geç)</small><textarea id="kupaYaz" rows="3" maxlength="300" placeholder="Örn. Pazartesiye kahvesiz girilmez."></textarea></label>
   <div class="kpunto" id="kupaPunto" hidden><span>Yazı boyutu</span><button type="button" id="puntoAz" aria-label="Yazıyı küçült">−</button><b id="puntoDeger" aria-live="polite"></b><button type="button" id="puntoCok" aria-label="Yazıyı büyüt">+</button><button type="button" class="poto" id="puntoOto" hidden>Otomatik</button></div>
   <div class="kyaz" id="kupaFotoSatir" hidden>Görselin<div class="kfoto"><label class="kfotob" for="kupaFotoDosya">📷 <span id="kupaFotoYazi">Görsel ekle</span></label><input type="file" id="kupaFotoDosya" accept="image/*" hidden><img id="kupaFotoOn" alt="Eklediğin görsel" hidden><button type="button" class="kfotosil" id="kupaFotoSil" hidden>Kaldır</button></div><small class="kfotonot">Görsel sana ait olmalı. Başkan onaylamadan Shopier'de yayımlanmaz.</small></div>
+  <div class="kyaz" id="kupaPozSatir">Başkan'ın modu<div class="krenk kkonuk" id="kupaPoz"></div></div>
   <div class="kyaz" id="kupaRenkSatir">Bornoz rengi ya da kostüm<div class="krenk" id="kupaRenk"></div></div>
   <div class="kyaz" id="kupaKonukSatir" hidden>Konuğunu seç <small id="konukSayi"></small><div class="krenk kkonuk" id="kupaKonuk"></div></div>
   <p class="hnot" id="kupaSecimBas">ya da Başkan'ın sözlerinden seç:</p>
@@ -1623,6 +1625,13 @@ function anketGrubu(liste) {
 const BORNOZ = [["Mor", null, "#9a6fc4"], ["Gri", [0, 0, .62], "#9e9e9e"], ["Açık mavi", [201, .7, .66], "#6cbde8"], ["Sarı", [47, .88, .56], "#f2c724"],
   ["Lacivert", [226, .5, .36], "#2e4589"], ["Kahve", [25, .42, .38], "#8a5a34"], ["Turuncu", [28, .88, .55], "#f08a1f"], ["Bordo", [346, .62, .34], "#8c2140"], ["Aslanağzı", [345, .72, .62], "#e5517a"], ["Noel Baba", [354, .78, .44], "#c8192d"]];
 const boyaliOnbellek = {};
+// Başkan'ın modları: [kimlik, ad]; "klasik" ana karakterdir, diğerleri modlar/<kimlik>.webp (tam boy, mor bornoz; renk aynı yöntemle boyanır)
+const POZLAR = [["klasik", "Klasik"], ["isaret", "Sen!"], ["dusunceli", "Düşünceli"], ["saskin", "Şaşkın"], ["endiseli", "Endişeli"], ["omuz", "Ne yapalım"], ["kahkaha", "Kahkaha"], ["zafer", "Şerefe"]];
+const pozBul = ad => POZLAR.find(p => p[1] === ad), pozAdi = kimlik => (POZLAR.find(p => p[0] === kimlik) || [])[1] || "";
+const pozOnbellek = {};
+function pozGorsel(kimlik) {
+  return pozOnbellek[kimlik] ||= new Promise((tamam, hata) => { const i = new Image(); i.onload = () => tamam(i); i.onerror = () => { delete pozOnbellek[kimlik]; hata(new Error("Görsel yüklenemedi")); }; i.src = `modlar/${kimlik}.webp`; });
+}
 function hsl2rgb(h, s, l) { const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)); return [f(0) * 255, f(8) * 255, f(4) * 255]; }
 const konukBul = ad => KONUKLAR.find(k => k[1] === ad);
 const konukOnbellek = {};
@@ -1630,12 +1639,14 @@ function konukGorsel(kimlik) {
   // Konuk görselleri ayrı dosyada; yalnız seçilen yüklenir
   return konukOnbellek[kimlik] ||= new Promise((tamam, hata) => { const i = new Image(); i.onload = () => tamam(i); i.onerror = () => { delete konukOnbellek[kimlik]; hata(new Error("Görsel yüklenemedi")); }; i.src = `konuklar/${kimlik}.webp`; });
 }
-async function boyaliKarakter(ad) {
-  const r = $("karakter"); await (r.decode?.().catch(() => {}));
-  if (ad === "Noel Baba") { const n = $("noelKarakter"); await (n.decode?.().catch(() => {})); return n; }
+async function boyaliKarakter(ad, poz = "klasik") {
+  const klasik = !poz || poz === "klasik";
+  const r = klasik ? $("karakter") : await pozGorsel(poz); if (klasik) await (r.decode?.().catch(() => {}));
+  if (ad === "Noel Baba" && klasik) { const n = $("noelKarakter"); await (n.decode?.().catch(() => {})); return n; }
   const hedef = (BORNOZ.find(b => b[0] === ad) || BORNOZ[0])[1];
   if (!hedef) return r;
-  if (boyaliOnbellek[ad]) return boyaliOnbellek[ad];
+  const anahtar = klasik ? ad : poz + "|" + ad;
+  if (boyaliOnbellek[anahtar]) return boyaliOnbellek[anahtar];
   const c = document.createElement("canvas"); c.width = r.naturalWidth; c.height = r.naturalHeight;
   const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(r, 0, 0);
   const v = x.getImageData(0, 0, c.width, c.height), d = v.data, [th, ts, tl] = hedef, TABAN = .567;
@@ -1651,7 +1662,7 @@ async function boyaliKarakter(ad) {
     d[i] = nr; d[i + 1] = ng; d[i + 2] = nb;
   }
   x.putImageData(v, 0, 0);
-  return (boyaliOnbellek[ad] = c);
+  return (boyaliOnbellek[anahtar] = c);
 }
 
 // Başkan'ın konukları: [kimlik, ad, kupaya hazır söz, vurgu rengi]; görseller konuklar/<kimlik>.webp
@@ -1699,7 +1710,7 @@ const KONUKLAR = [...YILBASI,
   ["penguen", "Penguen", "Soğukkanlılık\nbizim işimiz.", "#c0392b"],
   ["tavsan", "Tavşan", "Hızlıyım ama\nönce havuç.", "#2e5fa8"]
 ];
-const KUPA = { soz: "", baski: null, on: null, arka: null, renk: "Mor", ust: null, punto: 0, mod: "baskan", varsayilan: "", foto: null };
+const KUPA = { soz: "", baski: null, on: null, arka: null, renk: "Mor", poz: "klasik", ust: null, punto: 0, mod: "baskan", varsayilan: "", foto: null };
 const PUNTO_OTO = 92, PUNTO_EN_AZ = 24, PUNTO_EN_COK = 160, PUNTO_ADIM = 8;
 const kupalarim = () => oku("kupalarim", []);
 function cumleler(metin) {
@@ -1728,13 +1739,13 @@ function satirla(ctx, metin, genislik) {
   while (satir.length && !satir[0]) satir.shift();
   return satir;
 }
-async function baskiCiz(soz, renk = "Mor", ust = PUNTO_OTO) {
+async function baskiCiz(soz, renk = "Mor", ust = PUNTO_OTO, poz = "klasik") {
   await Promise.all(['400 100px "Alfa Slab One"', '800 40px "Figtree"', '700 40px "Figtree"'].map(f => document.fonts.load(f, "ğşıİçöüĞŞ")));
   const c = document.createElement("canvas"); c.width = 2550; c.height = 1050;
   const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 2550, 1050); x.textAlign = "center"; x.textBaseline = "alphabetic";
   // İki yüz aynı: üstte Başkan, altta söz; üstte ve altta boşluk
   const konuk = konukBul(renk);
-  const r = konuk ? await konukGorsel(konuk[0]) : await boyaliKarakter(renk), rw = r.naturalWidth || r.width, rh = r.naturalHeight || r.height;
+  const r = konuk ? await konukGorsel(konuk[0]) : await boyaliKarakter(renk, poz), rw = r.naturalWidth || r.width, rh = r.naturalHeight || r.height;
   // Vurgulu satır bornozla (konukta konuğun rengiyle) aynı renkte; açık tonlar beyaz kupada okunsun diye biraz koyulaştırılır
   const br = (BORNOZ.find(b => b[0] === renk) || BORNOZ[0])[1];
   const vurgu = konuk ? konuk[3] : br ? (([h, ss, l]) => { const [a, b, c] = hsl2rgb(h, ss, Math.min(l, .44)); return `rgb(${a | 0},${b | 0},${c | 0})`; })(br) : "#6b3fa0";
@@ -1762,7 +1773,8 @@ async function baskiCiz(soz, renk = "Mor", ust = PUNTO_OTO) {
       x.save(); x.beginPath(); x.roundRect(fx, fy, fw, fh, 24); x.clip(); x.drawImage(foto, fx, fy, fw, fh); x.restore();
       return;
     }
-    let h = yuk, w = h * rw / rh; if (w > 900) { w = 900; h = w * rh / rw; } x.drawImage(r, m - w / 2, ust + (yuk - h), w, h);
+    const enGenis = !konuk && poz && poz !== "klasik" ? 1080 : 900;
+    let h = yuk, w = h * rw / rh; if (w > enGenis) { w = enGenis; h = w * rh / rw; } x.drawImage(r, m - w / 2, ust + (yuk - h), w, h);
   };
   const UST = 100, ALT = 100;
   // Yazı yüzün ortasındaki güvenli alana sığana kadar küçülür (öbür yüze ve kenar kıvrımına taşmaz)
@@ -1843,7 +1855,8 @@ function kupaModu(mod) {
   if (!fotolu) fotoAyarla(null);
   $("kupaBaslik").textContent = konuk ? "🐾 Konuk kupanı tasarla" : fotolu ? "📷 Kendi görselinle kupa" : "☕ Kupanı tasarla";
   $("kupaNot").innerHTML = fotolu ? "Görselini ekle; kupanın iki yüzüne de basılsın. İstersen altına sözünü yaz ve <b>Shopier'e gönder</b>. Başkan onaylayınca kupanı Shopier'den alabilirsin. Porselen kupa." : konuk ? "Konuğunu seç; kupaya hazır sözü gelir, istersen değiştir. Sonra <b>Shopier'e gönder</b>. Başkan onaylayınca kupanı Shopier'den alabilirsin. Porselen kupa." : "Sözünü yaz (ya da boş bırak), bornoz rengini seç ve <b>Shopier'e gönder</b>. Başkan onaylayınca kupanı Shopier'den alabilirsin. Porselen kupa, istediğin kadar tasarla.";
-  const secili = konuk ? KONUKLAR[0][1] : "Mor"; KUPA.renk = secili;
+  const secili = konuk ? KONUKLAR[0][1] : "Mor"; KUPA.renk = secili; KUPA.poz = "klasik";
+  $("kupaPozSatir").hidden = konuk || fotolu; $("kupaPoz").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.poz === "klasik")); $("kupaPoz").scrollLeft = 0;
   $(konuk ? "kupaKonuk" : "kupaRenk").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", konuk ? i === 0 : b.title === "Mor"));
   if (konuk) $("kupaKonuk").scrollLeft = 0;
 }
@@ -1902,8 +1915,8 @@ async function kupaSec(soz, dugme) {
   KUPA.soz = soz; if (!String(soz).trim()) { KUPA.punto = 0; puntoGoster(); } $("kupaSecim").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === dugme));
   if (dugme) $("kupaYaz").value = "";
   $("kupaOn").src = ""; $("kupaDurum").textContent = "Kupa çiziliyor…";
-  const renk = KUPA.renk, ust = KUPA.ust || PUNTO_OTO; KUPA.baski = await baskiCiz(soz, renk, ust); KUPA.on = kupaMockup(KUPA.baski, 637); KUPA.arka = kupaMockup(KUPA.baski, 1912);
-  if (KUPA.soz !== soz || KUPA.renk !== renk || (KUPA.ust || PUNTO_OTO) !== ust) return;
+  const renk = KUPA.renk, poz = KUPA.poz, ust = KUPA.ust || PUNTO_OTO; KUPA.baski = await baskiCiz(soz, renk, ust, KUPA.mod === "baskan" ? poz : "klasik"); KUPA.on = kupaMockup(KUPA.baski, 637); KUPA.arka = kupaMockup(KUPA.baski, 1912);
+  if (KUPA.soz !== soz || KUPA.renk !== renk || KUPA.poz !== poz || (KUPA.ust || PUNTO_OTO) !== ust) return;
   KUPA.punto = KUPA.baski.punto || 0; puntoGoster();
   $("kupaOn").src = KUPA.on.toDataURL("image/jpeg", .85);
   $("kupaDurum").textContent = KUPA.ust && KUPA.punto && KUPA.punto < KUPA.ust - 1 ? "Daha büyüğü kupaya sığmıyor; yazı en büyük hâlinde." : "";
@@ -1911,8 +1924,25 @@ async function kupaSec(soz, dugme) {
 for (const [ad, , renk] of BORNOZ) {
   const noel = ad === "Noel Baba", b = el("button", "renkb" + (noel ? " noel" : "")); b.type = "button"; b.title = ad; b.setAttribute("aria-label", noel ? "Noel Baba kostümü ve şapkası" : ad + " bornoz"); b.style.setProperty("--r", renk);
   b.append(el("i", "", noel ? "🎅" : ""), el("span", "", noel ? "🎄 Noel" : ad)); b.setAttribute("aria-pressed", ad === "Mor");
-  b.onclick = () => { KUPA.renk = ad; $("kupaRenk").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); $("kupaGonder").disabled = false; $("kupaGonder").textContent = "Shopier'e gönder"; if (KUPA.soz) kupaSec(KUPA.soz, $("kupaSecim").querySelector('[aria-pressed="true"]')); else if (!$("kupaYaz").value.trim()) ornekKupa(); };
+  b.onclick = () => { KUPA.renk = ad; if (noel && KUPA.poz !== "klasik") pozSec("klasik", false); $("kupaRenk").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); $("kupaGonder").disabled = false; $("kupaGonder").textContent = "Shopier'e gönder"; if (KUPA.soz) kupaSec(KUPA.soz, $("kupaSecim").querySelector('[aria-pressed="true"]')); else if (!$("kupaYaz").value.trim()) ornekKupa(); };
   $("kupaRenk").append(b);
+}
+function kupaYenile() {
+  $("kupaGonder").disabled = false; $("kupaGonder").textContent = "Shopier'e gönder";
+  if (KUPA.soz) kupaSec(KUPA.soz, $("kupaSecim").querySelector('[aria-pressed="true"]')); else if (!$("kupaYaz").value.trim()) ornekKupa();
+}
+function pozSec(kimlik, yenile = true) {
+  KUPA.poz = kimlik; $("kupaPoz").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.poz === kimlik));
+  // Noel Baba kostümü yalnız klasik Başkan'da var; modda Noel seçiliyse mora döner
+  if (kimlik !== "klasik" && KUPA.renk === "Noel Baba") { KUPA.renk = "Mor"; $("kupaRenk").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.title === "Mor")); }
+  $("kupaRenk").querySelector(".noel")?.toggleAttribute("disabled", kimlik !== "klasik");
+  if (yenile) kupaYenile();
+}
+for (const [kimlik, ad] of POZLAR) {
+  const b = el("button", "renkb"); b.type = "button"; b.title = ad; b.dataset.poz = kimlik; b.setAttribute("aria-label", "Başkan'ın modu: " + ad);
+  const i = el("i"); i.style.setProperty("--g", `url("modlar/${kimlik}-k.webp")`); b.append(i, el("span", "", ad)); b.setAttribute("aria-pressed", kimlik === "klasik");
+  b.onclick = () => pozSec(kimlik);
+  $("kupaPoz").append(b);
 }
 for (const [kimlik, ad, soz] of KONUKLAR) {
   const yb = kimlik.endsWith("-yilbasi"), b = el("button", "renkb" + (yb ? " yilbasi" : "")); b.type = "button"; b.title = ad; b.setAttribute("aria-label", yb ? ad + " (sınırlı yılbaşı serisi)" : ad);
@@ -1942,10 +1972,10 @@ $("kupaGonder").onclick = () => {
   if ($("kupaGonder").disabled) return;
   if (KUPA.mod === "gorsel" && !KUPA.foto) { $("kupaDurum").textContent = "Önce görselini ekle; 📷 Görsel ekle'ye dokun."; return; }
   $("kupaGonder").disabled = true; $("kupaDurum").textContent = "Shopier'e gönderiliyor…";
-  const govde = { cihaz: cihazKimligi(), soz: KUPA.soz, renk: KUPA.renk, gorselli: KUPA.mod === "gorsel", on: KUPA.on.toDataURL("image/jpeg", .86), arka: KUPA.arka.toDataURL("image/jpeg", .86), baski: KUPA.baski.toDataURL("image/png") };
+  const govde = { cihaz: cihazKimligi(), soz: KUPA.soz, renk: KUPA.renk, poz: KUPA.mod === "baskan" && KUPA.poz !== "klasik" ? pozAdi(KUPA.poz) : "", gorselli: KUPA.mod === "gorsel", on: KUPA.on.toDataURL("image/jpeg", .86), arka: KUPA.arka.toDataURL("image/jpeg", .86), baski: KUPA.baski.toDataURL("image/png") };
   fetch(sunucuKok() + "/kupa", { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(govde) }).then(r => r.json()).then(j => {
     if (!j.tamam) { $("kupaDurum").textContent = j.hata || "Gönderilemedi."; $("kupaGonder").disabled = false; return; }
-    const k = kupalarim().filter(x => x.id !== j.id); k.unshift({ id: j.id, soz: KUPA.soz, renk: KUPA.renk }); yaz("kupalarim", k.slice(0, 20));
+    const k = kupalarim().filter(x => x.id !== j.id); k.unshift({ id: j.id, soz: KUPA.soz, renk: KUPA.renk, poz: govde.poz }); yaz("kupalarim", k.slice(0, 20));
     $("kupaGonder").textContent = "Gönderildi ✓";
     $("kupaDurum").textContent = j.durum === "yayinda" ? "Kupan Shopier'de hazır! 🎉 Hemen alabilirsin." : j.ayni ? "Bu tasarım zaten gönderilmiş; Dükkân'daki 'Senin kupaların' listesinden takip edebilirsin." : "Kupan Shopier'e gönderildi! ☕ Başkan onaylayınca kupanı Shopier'den alabilirsin. Durumunu Dükkân → Senin kupaların bölümünden takip et.";
     if (j.url) { const a = el("a", "", "Shopier'den al ›"); a.href = j.url; a.target = "_blank"; a.rel = "noopener"; $("kupaDurum").append(" ", a); }
@@ -1962,7 +1992,7 @@ function kupalarimCiz() {
     k.textContent = ""; k.hidden = !g.length; if (!g.length) return;
     k.append(el("h3", "", "☕ Senin kupaların"));
     for (const x of g) {
-      const s = el("div", "kp"); s.append(el("span", "", (x.soz ? "“" + x.soz.replace(/\n/g, " ") + "”" : konukBul(x.renk) ? "Yazısız " + x.renk + " kupası" : "Yazısız Başkan kupası") + (/Görsel/.test(x.renk || "") ? " · 📷 Kendi görselli" : konukBul(x.renk) ? " · 🐾 " + x.renk : x.renk === "Noel Baba" ? " · 🎅 Noel Baba" : x.renk && x.renk !== "Mor" ? " · " + x.renk + " bornoz" : "")));
+      const s = el("div", "kp"); s.append(el("span", "", (x.soz ? "“" + x.soz.replace(/\n/g, " ") + "”" : konukBul(x.renk) ? "Yazısız " + x.renk + " kupası" : "Yazısız Başkan kupası") + (/Görsel/.test(x.renk || "") ? " · 📷 Kendi görselli" : konukBul(x.renk) ? " · 🐾 " + x.renk : x.renk === "Noel Baba" ? " · 🎅 Noel Baba" : x.renk && x.renk !== "Mor" ? " · " + x.renk + " bornoz" : "") + (x.poz ? " · 🦡 " + x.poz : "")));
       if (x.durum === "yayinda" && x.url) { const a = el("a", "", "Shopier'den al ›"); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; s.append(a); }
       else s.append(el("small", "", "Başkan'ın onayında"));
       k.append(s);
@@ -2006,7 +2036,7 @@ function talepListe(j) {
   for (const k of j.liste) {
     const d = el("div", "kutu talep " + (k.durum === "red" ? "red-d" : k.durum)), img = el("img"), g = el("div", "tg"), sira = el("div", "tsira");
     img.src = `${sunucuKok()}/kupa/${k.id}/on.jpg`; img.alt = ""; img.loading = "lazy";
-    g.append(el("b", "", k.soz ? "“" + k.soz.replace(/\n/g, " / ") + "”" : konukBul(k.renk) ? "(Yazısız, sadece " + k.renk + " görseli)" : "(Yazısız, sadece Başkan görseli)"), el("small", "", (/Görsel/.test(k.renk || "") ? "📷 Kendi görselli kupa" : konukBul(k.renk) ? "🐾 Konuk: " + k.renk : k.renk === "Noel Baba" ? "🎅 Noel Baba kostümü" : "Bornoz: " + (k.renk || "Mor")) + " · " + new Date(k.zaman).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " · " + ({ bekliyor: "Onay bekliyor", hata: "Shopier'e eklenemedi", yayinda: "Satışta", red: "Reddedildi" }[k.durum] || k.durum)));
+    g.append(el("b", "", k.soz ? "“" + k.soz.replace(/\n/g, " / ") + "”" : konukBul(k.renk) ? "(Yazısız, sadece " + k.renk + " görseli)" : "(Yazısız, sadece Başkan görseli)"), el("small", "", (/Görsel/.test(k.renk || "") ? "📷 Kendi görselli kupa" : konukBul(k.renk) ? "🐾 Konuk: " + k.renk : k.renk === "Noel Baba" ? "🎅 Noel Baba kostümü" : "Bornoz: " + (k.renk || "Mor")) + (k.poz ? " · Mod: " + k.poz : "") + " · " + new Date(k.zaman).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " · " + ({ bekliyor: "Onay bekliyor", hata: "Shopier'e eklenemedi", yayinda: "Satışta", red: "Reddedildi" }[k.durum] || k.durum)));
     if (k.hata) g.append(el("small", "th", k.hata));
     const dugme = (yazi, sinif, islem, soru) => { const b = el("button", sinif, yazi); b.type = "button"; b.onclick = () => {
       if (soru && !confirm(soru.replace("“”", "Yazısız"))) return; b.disabled = true; b.textContent = "…";
