@@ -1962,7 +1962,7 @@ $("kturBaskan").onclick = () => { $("kupaTurPerde").hidden = true; kupaAc("", "b
 $("kturKonuk").onclick = () => { $("kupaTurPerde").hidden = true; kupaAc("", "konuk"); };
 $("kturFoto").onclick = () => { $("kupaTurPerde").hidden = true; kupaAc("", "gorsel"); };
 $("kturVazgec").onclick = () => { $("kupaTurPerde").hidden = true; };
-$("kupaVazgec").onclick = () => { $("kupaPerde").hidden = true; };
+$("kupaVazgec").onclick = () => { $("kupaPerde").hidden = true; kupalarimCiz(); };
 $("kupaTasarla").onclick = () => kupaTurSec();
 // Gönder düğmesi: kupa Shopier'de açılınca "Shopier'den al" düğmesine dönüşür
 function gonderButon(url) {
@@ -1977,7 +1977,7 @@ $("kupaGonder").onclick = () => {
   const govde = { cihaz: cihazKimligi(), soz: KUPA.soz, renk: KUPA.renk, poz: KUPA.mod === "baskan" && KUPA.poz !== "klasik" ? pozAdi(KUPA.poz) : "", gorselli: KUPA.mod === "gorsel", on: KUPA.on.toDataURL("image/jpeg", .86), arka: KUPA.arka.toDataURL("image/jpeg", .86), baski: KUPA.baski.toDataURL("image/png") };
   fetch(sunucuKok() + "/kupa", { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(govde) }).then(r => r.json()).then(j => {
     if (!j.tamam) { $("kupaDurum").textContent = j.hata || "Gönderilemedi."; $("kupaGonder").disabled = false; gonderButon(); return; }
-    const k = kupalarim().filter(x => x.id !== j.id); k.unshift({ id: j.id, soz: KUPA.soz, renk: KUPA.renk, poz: govde.poz }); yaz("kupalarim", k.slice(0, 20));
+    const k = kupalarim().filter(x => x.id !== j.id); k.unshift({ id: j.id, soz: KUPA.soz, renk: KUPA.renk, poz: govde.poz }); yaz("kupalarim", k.slice(0, 20)); kupalarimCiz();
     if (j.url) { gonderButon(j.url); $("kupaDurum").textContent = j.ayni ? "Bu kupa zaten Shopier'de satışta! 🎉 Aşağıdaki düğmeyle hemen alabilirsin." : "Kupan Shopier'de satışa çıktı! 🎉 Aşağıdaki düğmeyle hemen alabilirsin."; }
     else { $("kupaGonder").textContent = "Gönderildi ✓"; $("kupaDurum").textContent = "Kupan alındı! ☕ Shopier sayfası hazırlanıyor; birkaç dakika içinde Dükkân → Senin kupaların bölümünde 'Shopier'den al' çıkacak."; }
   }).catch(() => { $("kupaDurum").textContent = "Bağlantı sorunu, tekrar dene."; $("kupaGonder").disabled = false; });
@@ -1995,7 +1995,7 @@ function kupalarimCiz() {
     for (const x of g) {
       const s = el("div", "kp"); s.append(el("span", "", (x.soz ? "“" + x.soz.replace(/\n/g, " ") + "”" : konukBul(x.renk) ? "Yazısız " + x.renk + " kupası" : "Yazısız Başkan kupası") + (/Görsel/.test(x.renk || "") ? " · 📷 Kendi görselli" : konukBul(x.renk) ? " · 🐾 " + x.renk : x.renk === "Noel Baba" ? " · 🎅 Noel Baba" : x.renk && x.renk !== "Mor" ? " · " + x.renk + " bornoz" : "") + (x.poz ? " · 🦡 " + x.poz : "")));
       if (x.durum === "yayinda" && x.url) { const a = el("a", "", "Shopier'den al ›"); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; s.append(a); }
-      else s.append(el("small", "", "Başkan'ın onayında"));
+      else s.append(el("small", "", "Shopier'de hazırlanıyor…"));
       k.append(s);
     }
   }).catch(() => { k.hidden = true; });
