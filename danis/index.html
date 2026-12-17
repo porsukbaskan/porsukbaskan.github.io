@@ -1642,7 +1642,7 @@ function konukGorsel(kimlik) {
 async function boyaliKarakter(ad, poz = "klasik") {
   const klasik = !poz || poz === "klasik";
   const r = klasik ? $("karakter") : await pozGorsel(poz); if (klasik) await (r.decode?.().catch(() => {}));
-  if (ad === "Noel Baba" && klasik) { const n = $("noelKarakter"); await (n.decode?.().catch(() => {})); return n; }
+  if (ad === "Noel Baba") { if (!klasik) return pozGorsel(poz + "-noel"); const n = $("noelKarakter"); await (n.decode?.().catch(() => {})); return n; }
   const hedef = (BORNOZ.find(b => b[0] === ad) || BORNOZ[0])[1];
   if (!hedef) return r;
   const anahtar = klasik ? ad : poz + "|" + ad;
@@ -1924,7 +1924,7 @@ async function kupaSec(soz, dugme) {
 for (const [ad, , renk] of BORNOZ) {
   const noel = ad === "Noel Baba", b = el("button", "renkb" + (noel ? " noel" : "")); b.type = "button"; b.title = ad; b.setAttribute("aria-label", noel ? "Noel Baba kostümü ve şapkası" : ad + " bornoz"); b.style.setProperty("--r", renk);
   b.append(el("i", "", noel ? "🎅" : ""), el("span", "", noel ? "🎄 Noel" : ad)); b.setAttribute("aria-pressed", ad === "Mor");
-  b.onclick = () => { KUPA.renk = ad; if (noel && KUPA.poz !== "klasik") pozSec("klasik", false); $("kupaRenk").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); $("kupaGonder").disabled = false; $("kupaGonder").textContent = "Shopier'e gönder"; if (KUPA.soz) kupaSec(KUPA.soz, $("kupaSecim").querySelector('[aria-pressed="true"]')); else if (!$("kupaYaz").value.trim()) ornekKupa(); };
+  b.onclick = () => { KUPA.renk = ad; $("kupaRenk").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); $("kupaGonder").disabled = false; $("kupaGonder").textContent = "Shopier'e gönder"; if (KUPA.soz) kupaSec(KUPA.soz, $("kupaSecim").querySelector('[aria-pressed="true"]')); else if (!$("kupaYaz").value.trim()) ornekKupa(); };
   $("kupaRenk").append(b);
 }
 function kupaYenile() {
@@ -1933,9 +1933,6 @@ function kupaYenile() {
 }
 function pozSec(kimlik, yenile = true) {
   KUPA.poz = kimlik; $("kupaPoz").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.poz === kimlik));
-  // Noel Baba kostümü yalnız klasik Başkan'da var; modda Noel seçiliyse mora döner
-  if (kimlik !== "klasik" && KUPA.renk === "Noel Baba") { KUPA.renk = "Mor"; $("kupaRenk").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.title === "Mor")); }
-  $("kupaRenk").querySelector(".noel")?.toggleAttribute("disabled", kimlik !== "klasik");
   if (yenile) kupaYenile();
 }
 for (const [kimlik, ad] of POZLAR) {
