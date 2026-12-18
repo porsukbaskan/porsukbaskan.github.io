@@ -18,8 +18,8 @@ jobs:
       - name: Oyun dosyalarını uygulamaya koy
         run: |
           mkdir -p app-assets/icons
-          cp index.html manifest.webmanifest app-assets/
-          cp icons/*.png app-assets/icons/
+          cp padel/index.html padel/manifest.webmanifest app-assets/
+          cp padel/icons/*.png app-assets/icons/
       - name: APK derle
         working-directory: android
         env: { VERSION_CODE: '${{ github.run_number }}' }

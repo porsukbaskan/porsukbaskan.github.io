@@ -28,7 +28,7 @@ jobs:
         run: |
           python3 -m pip install --quiet --break-system-packages cryptography || python3 -m pip install --quiet cryptography
           mkdir -p ios/Game
-          python3 ios/decrypt.py index.html ios/Game/index.html "$GAME_PASSWORD"
+          python3 ios/decrypt.py padel/index.html ios/Game/index.html "$GAME_PASSWORD"
       - name: Xcode projesini oluştur
         run: brew install xcodegen && cd ios && xcodegen generate
       - name: API anahtarını yerleştir

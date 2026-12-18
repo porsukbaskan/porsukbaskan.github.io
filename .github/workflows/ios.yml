@@ -2,7 +2,7 @@ name: iOS uygulaması
 on:
   push:
     branches: [main]
-    paths: ['ios/**', 'index.html', '.github/workflows/ios.yml']
+    paths: ['ios/**', 'padel/index.html', '.github/workflows/ios.yml']
   workflow_dispatch:
 jobs:
   ios:
@@ -15,10 +15,10 @@ jobs:
           mkdir -p ios/Game
           if [ -n "$GAME_PASSWORD" ]; then
             python3 -m pip install --quiet --break-system-packages cryptography || python3 -m pip install --quiet cryptography
-            python3 ios/decrypt.py index.html ios/Game/index.html "$GAME_PASSWORD"
+            python3 ios/decrypt.py padel/index.html ios/Game/index.html "$GAME_PASSWORD"
           else
             echo "GAME_PASSWORD yok: derleme denemesi şifreli sayfa ile yapılıyor"
-            cp index.html ios/Game/index.html
+            cp padel/index.html ios/Game/index.html
           fi
       - name: Xcode projesini oluştur
         run: brew install xcodegen && cd ios && xcodegen generate
