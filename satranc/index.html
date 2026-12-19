@@ -45,6 +45,8 @@ header small{display:block;font-size:12.5px;color:#d9c9ee;margin-top:3px}
 .uye:first-child{border-top:0}
 .uye .av{width:42px;height:42px;font-size:16px}
 .uye .bilgi{flex:1}.uye b{font-size:15px}.uye small{display:block;font-size:12px;color:#d9c9ee}
+.canlirozet{display:inline-block;font-size:10px;font-weight:900;background:#1f9e6e;color:#fff;border-radius:6px;padding:1px 6px;margin-left:5px;vertical-align:2px}
+.uye.insan{background:#4fd1a514;border-radius:14px;padding:9px 8px;margin-bottom:4px;border:1.5px solid #4fd1a555}
 .dur{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:var(--yesil)}.dur.oy{background:var(--altin)}
 .davet{background:linear-gradient(#ffdc80,#e6a91d);color:#2d1c02;font-weight:900;border-radius:12px;padding:9px 12px;font-size:13px;white-space:nowrap}
 .davet:disabled{background:#ffffff1c;color:#d9c9ee}
@@ -480,6 +482,16 @@ body.g-3b.s-karakter .tas{height:86%;width:86%;transform:rotateX(-32deg) transla
   </form>
 </div>
 
+<div class="perde" id="meydanP" hidden style="z-index:25">
+  <div class="pencere">
+    <div id="meydanAv"></div>
+    <h2 id="meydanBaslik"></h2>
+    <p class="alt" id="meydanYazi"></p>
+    <button class="ana" id="meydanKabul">♟️ Kabul et</button>
+    <button class="ikincil" id="meydanRed">Şimdi değil</button>
+  </div>
+</div>
+
 <div class="perde" id="araP" hidden>
   <div class="pencere">
     <div class="radar"><img src="data:image/webp;base64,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" alt=""></div>
@@ -826,7 +838,7 @@ const avatar = (ad, renk, ek = "") => `<span class="av" style="--a:${renk};${ek}
 const SUNUCU = /porsukbaskan\.(com|github\.io)$/.test(location.hostname) ? "https://super-violet-1446.aytac-ceyhan.workers.dev" : "";
 const OYUNCU_ID = depo.al("oid", null) || (() => { const x = Math.random().toString(36).slice(2, 12); depo.koy("oid", x); return x; })();
 async function sPost(yol, veri) { try { const r = await fetch(SUNUCU + yol, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(veri)}); return r.ok ? await r.json() : null; } catch (e) { return null; } }
-let TABLO = null;
+let TABLO = null, CANLI_INSAN = [];
 let BEN = depo.al("ben", null);
 let SKOR = depo.al("skor", null);
 let PROFIL = depo.al("profil", {oyunlar: [], seri: 0, enSeri: 0, bulmaca: {cozulen: [], puan: 1200, seri: 0, enSeri: 0}, rozet: {}});
@@ -857,8 +869,10 @@ function durumKaristir() {
 }
 function uyeCiz() {
   const sirali = [...AJANLAR].sort((a, b) => (DURUM[a.id] !== "musait") - (DURUM[b.id] !== "musait") || SKOR[b.id].elo - SKOR[a.id].elo);
-  $("uyeler").innerHTML = sirali.map(a => { const s = SKOR[a.id], oy = DURUM[a.id] !== "musait"; return `<div class="uye">${avatar(a.ad, a.renk)}<div class="bilgi"><b>${esc(a.ad)}</b><small><span class="dur ${oy ? "oy" : ""}"></span>${oy ? "Oyunda" : "Müsait"} · ${s.elo} ELO</small></div><button class="davet" data-ajan="${a.id}" ${oy ? "disabled" : ""}>Meydan oku</button></div>`; }).join("");
+  const insanlar = CANLI_INSAN.slice().sort((a, b) => (a.durum === "oyunda") - (b.durum === "oyunda"));
+  $("uyeler").innerHTML = insanlar.map(h => `<div class="uye insan">${avatar(h.ad, h.renk)}<div class="bilgi"><b>${esc(h.ad)}<span class="canlirozet">CANLI</span></b><small><span class="dur ${h.durum === "oyunda" ? "oy" : ""}"></span>${h.durum === "oyunda" ? "Oyunda" : "Çevrimiçi"} · ${h.elo} ELO</small></div><button class="davet" data-insan="${esc(h.id)}" ${h.durum === "oyunda" ? "disabled" : ""}>Meydan oku</button></div>`).join("") + sirali.map(a => { const s = SKOR[a.id], oy = DURUM[a.id] !== "musait"; return `<div class="uye">${avatar(a.ad, a.renk)}<div class="bilgi"><b>${esc(a.ad)}</b><small><span class="dur ${oy ? "oy" : ""}"></span>${oy ? "Oyunda" : "Müsait"} · ${s.elo} ELO</small></div><button class="davet" data-ajan="${a.id}" ${oy ? "disabled" : ""}>Meydan oku</button></div>`; }).join("");
   $("uyeler").querySelectorAll("[data-ajan]").forEach(b => b.onclick = () => davetAc(AJ[b.dataset.ajan]));
+  $("uyeler").querySelectorAll("[data-insan]").forEach(b => b.onclick = () => { const h = CANLI_INSAN.find(x => x.id === b.dataset.insan); if (h) meydanOku(h); });
   $("canli").innerHTML = CANLI.length ? CANLI.map(([a, b], i) => `<div class="uye"><div style="display:flex">${avatar(a.ad, a.renk, "width:36px;height:36px")}${avatar(b.ad, b.renk, "width:36px;height:36px;margin-left:-10px")}</div><div class="bilgi"><b>${esc(a.ad)} – ${esc(b.ad)}</b><small>🔴 Canlı · ${SKOR[a.id].elo} – ${SKOR[b.id].elo}</small></div><button class="davet ikinci" data-izle="${i}">👁 İzle</button></div>`).join("") : '<p class="not">Şu an canlı maç yok.</p>';
   $("canli").querySelectorAll("[data-izle]").forEach(b => b.onclick = () => izle(CANLI[+b.dataset.izle]));
 }
@@ -871,7 +885,7 @@ async function tabloCek() { if (!SUNUCU) return; const r = await sPost("/satranc
 async function sonucGonder(beyaz, siyah, sonuc, mac) { if (!SUNUCU) return; const r = await sPost("/satranc/sonuc", {id: OYUNCU_ID, mac, sonuc, beyaz, siyah}); if (r) tabloUygula(r.tablo); }
 function skorCiz() {
   if (TABLO) {
-    $("skor").innerHTML = TABLO.map((x, i) => { const ben = x.id === "u_" + OYUNCU_ID; return `<tr class="${ben ? "sen" : ""}"><td class="${i < 3 ? "sira1" : ""}">${["🥇", "🥈", "🥉"][i] || i + 1}</td><td class="ad">${avatar(x.ad, /^#[0-9a-f]{6}$/i.test(x.renk) ? x.renk : "#8a63b8")}<span>${esc(x.ad)}${ben ? " (sen)" : ""}</span></td><td>${x.g + x.b + x.m}</td><td>${x.g}</td><td>${x.b}</td><td>${x.m}</td><td>${x.elo}</td><td class="puan">${x.g*3 + x.b}</td></tr>`; }).join("");
+    $("skor").innerHTML = TABLO.map((x, i) => { const ben = x.id === "u_" + OYUNCU_ID; return `<tr class="${ben ? "sen" : ""}"><td class="${i < 3 ? "sira1" : ""}">${["🥇", "🥈", "🥉"][i] || i + 1}</td><td class="ad">${avatar(x.ad, /^#[0-9a-f]{6}$/i.test(x.renk) ? x.renk : "#8a63b8")}<span>${esc(x.ad)}${ben ? " (sen)" : CANLI_INSAN.some(h => "u_" + h.id === x.id) ? " 🟢" : ""}</span></td><td>${x.g + x.b + x.m}</td><td>${x.g}</td><td>${x.b}</td><td>${x.m}</td><td>${x.elo}</td><td class="puan">${x.g*3 + x.b}</td></tr>`; }).join("");
     return;
   }
   const satir = [...AJANLAR.map(a => ({id: a.id, ad: a.ad, renk: a.renk, yz: 1})), ...(BEN ? [{id: "ben", ad: BEN.ad, renk: BEN.renk}] : [])]
@@ -1262,7 +1276,7 @@ function gecmisKaydet(sonuc, neden) {
 /* ---------- Oyun başlatma ---------- */
 function kaydet() { depo.koy("oyun", OYUN && !bitti && ["bil", "ajan", "iki"].includes(OYUN.tur) ? {OYUN: {...OYUN, ajan: OYUN.ajan ? OYUN.ajan.id : null}, hamleler: gecmis.map(u => u.m), saat: SAAT ? {w: kalanSure("w"), b: kalanSure("b"), ek: SAAT.ek} : null} : null); }
 function oyunBasla(o, hamleler, saat) {
-  OYUN = {...o, no: ++oyunSay}; cevrik = false;
+  OYUN = {...o, no: ++oyunSay}; cevrik = false; setTimeout(() => { lobiPresence(); if (typeof cevrimiciGuncelle === "function") cevrimiciGuncelle(); }, 0);
   BASD = o.bas ? kopya(o.bas) : yeniDurum(); D = kopya(BASD);
   gecmis = []; SANLAR = []; ETIKET = []; PUANLAR = null; GOSTER = null; secili = -1; hedefler = []; sonHamle = null; ipucu = null; bitti = false; dusunuyor = false; rakipBalon = "";
   if (hamleler) for (const m of hamleler) { SANLAR.push(sanUret(D, m)); gecmis.push(oyna(D, m)); sonHamle = m; }
@@ -1281,7 +1295,7 @@ function oyunBasla(o, hamleler, saat) {
   if (SAAT && gecmis.length) saatBaslat(D.s);
   if (["bil", "ajan", "izle"].includes(o.tur) && !insanSirasi()) setTimeout(rakipOynasin, o.tur === "bil" ? 150 : 1200);
 }
-function lobiyeDon() { macBirak(); OYUN = null; SAAT = null; dusunuyor = false; kaydet(); $("oyun").hidden = true; $("lobi").hidden = false; $("nav").hidden = false; sekmeAc(sekme); uyeCiz(); skorCiz(); cevrimiciCiz(); }
+function lobiyeDon() { $("sonP").hidden = true; macBirak(); setTimeout(() => { lobiPresence(); cevrimiciGuncelle(); }, 50); OYUN = null; SAAT = null; dusunuyor = false; kaydet(); $("oyun").hidden = true; $("lobi").hidden = false; $("nav").hidden = false; sekmeAc(sekme); uyeCiz(); skorCiz(); cevrimiciCiz(); }
 let davetEdilen = null;
 function davetAc(a) {
   davetEdilen = a; $("davetAv").innerHTML = avatar(a.ad, a.renk, "width:84px;height:84px;font-size:34px;margin:0 auto 10px;display:flex");
@@ -1306,23 +1320,66 @@ const AG = {room: null, id: SUNUCU ? OYUNCU_ID : Math.random().toString(36).slic
 let ARAMA = null;
 const benimElo = () => (SKOR.ben || {elo: 1200}).elo;
 const renkTemiz = c => /^#[0-9a-f]{6}$/i.test(c) ? c : "#8a63b8";
-try { window.claude?.use?.("room").then(r => { if (!r) return; AG.room = r; r.onPeers(c => { AG.peers = c.peers; cevrimiciCiz(); if (ARAMA) eslesmeDene(); }); r.on("davet", davetGeldi); r.on("kabul", kabulGeldi); lobiPresence(); }).catch(() => {}); } catch (e) {}
-function lobiPresence() { if (!AG.room || !BEN) return; AG.room.presence({oy: {id: AG.id, ad: BEN.ad.slice(0, 16), renk: BEN.renk, elo: benimElo(), arar: aramaAnahtar(), mac: AG.mac}}).catch(() => {}); }
+try { window.claude?.use?.("room").then(r => { if (!r) return; AG.room = r; r.onPeers(c => { AG.peers = c.peers; cevrimiciCiz(); if (ARAMA) eslesmeDene(); }); r.on("davet", davetGeldi); r.on("kabul", kabulGeldi); r.on("meydan", m => { const d = m.data || {}; if (!m.sameTab && d.hedef === AG.id) meydanGeldi(d, String(d.kaynak || "")); }); r.on("red", m => { const d = m.data || {}; if (!m.sameTab && d.hedef === AG.id) redGeldi(String(d.kaynak || "")); }); lobiPresence(); }).catch(() => {}); } catch (e) {}
+function lobiPresence() { if (SUNUCU && BEN && !lobiPresence.bek) { lobiPresence.bek = setTimeout(() => { lobiPresence.bek = 0; cevrimiciGuncelle(); }, 300); } if (!AG.room || !BEN) return; AG.room.presence({oy: {id: AG.id, ad: BEN.ad.slice(0, 16), renk: BEN.renk, elo: benimElo(), arar: aramaAnahtar(), mac: AG.mac, durum: OYUN && !bitti && OYUN.tur !== "inceleme" ? "oyunda" : "musait"}}).catch(() => {}); }
 function canliOyuncular() { return AG.peers.filter(p => !p.sameTab && p.kind === "viewer" && p.presence && p.presence.oy && typeof p.presence.oy.id === "string" && p.presence.oy.id !== AG.id); }
-function cevrimiciCiz() { $("cevrimSay").textContent = AJANLAR.length + canliOyuncular().length + 1; }
+function cevrimiciCiz() {
+  if (AG.room) { const g = {}; for (const p of canliOyuncular()) { const o = p.presence.oy; g[o.id] = {id: o.id, ad: String(o.ad || "Oyuncu").slice(0, 16), renk: renkTemiz(o.renk), elo: Math.round(+o.elo) || 1200, durum: o.durum === "oyunda" || o.mac ? "oyunda" : "musait"}; } CANLI_INSAN = Object.values(g); }
+  $("cevrimSay").textContent = AJANLAR.length + CANLI_INSAN.length + 1;
+  if (!$("lobi").hidden) uyeCiz();
+}
+let ONLINE_SM = 0;
+async function cevrimiciGuncelle() {
+  if (!SUNUCU || !BEN) return;
+  const r = await sPost("/satranc/cevrimici", {id: AG.id, ad: BEN.ad, renk: BEN.renk, elo: benimElo(), durum: OYUN && !bitti && OYUN.tur !== "inceleme" ? "oyunda" : "musait", sm: ONLINE_SM});
+  if (!r) return;
+  CANLI_INSAN = (r.oyuncular || []).map(o => ({id: String(o.id), ad: String(o.ad || "Oyuncu").slice(0, 16), renk: renkTemiz(o.renk), elo: Math.round(+o.elo) || 1200, durum: o.durum === "oyunda" ? "oyunda" : "musait"}));
+  for (const m of r.gelen || []) { ONLINE_SM = Math.max(ONLINE_SM, m.id); if (m.konu === "meydan") meydanGeldi(m.veri || {}, m.kimden); if (m.konu === "red") redGeldi(m.kimden); }
+  cevrimiciCiz();
+}
+/* doğrudan meydan okuma */
+function meydanGonder(hedef, konu, veri) {
+  if (SUNUCU) sPost("/satranc/meydan", {id: AG.id, hedef, konu, veri});
+  else if (AG.room) AG.room.emit(konu, {hedef, kaynak: AG.id, ...veri}).catch(() => {});
+}
+function meydanOku(h) {
+  if (!BEN || ARAMA) return;
+  const kod = Math.random().toString(36).slice(2, 10);
+  meydanGonder(h.id, "meydan", {ad: BEN.ad, renk: BEN.renk, elo: benimElo(), sure: AYAR.canliSure, kod});
+  canliAra({kod, sure: AYAR.canliSure, davetci: true, hedef: h});
+}
+let gelenMeydan = null;
+function meydanGeldi(d, kimden) {
+  if (!d || typeof d.kod !== "string" || !kimden) return;
+  const ad = String(d.ad || "Bir oyuncu").slice(0, 16), sure = SURELER.some(x => x[0] === d.sure) ? d.sure : "5+0";
+  if ((OYUN && !bitti && OYUN.tur !== "inceleme") || ARAMA || !BEN) return meydanGonder(kimden, "red", {ad: BEN ? BEN.ad : ""});
+  gelenMeydan = {kod: d.kod.replace(/[^a-z0-9]/gi, "").slice(0, 10), sure, kimden, ad};
+  $("meydanAv").innerHTML = avatar(ad, renkTemiz(d.renk), "width:84px;height:84px;font-size:34px;margin:0 auto 10px;display:flex");
+  $("meydanBaslik").innerHTML = `${esc(ad)} sana <span>meydan okuyor!</span>`;
+  $("meydanYazi").textContent = `${Math.round(+d.elo) || 1200} ELO · ${sure === "0" ? "süresiz" : sure} canlı maç. Kabul ediyor musun?`;
+  $("meydanP").hidden = false; sesCal("sah");
+  clearTimeout(meydanGeldi.z); meydanGeldi.z = setTimeout(() => { if (gelenMeydan && gelenMeydan.kod === d.kod) { $("meydanP").hidden = true; gelenMeydan = null; } }, 35000);
+}
+function redGeldi(kimden) {
+  if (ARAMA && ARAMA.hedef && ARAMA.hedef.id === kimden) { const ad = ARAMA.hedef.ad; botBilet++; aramaBitir(); tost(`${ad} şu an oynayamıyor 🙂`); }
+}
+$("meydanKabul").onclick = () => { const g = gelenMeydan; gelenMeydan = null; $("meydanP").hidden = true; if (g) { if (OYUN) lobiyeDon(); canliAra({kod: g.kod, sure: g.sure}); } };
+$("meydanRed").onclick = () => { const g = gelenMeydan; gelenMeydan = null; $("meydanP").hidden = true; if (g) meydanGonder(g.kimden, "red", {ad: BEN.ad}); };
 const aramaAnahtar = () => ARAMA ? (ARAMA.kod ? "kod:" + ARAMA.kod : ARAMA.sure) : null;
 function canliAra(ozel) {
   if (!BEN || ARAMA) return;
   const kod = ozel && ozel.kod;
-  const benim = ARAMA = {sure: ozel && ozel.sure || AYAR.canliSure, kod, davetci: ozel && ozel.davetci, bas: Date.now(), davet: null, sinir: kod ? Infinity : AG.room ? 10000 : 3000 + Math.random()*4000};
+  const benim = ARAMA = {sure: ozel && ozel.sure || AYAR.canliSure, kod, davetci: ozel && ozel.davetci, hedef: ozel && ozel.hedef, bas: Date.now(), davet: null, sinir: kod ? Infinity : AG.room ? 10000 : 3000 + Math.random()*4000};
   $("araBaslik").textContent = kod ? (benim.davetci ? "Arkadaşın bekleniyor" : "Davet edenle bağlanılıyor") : "Rakip aranıyor";
   $("araYazi").textContent = kod ? "Linke tıklayınca maç başlar." : "Canlı oyuncular taranıyor…";
-  $("araPaylas").hidden = !benim.davetci; $("araBot").hidden = true; $("araP").hidden = false;
+  if (benim.hedef) { $("araBaslik").textContent = `${benim.hedef.ad}'a meydan okudun`; $("araYazi").textContent = "Cevap bekleniyor…"; }
+  $("araPaylas").hidden = !benim.davetci || !!benim.hedef; $("araBot").hidden = true; $("araP").hidden = false;
   lobiPresence(); eslesmeDene(); if (SUNUCU) { benim.sinir = kod ? Infinity : 12000; sunucuAra(benim); }
   const z = setInterval(() => {
     if (ARAMA !== benim) return clearInterval(z);
     const sn = Math.floor((Date.now() - benim.bas)/1000);
     if (!kod) $("araYazi").textContent = `Canlı oyuncular taranıyor… ${sn} sn`;
+    else if (benim.hedef) { $("araYazi").textContent = `Cevap bekleniyor… ${sn} sn`; if (sn >= 40) { clearInterval(z); aramaBitir(); tost(`${benim.hedef.ad} cevap vermedi`); } }
     else if (benim.davetci) $("araYazi").textContent = `Arkadaşın linke tıklayınca maç başlar. ${sn} sn`;
     else { $("araYazi").textContent = sn < 20 ? `Davet eden aranıyor… ${sn} sn` : "Davet eden şu an çevrimiçi değil gibi. Bekleyebilir ya da kulüp oyuncusuyla oynayabilirsin."; $("araBot").hidden = sn < 20; }
     eslesmeDene();
@@ -1655,6 +1712,7 @@ $("adDegis").onclick = () => { $("adYazi").value = BEN?.ad || ""; $("adP").hidde
 /* ---------- Açılış ---------- */
 skorKur(); ayarUygula(); if (SUNUCU) $("danisDon").hidden = false;
 if (!SUNUCU) { const son = depo.al("sonZiyaret", 0), n = son ? Math.min(12, Math.floor((Date.now() - son)/300000)) : 0; for (let i = 0; i < n; i++) ajanMaci(true); depo.koy("sonZiyaret", Date.now()); }
+if (SUNUCU) { cevrimiciGuncelle(); let c = 0; setInterval(() => { c++; if (!$("lobi").hidden || c % 3 === 0) cevrimiciGuncelle(); }, 8000); }
 if (SUNUCU) { SOHBET = []; kulupCek(); tabloCek(); let n = 0; setInterval(() => { n++; if ((sekme === "sSohbet" && !$("lobi").hidden) || n % 6 === 0) kulupCek(); }, 5000); setInterval(tabloCek, 120000); }
 else if (!SOHBET.length) { for (let i = 0; i < 6; i++) { const [id, t] = SOHBET_HAZIR[i]; SOHBET.push({k: id, t, z: Date.now()}); } hazirSira = 6; depo.koy("hazirSira", 6); depo.koy("sohbet", SOHBET); }
 durumKaristir(); skorCiz(); bulmacaCiz();
