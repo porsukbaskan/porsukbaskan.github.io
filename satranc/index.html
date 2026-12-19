@@ -1352,15 +1352,23 @@ let gelenMeydan = null;
 function meydanGeldi(d, kimden) {
   if (!d || typeof d.kod !== "string" || !kimden) return;
   const ad = String(d.ad || "Bir oyuncu").slice(0, 16), sure = SURELER.some(x => x[0] === d.sure) ? d.sure : "5+0";
-  if ((OYUN && !bitti && OYUN.tur !== "inceleme") || ARAMA || !BEN) return meydanGonder(kimden, "red", {ad: BEN ? BEN.ad : ""});
+  const kodT = d.kod.replace(/[^a-z0-9]/gi, "").slice(0, 10), oyunda = OYUN && !bitti && OYUN.tur !== "inceleme";
+  // ben de rakip arıyorsam daveti hemen kabul et (ikimiz aynı anda davet ettiysek kimliği büyük olan karşı tarafınkini kabul eder)
+  if (BEN && !oyunda && ARAMA && ARAMA.otomatik && (!ARAMA.meydan || (ARAMA.meydan.hedef.id === kimden && AG.id > kimden))) {
+    ARAMA = null; if (SUNUCU) sPost("/satranc/iptal", {id: AG.id}); if (OYUN) lobiyeDon();
+    return canliAra({kod: kodT, sure});
+  }
+  if (ARAMA && ARAMA.meydan && ARAMA.meydan.hedef.id === kimden) return; // karşı taraf benim davetimi kabul edecek
+  if (oyunda || ARAMA || !BEN) return meydanGonder(kimden, "red", {ad: BEN ? BEN.ad : ""});
   gelenMeydan = {kod: d.kod.replace(/[^a-z0-9]/gi, "").slice(0, 10), sure, kimden, ad};
   $("meydanAv").innerHTML = avatar(ad, renkTemiz(d.renk), "width:84px;height:84px;font-size:34px;margin:0 auto 10px;display:flex");
   $("meydanBaslik").innerHTML = `${esc(ad)} sana <span>meydan okuyor!</span>`;
   $("meydanYazi").textContent = `${Math.round(+d.elo) || 1200} ELO · ${sure === "0" ? "süresiz" : sure} canlı maç. Kabul ediyor musun?`;
   $("meydanP").hidden = false; sesCal("sah");
-  clearTimeout(meydanGeldi.z); meydanGeldi.z = setTimeout(() => { if (gelenMeydan && gelenMeydan.kod === d.kod) { $("meydanP").hidden = true; gelenMeydan = null; } }, 35000);
+  clearTimeout(meydanGeldi.z); meydanGeldi.z = setTimeout(() => { if (gelenMeydan && gelenMeydan.kod === d.kod) { $("meydanP").hidden = true; gelenMeydan = null; } }, 18000);
 }
 function redGeldi(kimden) {
+  if (ARAMA && ARAMA.meydan && ARAMA.meydan.hedef.id === kimden) return meydanVazgec(ARAMA, `${ARAMA.meydan.hedef.ad} şu an müsait değil, başka oyuncu aranıyor…`);
   if (ARAMA && ARAMA.hedef && ARAMA.hedef.id === kimden) { const ad = ARAMA.hedef.ad; botBilet++; aramaBitir(); tost(`${ad} şu an oynayamıyor 🙂`); }
 }
 $("meydanKabul").onclick = () => { const g = gelenMeydan; gelenMeydan = null; $("meydanP").hidden = true; if (g) { if (OYUN) lobiyeDon(); canliAra({kod: g.kod, sure: g.sure}); } };
@@ -1369,7 +1377,7 @@ const aramaAnahtar = () => ARAMA ? (ARAMA.kod ? "kod:" + ARAMA.kod : ARAMA.sure)
 function canliAra(ozel) {
   if (!BEN || ARAMA) return;
   const kod = ozel && ozel.kod;
-  const benim = ARAMA = {sure: ozel && ozel.sure || AYAR.canliSure, kod, davetci: ozel && ozel.davetci, hedef: ozel && ozel.hedef, bas: Date.now(), davet: null, sinir: kod ? Infinity : AG.room ? 10000 : 3000 + Math.random()*4000};
+  const benim = ARAMA = {sure: ozel && ozel.sure || AYAR.canliSure, kod, davetci: ozel && ozel.davetci, hedef: ozel && ozel.hedef, otomatik: !kod, denenen: new Set(), meydan: null, bas: Date.now(), davet: null, sinir: kod ? Infinity : AG.room ? 10000 : 3000 + Math.random()*4000};
   $("araBaslik").textContent = kod ? (benim.davetci ? "Arkadaşın bekleniyor" : "Davet edenle bağlanılıyor") : "Rakip aranıyor";
   $("araYazi").textContent = kod ? "Linke tıklayınca maç başlar." : "Canlı oyuncular taranıyor…";
   if (benim.hedef) { $("araBaslik").textContent = `${benim.hedef.ad}'a meydan okudun`; $("araYazi").textContent = "Cevap bekleniyor…"; }
@@ -1378,13 +1386,33 @@ function canliAra(ozel) {
   const z = setInterval(() => {
     if (ARAMA !== benim) return clearInterval(z);
     const sn = Math.floor((Date.now() - benim.bas)/1000);
-    if (!kod) $("araYazi").textContent = `Canlı oyuncular taranıyor… ${sn} sn`;
-    else if (benim.hedef) { $("araYazi").textContent = `Cevap bekleniyor… ${sn} sn`; if (sn >= 40) { clearInterval(z); aramaBitir(); tost(`${benim.hedef.ad} cevap vermedi`); } }
+    if (benim.otomatik) otomatikDavet(benim, sn);
+    else if (benim.hedef) { $("araYazi").textContent = `Cevap bekleniyor… ${sn} sn`; if (sn >= 20) { clearInterval(z); aramaBitir(); tost(`${benim.hedef.ad} cevap vermedi`); } }
     else if (benim.davetci) $("araYazi").textContent = `Arkadaşın linke tıklayınca maç başlar. ${sn} sn`;
     else { $("araYazi").textContent = sn < 20 ? `Davet eden aranıyor… ${sn} sn` : "Davet eden şu an çevrimiçi değil gibi. Bekleyebilir ya da kulüp oyuncusuyla oynayabilirsin."; $("araBot").hidden = sn < 20; }
     eslesmeDene();
-    if (Date.now() - benim.bas > benim.sinir && !(benim.davet && Date.now() - benim.davet.z < 4000)) { clearInterval(z); botAta(); }
+    const insanKaldi = benim.otomatik && (benim.meydan || CANLI_INSAN.some(h => h.durum !== "oyunda" && !benim.denenen.has(h.id)));
+    if (!insanKaldi && Date.now() - benim.bas > benim.sinir && !(benim.davet && Date.now() - benim.davet.z < 4000)) { clearInterval(z); botAta(); }
   }, 500);
+}
+// "Rakip bul": önce çevrimiçi gerçek oyunculara sırayla davet gider, kimse kabul etmezse kulüp oyuncusu atanır
+function otomatikDavet(benim, sn) {
+  if (benim.meydan) {
+    const g = Date.now() - benim.meydan.z;
+    $("araYazi").textContent = `${benim.meydan.hedef.ad} adlı oyuncuya davet gönderildi, cevap bekleniyor… ${Math.max(0, Math.ceil((20000 - g)/1000))} sn`;
+    if (g > 20000) meydanVazgec(benim, `${benim.meydan.hedef.ad} cevap vermedi, başka oyuncu aranıyor…`);
+    return;
+  }
+  const adaylar = CANLI_INSAN.filter(h => h.durum !== "oyunda" && !benim.denenen.has(h.id));
+  if (!adaylar.length) { $("araYazi").textContent = `Canlı oyuncular taranıyor… ${sn} sn`; return; }
+  const h = sec(adaylar); benim.denenen.add(h.id);
+  benim.kod = Math.random().toString(36).slice(2, 10); benim.meydan = {hedef: h, z: Date.now()};
+  meydanGonder(h.id, "meydan", {ad: BEN.ad, renk: BEN.renk, elo: benimElo(), sure: benim.sure, kod: benim.kod});
+  $("araBaslik").textContent = "Canlı rakip bulundu!"; lobiPresence();
+}
+function meydanVazgec(benim, yazi) {
+  benim.kod = null; benim.meydan = null; benim.bas = Math.max(benim.bas, Date.now() - benim.sinir + 3000);
+  $("araBaslik").textContent = "Rakip aranıyor"; $("araYazi").textContent = yazi; lobiPresence();
 }
 function aramaBitir() { ARAMA = null; $("araP").hidden = true; lobiPresence(); if (SUNUCU) sPost("/satranc/iptal", {id: AG.id}); }
 async function sunucuAra(benim) {
