@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2a1844">
 <link rel="icon" href="/danis/icon-192.png">
 <link rel="apple-touch-icon" href="/danis/icon-192.png">
@@ -20,7 +20,8 @@ body.t-ahsap{--acik:#f0d9b5;--koyu:#b58863;--sonA:#f6ec7a;--sonK:#d9c24a;--cerce
 body.t-yesil{--acik:#eeeed2;--koyu:#769656;--sonA:#f6f669;--sonK:#baca2b;--cerceve:linear-gradient(#3d5a2a,#24361a)}
 body.t-mavi{--acik:#dee3e6;--koyu:#788a9c;--sonA:#c3d888;--sonK:#90a855;--cerceve:linear-gradient(#3a4a5e,#222c38)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;min-width:0}
-html,body{height:100%}
+html,body{height:100%;overflow-x:hidden;overflow-x:clip;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.tahtakap,.tahtakap *{touch-action:none}
 body{background:radial-gradient(120% 80% at 50% 0%,#4a2d75 0%,var(--mor) 60%,#1c0f30 100%) fixed;color:var(--krem);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;align-items:flex-start;min-height:100%}
 .kap>*{flex-shrink:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
