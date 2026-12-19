@@ -872,7 +872,8 @@ function uyeCiz() {
   const sirali = [...AJANLAR].sort((a, b) => (DURUM[a.id] !== "musait") - (DURUM[b.id] !== "musait") || SKOR[b.id].elo - SKOR[a.id].elo);
   const insanlar = CANLI_INSAN.slice().sort((a, b) => (a.durum === "oyunda") - (b.durum === "oyunda"));
   const cevrimdisi = UYE_INSAN.filter(u => !CANLI_INSAN.some(h => h.id === u.id) && u.ad !== (BEN && BEN.ad)).slice(0, 15);
-  $("uyeler").innerHTML = insanlar.map(h => `<div class="uye insan">${avatar(h.ad, h.renk)}<div class="bilgi"><b>${esc(h.ad)}<span class="canlirozet">CANLI</span></b><small><span class="dur ${h.durum === "oyunda" ? "oy" : ""}"></span>${h.durum === "oyunda" ? "Oyunda" : "Çevrimiçi"} · ${h.elo} ELO</small></div><button class="davet" data-insan="${esc(h.id)}" ${h.durum === "oyunda" ? "disabled" : ""}>Meydan oku</button></div>`).join("") + cevrimdisi.map(u => `<div class="uye" style="opacity:.75">${avatar(u.ad, u.renk)}<div class="bilgi"><b>${esc(u.ad)}</b><small><span class="dur" style="background:#8a7aa3"></span>Çevrimdışı · ${onceYazi(u.once)} · ${u.elo} ELO</small></div><button class="davet" disabled>Çevrimdışı</button></div>`).join("") + sirali.map(a => { const s = SKOR[a.id], oy = DURUM[a.id] !== "musait"; return `<div class="uye">${avatar(a.ad, a.renk)}<div class="bilgi"><b>${esc(a.ad)}</b><small><span class="dur ${oy ? "oy" : ""}"></span>${oy ? "Oyunda" : "Müsait"} · ${s.elo} ELO</small></div><button class="davet" data-ajan="${a.id}" ${oy ? "disabled" : ""}>Meydan oku</button></div>`; }).join("");
+  const bagli = !!AG.room || SUNUCU_BAGLI, benSatir = BEN ? `<div class="uye insan" style="border-style:dashed">${avatar(BEN.ad, BEN.renk)}<div class="bilgi"><b>${esc(BEN.ad)} (sen)${bagli ? '<span class="canlirozet">CANLI</span>' : ""}</b><small><span class="dur" style="${bagli ? "" : "background:#8a7aa3"}"></span>${bagli ? (insanlar.length ? `Canlı bağlantı açık · ${insanlar.length} kişi daha çevrimiçi` : "Canlı bağlantı açık · şu an başka çevrimiçi oyuncu yok") : "Canlı bağlantı kurulamadı"} · ${benimElo()} ELO</small></div></div>` : "";
+  $("uyeler").innerHTML = benSatir + insanlar.map(h => `<div class="uye insan">${avatar(h.ad, h.renk)}<div class="bilgi"><b>${esc(h.ad)}<span class="canlirozet">CANLI</span></b><small><span class="dur ${h.durum === "oyunda" ? "oy" : ""}"></span>${h.durum === "oyunda" ? "Oyunda" : "Çevrimiçi"} · ${h.elo} ELO</small></div><button class="davet" data-insan="${esc(h.id)}" ${h.durum === "oyunda" ? "disabled" : ""}>Meydan oku</button></div>`).join("") + cevrimdisi.map(u => `<div class="uye" style="opacity:.75">${avatar(u.ad, u.renk)}<div class="bilgi"><b>${esc(u.ad)}</b><small><span class="dur" style="background:#8a7aa3"></span>Çevrimdışı · ${onceYazi(u.once)} · ${u.elo} ELO</small></div><button class="davet" disabled>Çevrimdışı</button></div>`).join("") + sirali.map(a => { const s = SKOR[a.id], oy = DURUM[a.id] !== "musait"; return `<div class="uye">${avatar(a.ad, a.renk)}<div class="bilgi"><b>${esc(a.ad)}</b><small><span class="dur ${oy ? "oy" : ""}"></span>${oy ? "Oyunda" : "Müsait"} · ${s.elo} ELO</small></div><button class="davet" data-ajan="${a.id}" ${oy ? "disabled" : ""}>Meydan oku</button></div>`; }).join("");
   $("uyeler").querySelectorAll("[data-ajan]").forEach(b => b.onclick = () => davetAc(AJ[b.dataset.ajan]));
   $("uyeler").querySelectorAll("[data-insan]").forEach(b => b.onclick = () => { const h = CANLI_INSAN.find(x => x.id === b.dataset.insan); if (h) meydanOku(h); });
   $("canli").innerHTML = CANLI.length ? CANLI.map(([a, b], i) => `<div class="uye"><div style="display:flex">${avatar(a.ad, a.renk, "width:36px;height:36px")}${avatar(b.ad, b.renk, "width:36px;height:36px;margin-left:-10px")}</div><div class="bilgi"><b>${esc(a.ad)} – ${esc(b.ad)}</b><small>🔴 Canlı · ${SKOR[a.id].elo} – ${SKOR[b.id].elo}</small></div><button class="davet ikinci" data-izle="${i}">👁 İzle</button></div>`).join("") : '<p class="not">Şu an canlı maç yok.</p>';
@@ -1322,7 +1323,7 @@ const AG = {room: null, id: SUNUCU ? OYUNCU_ID : Math.random().toString(36).slic
 let ARAMA = null;
 const benimElo = () => (SKOR.ben || {elo: 1200}).elo;
 const renkTemiz = c => /^#[0-9a-f]{6}$/i.test(c) ? c : "#8a63b8";
-try { window.claude?.use?.("room").then(r => { if (!r) return; AG.room = r; r.onPeers(c => { AG.peers = c.peers; cevrimiciCiz(); if (ARAMA) eslesmeDene(); }); r.on("davet", davetGeldi); r.on("kabul", kabulGeldi); r.on("meydan", m => { const d = m.data || {}; if (!m.sameTab && d.hedef === AG.id) meydanGeldi(d, String(d.kaynak || "")); }); r.on("red", m => { const d = m.data || {}; if (!m.sameTab && d.hedef === AG.id) redGeldi(String(d.kaynak || "")); }); lobiPresence(); }).catch(() => {}); } catch (e) {}
+try { window.claude?.use?.("room").then(r => { if (!r) return; AG.room = r; setTimeout(() => { if (!$("lobi").hidden) uyeCiz(); }, 0); r.onPeers(c => { AG.peers = c.peers; cevrimiciCiz(); if (ARAMA) eslesmeDene(); }); r.on("davet", davetGeldi); r.on("kabul", kabulGeldi); r.on("meydan", m => { const d = m.data || {}; if (!m.sameTab && d.hedef === AG.id) meydanGeldi(d, String(d.kaynak || "")); }); r.on("red", m => { const d = m.data || {}; if (!m.sameTab && d.hedef === AG.id) redGeldi(String(d.kaynak || "")); }); lobiPresence(); }).catch(() => {}); } catch (e) {}
 function lobiPresence() { if (SUNUCU && BEN && !lobiPresence.bek) { lobiPresence.bek = setTimeout(() => { lobiPresence.bek = 0; cevrimiciGuncelle(); }, 300); } if (!AG.room || !BEN) return; AG.room.presence({oy: {id: AG.id, ad: BEN.ad.slice(0, 16), renk: BEN.renk, elo: benimElo(), arar: aramaAnahtar(), mac: AG.mac, durum: OYUN && !bitti && OYUN.tur !== "inceleme" ? "oyunda" : "musait"}}).catch(() => {}); }
 function canliOyuncular() { return AG.peers.filter(p => !p.sameTab && p.kind === "viewer" && p.presence && p.presence.oy && typeof p.presence.oy.id === "string" && p.presence.oy.id !== AG.id); }
 function cevrimiciCiz() {
@@ -1333,11 +1334,12 @@ function cevrimiciCiz() {
   $("cevrimSay").textContent = AJANLAR.length + CANLI_INSAN.length + 1;
   if (!$("lobi").hidden) uyeCiz();
 }
-let ONLINE_SM = 0;
+let ONLINE_SM = 0, SUNUCU_BAGLI = false;
 async function cevrimiciGuncelle() {
   if (!SUNUCU || !BEN) return;
   const r = await sPost("/satranc/cevrimici", {id: AG.id, ad: BEN.ad, renk: BEN.renk, elo: benimElo(), durum: OYUN && !bitti && OYUN.tur !== "inceleme" ? "oyunda" : "musait", sm: ONLINE_SM});
-  if (!r) return;
+  const once = SUNUCU_BAGLI; SUNUCU_BAGLI = !!(r && Array.isArray(r.oyuncular));
+  if (!r) { if (once) cevrimiciCiz(); return; }
   UYE_INSAN = (r.uyeler || []).map(o => ({id: String(o.id), ad: String(o.ad || "Oyuncu").slice(0, 16), renk: renkTemiz(o.renk), elo: Math.round(+o.elo) || 1200, once: Math.max(0, +o.once || 0)}));
   CANLI_INSAN = (r.oyuncular || []).map(o => ({id: String(o.id), ad: String(o.ad || "Oyuncu").slice(0, 16), renk: renkTemiz(o.renk), elo: Math.round(+o.elo) || 1200, durum: o.durum === "oyunda" ? "oyunda" : "musait"}));
   for (const m of r.gelen || []) { ONLINE_SM = Math.max(ONLINE_SM, m.id); if (m.konu === "meydan") meydanGeldi(m.veri || {}, m.kimden); if (m.konu === "red") redGeldi(m.kimden); }
@@ -1738,7 +1740,7 @@ function tost(t) { const d = document.createElement("div"); d.className = "tost"
 $("adForm").onsubmit = e => {
   e.preventDefault(); const ad = $("adYazi").value.trim().replace(/\s+/g, " ").slice(0, 16); if (ad.length < 2) return $("adYazi").focus();
   if (AJANLAR.some(a => a.ad.toLocaleLowerCase("tr") === ad.toLocaleLowerCase("tr"))) return tost("Bu ad kulüpte var, başka bir ad seç 🙂");
-  const ilk = !BEN; BEN = {ad, renk: BEN?.renk || sec(RENKLER)}; depo.koy("ben", BEN); $("adP").hidden = true; lobiPresence(); $("selam").textContent = `Hoş geldin ${ad}!`; skorCiz(); profilCiz();
+  const ilk = !BEN; BEN = {ad, renk: BEN?.renk || sec(RENKLER)}; depo.koy("ben", BEN); $("adP").hidden = true; lobiPresence(); $("selam").textContent = `Hoş geldin ${ad}!`; skorCiz(); profilCiz(); uyeCiz();
   if (ilk && SUNUCU) { kulupCek({katildi: true}); tabloCek(); }
   else if (ilk) { sohbetEkle("sistem", `${ad} kulübe katıldı 👋`); setTimeout(() => ajanYaz(AJ.gozde, `Hoş geldin ${ad}! 🎉`, 1500), 1500); setTimeout(() => ajanYaz(AJ.merdan, `Hoş geldin ${ad}, bir el atalım mı? 😏`, 1800), 6000); }
 };
