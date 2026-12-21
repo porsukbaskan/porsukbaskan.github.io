@@ -2,7 +2,7 @@ name: Android uygulaması
 on:
   push:
     branches: [main]
-    paths-ignore: ['ios/**', '.github/workflows/ios*.yml', 'gizlilik.html', 'destek.html']
+    paths: ['padel/**', 'android/**', '.github/workflows/android.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,10 +20,24 @@ jobs:
           mkdir -p app-assets/icons
           cp padel/index.html padel/manifest.webmanifest app-assets/
           cp padel/icons/*.png app-assets/icons/
+      - name: İmza anahtarını gizli değerlerden hazırla
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KS_B64" ]; then echo "::error::ANDROID_KEYSTORE_B64 eksik. Settings > Secrets and variables > Actions kısmına ekleyin."; exit 1; fi
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/porsuk.keystore"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/porsuk.keystore" >> "$GITHUB_ENV"
       - name: APK derle
         working-directory: android
-        env: { VERSION_CODE: '${{ github.run_number }}' }
+        env:
+          VERSION_CODE: '${{ github.run_number }}'
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: gradle --no-daemon assembleRelease
+      - name: Anahtarı sil
+        if: always()
+        run: rm -f "$RUNNER_TEMP/porsuk.keystore"
       - name: Dosyayı adlandır
         run: cp android/app/build/outputs/apk/release/app-release.apk PorsukPadel.apk
       - uses: softprops/action-gh-release@v2
@@ -32,4 +46,4 @@ jobs:
           name: Porsuk Başkan Padel Ligi · Android ${{ github.run_number }}
           make_latest: true
           files: PorsukPadel.apk
-          body: Telefona indirip kurulacak Android uygulaması. Şifre porsuk.
+          body: Telefona indirip kurulacak Android uygulaması.

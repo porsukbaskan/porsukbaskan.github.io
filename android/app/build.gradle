@@ -11,10 +11,11 @@ android {
     }
     signingConfigs {
         release {
-            storeFile file('porsuk.keystore')
-            storePassword 'porsukpadel'
-            keyAlias 'porsuk'
-            keyPassword 'porsukpadel'
+            // İmza anahtarı depoda DEĞİL: GitHub Secrets'tan gelir (bkz. .github/workflows/android.yml)
+            storeFile file(System.getenv('ANDROID_KEYSTORE_PATH') ?: 'yok.keystore')
+            storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+            keyAlias System.getenv('ANDROID_KEY_ALIAS')
+            keyPassword System.getenv('ANDROID_KEY_PASSWORD')
         }
     }
     buildTypes {

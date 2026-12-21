@@ -1,2 +1,9 @@
 ios/Game/
 ios/*.xcodeproj/
+
+# İmza anahtarları asla depoya girmez
+*.keystore
+*.jks
+keystore.properties
+*.p8
+*.p12
