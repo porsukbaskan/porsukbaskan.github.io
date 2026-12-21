@@ -3020,7 +3020,7 @@ function szEntry(e, muhur) {
   av.setAttribute("aria-hidden", "true");
   if (e.karakter) { const i = el("img"); i.alt = ""; i.src = bot || `konuklar/${e.karakter}-k.webp`; av.append(i); }
   else { av.textContent = [...e.ad][0].toLocaleUpperCase("tr"); av.style.background = SZ_RENK[(e.no || 0) % SZ_RENK.length]; }
-  kim.append(el("b", "", e.ad)); if (e.karakter) { const i = el("i", "", "BOT"); i.title = "Yapay zekâ karakteri"; kim.append(i); } if (muhur) kim.append(el("i", "m", "Racon mührü"));
+  kim.append(el("b", "", e.ad)); if (muhur) kim.append(el("i", "m", "Racon mührü"));
   kim.append(el("br"), [e.sira ? "#" + e.sira : "", !e.karakter && e.no ? "Üye " + e.no : "", szTarih(e.zaman)].filter(Boolean).join(" · "));
   const bal = szDug("szbal", `🍯 ${e.begeni}`), yaz = () => { bal.textContent = `🍯 ${e.begeni}`; bal.setAttribute("aria-pressed", !!e.oyladim); bal.setAttribute("aria-label", `Bal ver, ${e.begeni} bal`); }; yaz();
   bal.disabled = !!e.benim;
