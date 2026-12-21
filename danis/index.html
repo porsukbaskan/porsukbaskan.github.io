@@ -352,6 +352,7 @@ body.ciddi-mod .tesvik{display:none!important}
 .oalt{justify-content:space-between}.onokta{flex:1;height:4px;border-radius:4px;background:#ffffff22;margin:0 6px;overflow:hidden}.onokta i{display:block;height:100%;width:0;background:#ffcf5c;transition:width .25s}
 .oust #oYakin[aria-pressed="true"]{background:#ffcf5c;color:#2a1844}
 
+.bonizle{position:relative;flex:none;align-self:center;height:220px;width:100%;overflow:hidden;background:radial-gradient(closest-side,#ffcf5c33,transparent);margin:2px 0 -4px}.vatform .bonizle img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;translate:-50% 0;object-fit:contain;filter:drop-shadow(0 12px 18px #0008);transform-origin:50% 100%;transition:opacity .2s}.bonizle.yukle img{opacity:.55}.bonizle img.zipla{animation:zipla .55s cubic-bezier(.3,1.6,.5,1)}
 /* Bal Porsuğu Sevenler Kulübü */
 .asecim.kulup{background:linear-gradient(135deg,#c6f08a,#7cbf4a)}.asecim.kulup small{opacity:1;color:#1d3a0c}
 .ksayac{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -2658,11 +2659,12 @@ function vatCiz() {
     const il = el("select"); il.required = true; il.append(new Option("Memleketini seç", "")); for (const i of VAT_ILLER) il.append(new Option(i, i)); il.value = b.il;
     const l2 = el("label", "", "Memleketin"); l2.append(il);
     const br = el("div", "vatsecim renkler");
-    for (const [adR, , renk] of BORNOZ) { const d = el("button", "renkb"); d.type = "button"; d.style.setProperty("--r", renk); d.append(el("i", "", adR === "Noel Baba" ? "🎅" : ""), el("span", "", adR === "Noel Baba" ? "Noel" : adR)); d.setAttribute("aria-pressed", adR === b.bornoz); d.setAttribute("aria-label", adR + " bornoz"); d.onclick = () => { b.bornoz = adR; br.querySelectorAll("button").forEach(z => z.setAttribute("aria-pressed", z === d)); }; br.append(d); }
+    for (const [adR, , renk] of BORNOZ) { const d = el("button", "renkb"); d.type = "button"; d.style.setProperty("--r", renk); d.append(el("i", "", adR === "Noel Baba" ? "🎅" : ""), el("span", "", adR === "Noel Baba" ? "Noel" : adR)); d.setAttribute("aria-pressed", adR === b.bornoz); d.setAttribute("aria-label", adR + " bornoz"); d.onclick = () => { b.bornoz = adR; onizle(); br.querySelectorAll("button").forEach(z => z.setAttribute("aria-pressed", z === d)); }; br.append(d); }
     const kr = el("div", "vatsecim modlar");
-    for (const [adK, poz] of VAT_KARAKTER) { const d = el("button", "renkb"); d.type = "button"; const i = el("i"); i.style.setProperty("--g", `url("modlar/${poz}-k.webp")`); d.append(i, el("span", "", adK)); d.setAttribute("aria-pressed", adK === b.karakter); d.onclick = () => { b.karakter = adK; kr.querySelectorAll("button").forEach(z => z.setAttribute("aria-pressed", z === d)); }; kr.append(d); }
+    for (const [adK, poz] of VAT_KARAKTER) { const d = el("button", "renkb"); d.type = "button"; const i = el("i"); i.style.setProperty("--g", `url("modlar/${poz}-k.webp")`); d.append(i, el("span", "", adK)); d.setAttribute("aria-pressed", adK === b.karakter); d.onclick = () => { b.karakter = adK; onizle(); kr.querySelectorAll("button").forEach(z => z.setAttribute("aria-pressed", z === d)); }; kr.append(d); }
     const ileri = el("button", "vatana", "Teste geç ›"); ileri.type = "submit";
-    f.append(l1, l2, el("b", "vatbas", "Bornoz rengin"), br, el("b", "vatbas", "Porsuk karakterin"), kr, ileri);
+    const on = bornozOnizleme(); const onizle = () => on.goster((VAT_KARAKTER.find(x => x[0] === b.karakter) || VAT_KARAKTER[0])[1], b.bornoz); onizle();
+    f.append(l1, l2, on.kutu, el("b", "vatbas", "Bornoz rengin"), br, el("b", "vatbas", "Porsuk karakterin"), kr, ileri);
     f.onsubmit = e => { e.preventDefault(); b.ad = ad.value.replace(/\s+/g, " ").trim(); b.il = il.value; if (!b.ad || !b.il) return; b.cevap = []; VAT.adim = 2; vatCiz(); };
     k.append(f); setTimeout(() => ad.focus(), 60);
   } else if (VAT.adim >= 2 && VAT.adim <= 8) {
@@ -2779,8 +2781,18 @@ const Canli = (() => {
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden && calisiyor && !zaman) zaman = setTimeout(ilerle, 600); });
   sakin.addEventListener?.("change", () => { if (!sakin.matches) baslat(); });
-  return { kur };
+  return { kur, kare };
 })();
+// Formlarda canlı bornoz önizlemesi: seçilen renk ve modla Başkan anında boyanır
+function bornozOnizleme() {
+  const kutu = el("div", "bonizle"), im = el("img"); im.alt = ""; kutu.setAttribute("aria-hidden", "true"); kutu.append(im);
+  let sira = 0;
+  return { kutu, async goster(poz, renk) {
+    const n = ++sira; kutu.classList.add("yukle");
+    try { const src = await Canli.kare(poz || "klasik", renk || "Mor"); if (n !== sira) return; im.src = src; await im.decode?.().catch(() => {}); if (n !== sira) return; im.classList.remove("zipla"); void im.offsetWidth; im.classList.add("zipla"); }
+    catch {} finally { if (n === sira) kutu.classList.remove("yukle"); }
+  } };
+}
 Canli.kur($("acResim"));
 Canli.kur($("karakter").parentElement, $("karakter"));
 { const s = document.querySelector("#sahne .kemer"); if (s) Canli.kur(s, s.querySelector("img")); }
@@ -2879,10 +2891,11 @@ async function kulupCiz() {
     try { const e = JSON.parse(localStorage.getItem("porsuk-vatandas") || "null"); if (e?.b?.il) il.value = e.b.il; } catch {}
     const l2 = el("label", "", "Memleketin (şehir yarışı için)"); l2.append(il);
     const br = el("div", "vatsecim renkler");
-    for (const [adR, , renk] of BORNOZ) { const d = el("button", "renkb"); d.type = "button"; d.style.setProperty("--r", renk); d.append(el("i", "", adR === "Noel Baba" ? "🎅" : ""), el("span", "", adR === "Noel Baba" ? "Noel" : adR)); d.setAttribute("aria-pressed", adR === KULUP.bornoz); d.setAttribute("aria-label", adR + " bornoz"); d.onclick = () => { KULUP.bornoz = adR; br.querySelectorAll("button").forEach(z => z.setAttribute("aria-pressed", z === d)); }; br.append(d); }
+    for (const [adR, , renk] of BORNOZ) { const d = el("button", "renkb"); d.type = "button"; d.style.setProperty("--r", renk); d.append(el("i", "", adR === "Noel Baba" ? "🎅" : ""), el("span", "", adR === "Noel Baba" ? "Noel" : adR)); d.setAttribute("aria-pressed", adR === KULUP.bornoz); d.setAttribute("aria-label", adR + " bornoz"); d.onclick = () => { KULUP.bornoz = adR; on.goster("klasik", adR); br.querySelectorAll("button").forEach(z => z.setAttribute("aria-pressed", z === d)); }; br.append(d); }
     const hata = el("p", "kbos"); hata.setAttribute("role", "alert");
     const git = el("button", "vatana", "KULÜBE KATIL"); git.type = "submit";
-    f.append(l1, l2, el("b", "vatbas", "Kartındaki bornoz rengi"), br, hata, git);
+    const on = bornozOnizleme(); on.goster("klasik", KULUP.bornoz);
+    f.append(l1, l2, on.kutu, el("b", "vatbas", "Kartındaki bornoz rengi"), br, hata, git);
     f.onsubmit = async e => {
       e.preventDefault(); hata.textContent = "";
       const a = ad.value.replace(/\s+/g, " ").trim(); if (!a || !il.value) { hata.textContent = "Takma adını ve memleketini yaz evlat."; return; }
