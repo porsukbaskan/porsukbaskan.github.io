@@ -351,6 +351,21 @@ body.ciddi-mod .tesvik{display:none!important}
 .okuyucu.yakin .osayfalar{overflow:hidden}.okuyucu.yakin .osayfa{overflow:auto;display:block;padding:0}.okuyucu.yakin .okagit{width:230%;max-width:none;margin:0 auto}
 .oalt{justify-content:space-between}.onokta{flex:1;height:4px;border-radius:4px;background:#ffffff22;margin:0 6px;overflow:hidden}.onokta i{display:block;height:100%;width:0;background:#ffcf5c;transition:width .25s}
 .oust #oYakin[aria-pressed="true"]{background:#ffcf5c;color:#2a1844}
+
+/* Bal Porsuğu Sevenler Kulübü */
+.asecim.kulup{background:linear-gradient(135deg,#c6f08a,#7cbf4a)}.asecim.kulup small{opacity:1;color:#1d3a0c}
+.ksayac{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ksayac div{background:#ffffff14;border-radius:16px;padding:12px 6px;text-align:center}.ksayac b{display:block;font:400 28px/1.1 "Alfa Slab One",Georgia,serif;color:#ffcf5c}.ksayac span{font-size:12.5px;color:#d9c9ee}
+.kbaslik{width:100%;text-align:left;font:400 21px "Alfa Slab One",Georgia,serif;color:#ffcf5c;margin:10px 0 0}
+.killer{width:100%;display:flex;flex-direction:column;gap:6px}
+.kil{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:15px;text-align:left}
+.kil i{font-style:normal;font-weight:800;color:#bfaedb}.kil em{font-style:normal;font-weight:800;color:#ffcf5c}
+.kil .cubuk{height:26px;border-radius:8px;background:#ffffff12;overflow:hidden;position:relative}.kil .cubuk s{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#6b46a3,#9a6fc4);text-decoration:none}.kil .cubuk span{position:relative;padding:0 10px;line-height:26px;font-weight:700;white-space:nowrap}
+.kil.benim .cubuk s{background:linear-gradient(90deg,#c98a12,#ffcf5c)}.kil.benim .cubuk span{color:#2a1844}
+.kduvar{width:100%;display:flex;flex-direction:column;gap:6px;text-align:left}
+.kduvar div{display:flex;align-items:center;gap:10px;background:#ffffff0d;border-radius:12px;padding:9px 12px;font-size:15px}
+.kduvar u{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #fff3}.kduvar b{font-weight:800}.kduvar small{margin-left:auto;color:#bfaedb;white-space:nowrap;font-size:12.5px}
+.kbos{color:#bfaedb;font-size:14.5px;margin:0}
 </style>
 </head>
 <body>
@@ -535,9 +550,11 @@ body.ciddi-mod .tesvik{display:none!important}
     <button type="button" class="asecim danis" id="acDanis"><img class="aikon" id="acDanisResim" src="menu/danis.webp" alt="" width="72" height="80"><div><b>Başkan'a Danış</b><small>Derdini anlat, Başkan raconunu kessin. Fal, hüküm, anket hepsi burada.</small></div><em aria-hidden="true">›</em></button>
     <button type="button" class="asecim dergi" id="acDergi"><img class="aikon dikon" src="menu/dergi.webp" alt="" width="64" height="72"><div><b>Başkanın Dergisi</b><small>Aylık dergiler burada paylaşılır evlat.</small></div><i>YENİ</i></button>
     <button type="button" class="asecim vatan" id="acVatan"><span class="vatikon" aria-hidden="true">🪪</span><div><b>Kimlik Başvurusu</b><small>7 soru, 1 dakika, ömür boyu racon. Porsuk Başkan kimlik kartını al, paylaş.</small></div><i>YENİ</i></button>
+    <button type="button" class="asecim kulup" id="acKulup"><span class="vatikon" aria-hidden="true">🍯</span><div><b>Bal Porsuğu Sevenler Kulübü</b><small>Kulübe katıl, üye numaranı al, şehrini yarışta öne geçir.</small></div><i>YENİ</i></button>
     <a class="abilgi" href="/bal-porsugu/">🦡 Bal porsuğu kimdir? Gerçek bilgiler, Başkan yorumuyla ›</a>
     <p class="asosbas">Başkan'ı takip et evlat</p><nav class="asosyal" aria-label="Porsuk Başkan sosyal medya hesapları"><a href="https://www.instagram.com/porsukbaskan/" target="_blank" rel="noopener me" aria-label="Porsuk Başkan Instagram: @porsukbaskan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a><a href="https://www.youtube.com/@porsukbaskan" target="_blank" rel="noopener me" aria-label="Porsuk Başkan YouTube: @porsukbaskan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9v6l5.2-3z" fill="#2a1844"/></svg><span>YouTube</span></a><a href="https://www.tiktok.com/@porsukbaskan" target="_blank" rel="noopener me" aria-label="Porsuk Başkan TikTok: @porsukbaskan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h3c.3 2.2 1.7 3.6 4 3.9v3.1c-1.6 0-3-.5-4-1.2V15a6 6 0 1 1-6-6h.5v3.2H11a2.8 2.8 0 1 0 3 2.8z" fill="currentColor"/></svg><span>TikTok</span></a><a href="https://x.com/porsuk_baskan" target="_blank" rel="noopener me" aria-label="Porsuk Başkan X: @porsuk_baskan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4.6l4 5.6L17.4 4H20l-6.2 7.2L20.5 20h-4.6l-4.4-6-5.2 6H3.7l6.6-7.6z" fill="currentColor"/></svg><span>X</span></a></nav>
  </div>
+  <div class="aic vat" id="acKulupSayfa" hidden><div class="vatic" id="kulupIc" aria-live="polite"></div></div>
   <div class="aic" id="acDergiSayfa" hidden>
     <img class="draf-ikon" src="menu/dergi.webp" alt="" width="108" height="120">
     <h1>Başkanın Dergisi</h1>
@@ -1419,7 +1436,7 @@ function durumGuncelle() {
 }
 (navigator.onLine === false ? Promise.reject() : fetch("yz.json", { cache: "no-store" })).then(r => r.ok ? r.json() : null).then(j => {
   if (j && typeof j.adres === "string" && (j.adres === "" || j.adres.startsWith("https://"))) { yzAdres = j.adres; yaz("yzAdres", yzAdres); }
-}).catch(() => {}).finally(() => { durumGuncelle(); sayacGonder(); gdAl().then(gdYenile); talepKontrol(); });
+}).catch(() => {}).finally(() => { durumGuncelle(); sayacGonder(); gdAl().then(gdYenile); talepKontrol(); try { if (!$("acKulupSayfa").hidden) { kulupCiz(); kulupYukle(); } } catch {} });
 if (window.claude?.use) window.claude.use("sample").then(s => { claudeSample = s; durumGuncelle(); }).catch(() => {});
 addEventListener("online", durumGuncelle); addEventListener("offline", durumGuncelle);
 const temizle = s => s.replace(/\*\*|__|^#+\s*/gm, "").replace(/^\s*[-•]\s+/gm, "").trim().slice(0, 900);
@@ -2457,7 +2474,7 @@ $("kur").onclick = async () => { if (!kurOlayi) return; kurOlayi.prompt(); await
 
 ayarCiz(); sohbetCiz(); goster("danis"); sesDurumu();
 /* Açılış ekranı: her açılışta Kupanı Tasarla ve Başkan'a Danış */
-function acilisAc() { sus(); $("acOyunSayfa").hidden = true; $("acVatSayfa").hidden = true; $("acDergiSayfa").hidden = true; $("acilis").querySelector(".aic").hidden = false; const a = $("acilis"); a.classList.remove("cik"); a.hidden = false; a.scrollTop = 0; setTimeout(() => $("acDukkan")?.focus(), 50); }
+function acilisAc() { sus(); $("acOyunSayfa").hidden = true; $("acVatSayfa").hidden = true; $("acDergiSayfa").hidden = true; $("acKulupSayfa").hidden = true; $("acilis").querySelector(".aic").hidden = false; const a = $("acilis"); a.classList.remove("cik"); a.hidden = false; a.scrollTop = 0; setTimeout(() => $("acDukkan")?.focus(), 50); }
 function acilisKapat(sonra) { const a = $("acilis"); a.classList.add("cik"); setTimeout(() => { a.hidden = true; a.classList.remove("cik"); sonra?.(); }, 260); }
 $("acDukkan").addEventListener("click", () => setTimeout(() => acilisKapat(() => goster("dukkan")), 300));
 function acSayfa(oyun) { $("acOyunSayfa").hidden = !oyun; $("acilis").querySelector(".aic").hidden = oyun; $("acilis").scrollTop = 0; (oyun ? $("acOyunGeri") : $("acOyunlar")).focus(); }
@@ -2465,7 +2482,7 @@ $("acOyunlar").onclick = () => acSayfa(true);
 $("acOyunGeri").onclick = () => acSayfa(false);
 $("acDanis").onclick = () => acilisKapat(() => { goster("danis"); $("dert").focus(); });
 $("acKupa").onclick = () => acilisKapat(() => { goster("dukkan"); const ac = son => { if (sunucuVar() && navigator.onLine !== false) kupaTurSec(); else if (!son) setTimeout(() => ac(true), 1500); else bildir("Kupa tasarlamak için internet gerekli.", 3500); }; ac(false); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("acilis").hidden) { if (!$("okuyucu").hidden) return dergiKapat(); if (!$("acDergiSayfa").hidden) dergiRafKapat(); else if (!$("acVatSayfa").hidden) vatKapat(); else if (!$("acOyunSayfa").hidden) acSayfa(false); else $("acDanis").click(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("acilis").hidden) { if (!$("okuyucu").hidden) return dergiKapat(); if (!$("acKulupSayfa").hidden) kulupKapat(); else if (!$("acDergiSayfa").hidden) dergiRafKapat(); else if (!$("acVatSayfa").hidden) vatKapat(); else if (!$("acOyunSayfa").hidden) acSayfa(false); else $("acDanis").click(); } });
 /* ---- Kimlik Başvurusu: 7 soru, karakter kartı, paylaşım ---- */
 const VAT_ILLER = "Adana,Adıyaman,Afyonkarahisar,Ağrı,Aksaray,Amasya,Ankara,Antalya,Ardahan,Artvin,Aydın,Balıkesir,Bartın,Batman,Bayburt,Bilecik,Bingöl,Bitlis,Bolu,Burdur,Bursa,Çanakkale,Çankırı,Çorum,Denizli,Diyarbakır,Düzce,Edirne,Elazığ,Erzincan,Erzurum,Eskişehir,Gaziantep,Giresun,Gümüşhane,Hakkari,Hatay,Iğdır,Isparta,İstanbul,İzmir,Kahramanmaraş,Karabük,Karaman,Kars,Kastamonu,Kayseri,Kilis,Kırıkkale,Kırklareli,Kırşehir,Kocaeli,Konya,Kütahya,Malatya,Manisa,Mardin,Mersin,Muğla,Muş,Nevşehir,Niğde,Ordu,Osmaniye,Rize,Sakarya,Samsun,Şanlıurfa,Siirt,Sinop,Şırnak,Sivas,Tekirdağ,Tokat,Trabzon,Tunceli,Uşak,Van,Yalova,Yozgat,Zonguldak".split(",");
 // Porsuk karakteri -> Başkan'ın modu (poz)
@@ -2767,6 +2784,138 @@ const Canli = (() => {
 Canli.kur($("acResim"));
 Canli.kur($("karakter").parentElement, $("karakter"));
 { const s = document.querySelector("#sahne .kemer"); if (s) Canli.kur(s, s.querySelector("img")); }
+
+
+/* ---- Bal Porsuğu Sevenler Kulübü: çevrim içi üyelik, şehir yarışı, yeni üyeler duvarı ---- */
+const KULUP = { veri: null, yukleniyor: false, hata: "", bornoz: "Mor" };
+const KULUP_ADRES = "https://porsukbaskan.com/danis/?kulup=1";
+const kulupBen = () => oku("kulupBen", null);
+const kNo = n => "#" + String(n).padStart(4, "0");
+function kOnce(z) {
+  const d = Math.max(0, (Date.now() - z) / 60000);
+  return d < 1 ? "az önce" : d < 60 ? Math.floor(d) + " dk önce" : d < 1440 ? Math.floor(d / 60) + " sa önce" : Math.floor(d / 1440) + " gün önce";
+}
+function kulupAc() {
+  for (const id of ["acOyunSayfa", "acVatSayfa", "acDergiSayfa"]) $(id).hidden = true;
+  $("acilis").querySelector(".aic").hidden = true; $("acKulupSayfa").hidden = false; $("acilis").scrollTop = 0;
+  kulupCiz(); kulupYukle();
+}
+function kulupKapat() { $("acKulupSayfa").hidden = true; $("acilis").querySelector(".aic").hidden = false; $("acilis").scrollTop = 0; $("acKulup").focus(); }
+$("acKulup").onclick = kulupAc;
+function kulupYukle() {
+  if (!sunucuVar() || KULUP.yukleniyor) return;
+  KULUP.yukleniyor = true;
+  fetch(sunucuKok() + "/kulup?cihaz=" + cihazKimligi(), { cache: "no-store" }).then(r => r.json()).then(j => {
+    if (j.hata) throw new Error(j.hata);
+    KULUP.veri = j; KULUP.hata = ""; if (j.ben) yaz("kulupBen", j.ben);
+  }).catch(() => { KULUP.hata = "Kulübe şu an ulaşılamıyor, birazdan tekrar dene evlat."; })
+    .finally(() => { KULUP.yukleniyor = false; if (!$("acKulupSayfa").hidden) kulupCiz(); });
+}
+async function kulupKart(ben) {
+  const W = 1200, H = 720, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  await document.fonts?.load?.('400 40px "Alfa Slab One"').catch(() => {});
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#5a3591"); g.addColorStop(1, "#1e1230"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#ffffff0d"; for (let i = 0; i < 14; i++) { x.beginPath(); x.arc(860 + Math.cos(i) * 260, 300 + Math.sin(i * 1.7) * 200, 40 + i * 6, 0, 7); x.fill(); }
+  x.fillStyle = "#ffcf5c"; x.fillRect(0, 0, W, 12); x.fillRect(0, H - 12, W, 12);
+  x.textBaseline = "alphabetic"; x.fillStyle = "#ffcf5c"; x.font = '400 50px "Alfa Slab One", Georgia, serif'; x.fillText("BAL PORSUĞU", 60, 104); x.fillText("SEVENLER KULÜBÜ", 60, 160);
+  x.fillStyle = "#e8dcff"; x.font = "700 28px Figtree, sans-serif"; x.fillText("Resmî olmayan, korkusuz hayran kulübü", 62, 204);
+  // portre
+  let r = null;
+  try {
+    if (ben.bornoz === "Noel Baba") r = $("noelKarakter");
+    else { const k = $("karakter"); await k.decode?.().catch(() => {}); const h = (BORNOZ.find(b => b[0] === ben.bornoz) || BORNOZ[0])[1]; r = h ? boyaTuval(k, h) : k; }
+  } catch { r = $("karakter"); }
+  const ph = 560, pw = (r.width || r.naturalWidth) * ph / (r.height || r.naturalHeight);
+  x.save(); x.shadowColor = "#000a"; x.shadowBlur = 40; x.shadowOffsetY = 16; x.drawImage(r, W - pw - 50, H - ph - 12, pw, ph); x.restore();
+  const alan = (et, deger, y, buyuk) => {
+    x.fillStyle = "#bfaedb"; x.font = "800 22px Figtree, sans-serif"; x.fillText(et.toLocaleUpperCase("tr"), 62, y);
+    x.fillStyle = "#fbf6ea"; x.font = buyuk ? '400 54px "Alfa Slab One", Georgia, serif' : "800 36px Figtree, sans-serif";
+    let d = String(deger); while (x.measureText(d).width > 640 && d.length > 4) d = d.slice(0, -2) + "…"; x.fillText(d, 62, y + (buyuk ? 58 : 42));
+  };
+  alan("Üye", ben.ad, 280, true); alan("Memleket", ben.il, 410); alan("Katılış", new Date(ben.zaman).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }), 510);
+  x.fillStyle = "#ffcf5c"; x.beginPath(); if (x.roundRect) x.roundRect(62, 590, 300, 70, 35); else x.rect(62, 590, 300, 70); x.fill();
+  x.fillStyle = "#2a1844"; x.font = '400 40px "Alfa Slab One", Georgia, serif'; x.textAlign = "center"; x.fillText(kNo(ben.no), 212, 640);
+  if (ben.no <= 1000) { x.save(); x.translate(470, 625); x.rotate(-.12); x.strokeStyle = "#ff6b6b"; x.lineWidth = 5; x.strokeRect(-86, -30, 172, 60); x.fillStyle = "#ff6b6b"; x.font = "900 26px Figtree, sans-serif"; x.fillText("KURUCU ÜYE", 0, 9); x.restore(); }
+  x.textAlign = "left"; x.fillStyle = "#bfaedb"; x.font = "600 20px Figtree, sans-serif"; x.fillText("porsukbaskan.com · Eğlence amaçlı hayran kartı", 64, H - 26);
+  return c;
+}
+async function kulupCiz() {
+  const k = $("kulupIc"), v = KULUP.veri, ben = v?.ben || kulupBen();
+  k.textContent = "";
+  k.append(el("div", "vatlogo", "🍯"), el("h1", "", "Bal Porsuğu Sevenler Kulübü"), el("p", "vatsoz", "Korkusuzların, balseverlerin, raconlu evlatların kulübü. Üye ol, şehrini zirveye taşı."));
+  if (!sunucuVar()) { k.append(el("p", "kbos", "Kulüp internet ister evlat. Bağlanınca tekrar gel.")); }
+  else if (KULUP.hata && !v) k.append(el("p", "kbos", KULUP.hata));
+  if (v) {
+    const s = el("div", "ksayac");
+    for (const [n, t] of [[v.uye.toLocaleString("tr-TR"), "üye"], ["+" + v.bugun.toLocaleString("tr-TR"), "bugün katılan"], [v.ilSayisi, "şehirden"]]) { const d = el("div"); d.append(el("b", "", String(n)), el("span", "", t)); s.append(d); }
+    k.append(s);
+  } else if (sunucuVar() && !KULUP.hata) k.append(el("p", "kbos", "Üyeler sayılıyor…"));
+  if (ben) {
+    k.append(el("small", "vatsayac", `🎉 Kulüp üyesisin: ${kNo(ben.no)}`));
+    const im = el("img", "vatkart"); im.alt = `Bal Porsuğu Sevenler Kulübü üyelik kartı: ${ben.ad}, ${ben.il}, üye ${kNo(ben.no)}`; k.append(im);
+    const kart = await kulupKart(ben); im.src = kart.toDataURL("image/png");
+    const blob = () => new Promise(r => kart.toBlob(r, "image/png")), ad = "Bal-Porsugu-Kulubu-" + ben.no;
+    const metin = `Bal Porsuğu Sevenler Kulübü'ne katıldım! Üye no ${kNo(ben.no)} 🍯 Sen de katıl evlat, şehrimiz yarışta öne geçsin: ${KULUP_ADRES}`;
+    const d = el("div", "vatdugmeler");
+    const dug = (ikon, yazi, fn, sinif = "") => { const b = el("button", "vatdug " + sinif); b.type = "button"; b.append(el("span", "", ikon), el("b", "", yazi)); b.onclick = fn; d.append(b); };
+    dug("📥", "Kartımı indir", async () => { const u = URL.createObjectURL(await blob()), a = el("a"); a.href = u; a.download = ad + ".png"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); });
+    dug("📱", "Kartımı paylaş", async () => {
+      const f = new File([await blob()], ad + ".png", { type: "image/png" });
+      if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f], text: metin }); } catch {} }
+      else window.open("https://wa.me/?text=" + encodeURIComponent(metin), "_blank", "noopener");
+    }, "insta");
+    dug("👥", "Arkadaşını davet et", async () => {
+      const veri = { title: "Bal Porsuğu Sevenler Kulübü", text: "Bal Porsuğu Sevenler Kulübü'ne gel evlat! Üye ol, şehrimizi yarışta öne geçirelim.", url: KULUP_ADRES };
+      if (navigator.share) { try { await navigator.share(veri); return; } catch (e) { if (e.name === "AbortError") return; } }
+      try { await navigator.clipboard.writeText(veri.text + " " + KULUP_ADRES); bildir("Davet linki kopyalandı, arkadaşına yapıştır evlat."); } catch { window.open("https://wa.me/?text=" + encodeURIComponent(veri.text + " " + KULUP_ADRES), "_blank", "noopener"); }
+    }, "wp");
+    dug("📣", "Kulüp sohbetine gir", () => acilisKapat(() => goster("meydan")));
+    k.append(d);
+  } else if (sunucuVar()) {
+    const f = el("form", "vatform");
+    const ad = el("input"); ad.maxLength = 20; ad.required = true; ad.placeholder = "Takma adın"; ad.value = mAd() || (() => { try { return JSON.parse(localStorage.getItem("porsuk-vatandas") || "null")?.b?.ad || ""; } catch { return ""; } })(); ad.autocomplete = "nickname";
+    const l1 = el("label", "", "Takma adın (duvarda görünür)"); l1.append(ad);
+    const il = el("select"); il.required = true; il.append(new Option("Memleketini seç", "")); for (const i of VAT_ILLER) il.append(new Option(i, i));
+    try { const e = JSON.parse(localStorage.getItem("porsuk-vatandas") || "null"); if (e?.b?.il) il.value = e.b.il; } catch {}
+    const l2 = el("label", "", "Memleketin (şehir yarışı için)"); l2.append(il);
+    const br = el("div", "vatsecim renkler");
+    for (const [adR, , renk] of BORNOZ) { const d = el("button", "renkb"); d.type = "button"; d.style.setProperty("--r", renk); d.append(el("i", "", adR === "Noel Baba" ? "🎅" : ""), el("span", "", adR === "Noel Baba" ? "Noel" : adR)); d.setAttribute("aria-pressed", adR === KULUP.bornoz); d.setAttribute("aria-label", adR + " bornoz"); d.onclick = () => { KULUP.bornoz = adR; br.querySelectorAll("button").forEach(z => z.setAttribute("aria-pressed", z === d)); }; br.append(d); }
+    const hata = el("p", "kbos"); hata.setAttribute("role", "alert");
+    const git = el("button", "vatana", "KULÜBE KATIL"); git.type = "submit";
+    f.append(l1, l2, el("b", "vatbas", "Kartındaki bornoz rengi"), br, hata, git);
+    f.onsubmit = async e => {
+      e.preventDefault(); hata.textContent = "";
+      const a = ad.value.replace(/\s+/g, " ").trim(); if (!a || !il.value) { hata.textContent = "Takma adını ve memleketini yaz evlat."; return; }
+      git.disabled = true; git.textContent = "Başkan imzalıyor…";
+      try {
+        const j = await fetch(sunucuKok() + "/kulup/katil", { method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ cihaz: cihazKimligi(), ad: a, il: il.value, bornoz: KULUP.bornoz }) }).then(r => r.json());
+        if (!j.tamam) throw new Error(j.hata || "Üyelik kaydedilemedi.");
+        yaz("kulupBen", j.ben); if (!mAd()) yaz("mAd", j.ben.ad);
+        KULUP.veri = null; kulupYukle(); kulupCiz();
+      } catch (er) { hata.textContent = er.message || "Üyelik kaydedilemedi, tekrar dene."; git.disabled = false; git.textContent = "KULÜBE KATIL"; }
+    };
+    k.append(f);
+  }
+  if (v?.iller?.length) {
+    k.append(el("h2", "kbaslik", "🏆 Şehir yarışı"));
+    const l = el("div", "killer"), en = v.iller[0].n;
+    v.iller.forEach((s, i) => {
+      const sat = el("div", "kil" + (ben && s.il === ben.il ? " benim" : "")), cb = el("div", "cubuk"), dol = el("s");
+      dol.style.width = Math.max(8, s.n / en * 100) + "%"; cb.append(dol, el("span", "", s.il));
+      sat.append(el("i", "", String(i + 1)), cb, el("em", "", s.n.toLocaleString("tr-TR"))); l.append(sat);
+    });
+    k.append(l);
+  }
+  if (v?.son?.length) {
+    k.append(el("h2", "kbaslik", "🦡 Kulübe yeni katılanlar"));
+    const l = el("div", "kduvar");
+    for (const s of v.son) { const d = el("div"), r = el("u"); r.style.background = (BORNOZ.find(b => b[0] === s.bornoz) || BORNOZ[0])[2]; d.append(r, el("b", "", s.ad), document.createTextNode(" · " + s.il), el("small", "", `${kNo(s.no)} · ${kOnce(s.zaman)}`)); l.append(d); }
+    k.append(l);
+  }
+  const bilgi = el("a", "abilgi", "🦡 Bal porsuğu kimdir? Gerçek bilgiler ›"); bilgi.href = "/bal-porsugu/"; k.append(bilgi);
+  const geri = el("button", "ageri", "‹ Ana menü"); geri.type = "button"; geri.onclick = kulupKapat; k.append(geri);
+}
+if (/[?&]kulup=1\b/.test(location.search)) setTimeout(kulupAc, 60);
 
 /* ---- Başkanın Dergisi: aylık sayılar uygulama içinde okunur, PDF olarak da indirilir ---- */
 // Her yeni sayı için listenin başına bir satır eklenir; sayfa görselleri dergi/<no>/01.webp, 02.webp …
