@@ -2496,7 +2496,8 @@ if (location.protocol.startsWith("http") && !window.claude) {
   if ("serviceWorker" in navigator) {
     const vardi = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener("controllerchange", () => { if (vardi && !girdi.value && !bekleyen && !ekli) location.reload(); });
-    navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(() => {
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) navigator.serviceWorker.getRegistration().then(k => k?.update()).catch(() => {}); });
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(() => navigator.serviceWorker.ready).then(() => {
       swHazir = true; durumGuncelle();
       $("cevrimdisi").textContent = "Hazır: uygulama bu cihaza kaydedildi, internet olmadan açılır.";
     }).catch(() => {});
