@@ -3009,7 +3009,7 @@ function szForm(alanlar, dugme, gonder) {
   };
   return f;
 }
-const szNot = () => el("p", "sznot", "Hakaret, kişileri hedef alma, kişisel bilgi, link, parti, seçim ve din tartışması yasak. 3 şikâyet alan yazı gizlenir. Yazılanlar yazanın görüşüdür; 🤖 işaretli Başkan ve karakter yazıları yapay zekâ ile üretilir.");
+const szNot = () => el("p", "sznot", "Yazılanlar yazanın görüşüdür.");
 function szCiz() {
   const k = $("szIc"), uye = kulupBen(); k.textContent = "";
   const geri = yazi => { const b = el("button", "ageri", yazi); b.type = "button"; b.onclick = sozlukKapat; k.append(b); };
