@@ -532,7 +532,7 @@ body.ciddi-mod .tesvik{display:none!important}
     <button type="button" class="asecim oyun" id="acOyunlar"><img class="aikon" src="menu/oyunlar.webp" alt="" width="72" height="80"><div><b>Başkanın Oyunları</b><small>Padel, futbol, basketbol… Başkan sahada, sıra sende.</small></div><em aria-hidden="true">›</em></button>
     <button type="button" class="asecim danis" id="acDanis"><img class="aikon" id="acDanisResim" src="menu/danis.webp" alt="" width="72" height="80"><div><b>Başkan'a Danış</b><small>Derdini anlat, Başkan raconunu kessin. Fal, hüküm, anket hepsi burada.</small></div><em aria-hidden="true">›</em></button>
     <button type="button" class="asecim dergi" id="acDergi"><img class="aikon dikon" src="menu/dergi.webp" alt="" width="64" height="72"><div><b>Başkanın Dergisi</b><small>Aylık dergiler burada paylaşılır evlat.</small></div><i>YENİ</i></button>
-    <button type="button" class="asecim vatan" id="acVatan"><span class="vatikon" aria-hidden="true">🪪</span><div><b>Vatandaşlık Başvurusu</b><small>7 soru, 1 dakika, ömür boyu racon. Fahri vatandaşlık kartını al, paylaş.</small></div><i>YENİ</i></button>
+    <button type="button" class="asecim vatan" id="acVatan"><span class="vatikon" aria-hidden="true">🪪</span><div><b>Kimlik Başvurusu</b><small>7 soru, 1 dakika, ömür boyu racon. Porsuk Başkan kimlik kartını al, paylaş.</small></div><i>YENİ</i></button>
  </div>
   <div class="aic" id="acDergiSayfa" hidden>
     <img class="draf-ikon" src="menu/dergi.webp" alt="" width="108" height="120">
@@ -2462,7 +2462,7 @@ $("acOyunGeri").onclick = () => acSayfa(false);
 $("acDanis").onclick = () => acilisKapat(() => { goster("danis"); $("dert").focus(); });
 $("acKupa").onclick = () => acilisKapat(() => { goster("dukkan"); const ac = son => { if (sunucuVar() && navigator.onLine !== false) kupaTurSec(); else if (!son) setTimeout(() => ac(true), 1500); else bildir("Kupa tasarlamak için internet gerekli.", 3500); }; ac(false); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("acilis").hidden) { if (!$("okuyucu").hidden) return dergiKapat(); if (!$("acDergiSayfa").hidden) dergiRafKapat(); else if (!$("acVatSayfa").hidden) vatKapat(); else if (!$("acOyunSayfa").hidden) acSayfa(false); else $("acDanis").click(); } });
-/* ---- Vatandaşlık Başvurusu: 7 soru, karakter kartı, paylaşım ---- */
+/* ---- Kimlik Başvurusu: 7 soru, karakter kartı, paylaşım ---- */
 const VAT_ILLER = "Adana,Adıyaman,Afyonkarahisar,Ağrı,Aksaray,Amasya,Ankara,Antalya,Ardahan,Artvin,Aydın,Balıkesir,Bartın,Batman,Bayburt,Bilecik,Bingöl,Bitlis,Bolu,Burdur,Bursa,Çanakkale,Çankırı,Çorum,Denizli,Diyarbakır,Düzce,Edirne,Elazığ,Erzincan,Erzurum,Eskişehir,Gaziantep,Giresun,Gümüşhane,Hakkari,Hatay,Iğdır,Isparta,İstanbul,İzmir,Kahramanmaraş,Karabük,Karaman,Kars,Kastamonu,Kayseri,Kilis,Kırıkkale,Kırklareli,Kırşehir,Kocaeli,Konya,Kütahya,Malatya,Manisa,Mardin,Mersin,Muğla,Muş,Nevşehir,Niğde,Ordu,Osmaniye,Rize,Sakarya,Samsun,Şanlıurfa,Siirt,Sinop,Şırnak,Sivas,Tekirdağ,Tokat,Trabzon,Tunceli,Uşak,Van,Yalova,Yozgat,Zonguldak".split(",");
 // Porsuk karakteri -> Başkan'ın modu (poz)
 const VAT_KARAKTER = [["Karizmatik", "klasik"], ["Mutlu", "kahkaha"], ["Sinirli", "isaret"], ["Keyifli", "zafer"], ["Düşünceli", "dusunceli"], ["Şaşkın", "saskin"], ["Endişeli", "endiseli"], ["Umursamaz", "omuz"]];
@@ -2527,7 +2527,7 @@ function vatHesapla(b) {
   for (const k in st) st[k] = Math.max(1, Math.min(100, st[k] + vatOzet(anahtar + k, 15) - 7));
   if (sinif === SK) st.d = 100;
   const top = st.c + st.d + st.k;
-  let rutbe = top < 165 ? "Aday Vatandaş" : top < 190 ? "Mahalle Temsilcisi" : top < 215 ? "Bal Komisyonu Üyesi" : top < 240 ? "Fahri Muhtar" : "Başkan'ın Sağ Kolu";
+  let rutbe = top < 165 ? "Acemi Evlat" : top < 190 ? "Mahalle Temsilcisi" : top < 215 ? "Bal Komisyonu Üyesi" : top < 240 ? "Fahri Muhtar" : "Başkan'ın Sağ Kolu";
   if (rutbe === VAT_SINIF[sinif][0]) rutbe = "Başkanlık Divanı Üyesi";
   const sicil = st.b < 30 ? "Tertemiz, Başkan bile şaşırdı" : st.b < 50 ? "Bir iki ihtar, o kadar" : st.b < 70 ? "Mahallede adı çıkmış" : st.b < 88 ? "Dosyası kalınlaşıyor" : "Dosyası arşive sığmadı";
   return { sinif, st, rutbe, sicil, no: "PB-" + String(vatOzet(anahtar, 9999999) + 1).padStart(7, "0") };
@@ -2557,7 +2557,7 @@ async function vatKart(b, s) {
   const bg = x.createLinearGradient(0, 0, W, 0); bg.addColorStop(0, "#2a1844"); bg.addColorStop(1, "#5a3591"); x.fillStyle = bg; x.fillRect(0, 0, W, 150);
   x.fillStyle = "#ffcf5c"; x.fillRect(0, 150, W, 8);
   x.fillStyle = "#ffcf5c"; x.font = '400 58px "Alfa Slab One", Georgia, serif'; x.textBaseline = "alphabetic"; x.fillText("PORSUK BAŞKAN CUMHURİYETİ", 56, 82);
-  x.fillStyle = "#e8dcff"; x.font = "600 32px Figtree, sans-serif"; x.fillText("Fahri Vatandaşlık Kartı", 58, 126);
+  x.fillStyle = "#e8dcff"; x.font = "600 32px Figtree, sans-serif"; x.fillText("Fahri Kimlik Kartı", 58, 126);
   x.font = "90px serif"; x.textAlign = "right"; x.fillText("🍯", W - 50, 118); x.textAlign = "left";
   // portre
   const PX = 56, PY = 196, PW = 440, PH = 600;
@@ -2576,7 +2576,7 @@ async function vatKart(b, s) {
     x.fillStyle = "#2a1844"; x.font = (buyuk ? '400 38px "Alfa Slab One", Georgia, serif' : "800 34px Figtree, sans-serif");
     let d = deger; while (x.measureText(d).width > W - VX - 50 && d.length > 4) d = d.slice(0, -2) + "…"; x.fillText(d, VX, y + 2); y += 56;
   };
-  alan("Adı", b.ad, true); alan("Memleketi", b.il); alan("Vatandaş No", s.no); alan("Rütbesi", s.rutbe); alan("Karakteri", VAT_SINIF[s.sinif][0], true);
+  alan("Adı", b.ad, true); alan("Memleketi", b.il); alan("Kimlik No", s.no); alan("Rütbesi", s.rutbe); alan("Karakteri", VAT_SINIF[s.sinif][0], true);
   y += 6;
   const bar = (et, v, renk) => {
     x.fillStyle = "#7b6a99"; x.font = "800 22px Figtree, sans-serif"; x.fillText(et.toLocaleUpperCase("tr"), LX, y + 4);
@@ -2602,7 +2602,7 @@ async function vatHikaye(kart, s) {
   const W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
   const g = x.createRadialGradient(W / 2, 360, 80, W / 2, 700, 1300); g.addColorStop(0, "#5a3591"); g.addColorStop(1, "#1e1230"); x.fillStyle = g; x.fillRect(0, 0, W, H);
   x.textAlign = "center"; x.fillStyle = "#e8dcff"; x.font = "800 40px Figtree, sans-serif"; x.fillText("PORSUK BAŞKAN CUMHURİYETİ", W / 2, 230);
-  x.fillStyle = "#ffcf5c"; x.font = '400 84px "Alfa Slab One", Georgia, serif'; x.fillText("Vatandaşlığa", W / 2, 350); x.fillText("kabul edildim!", W / 2, 450);
+  x.fillStyle = "#ffcf5c"; x.font = '400 84px "Alfa Slab One", Georgia, serif'; x.fillText("Porsuk kimliğimi", W / 2, 350); x.fillText("aldım!", W / 2, 450);
   x.save(); x.translate(W / 2, 860); x.rotate(-.035); x.shadowColor = "#000a"; x.shadowBlur = 50; x.shadowOffsetY = 20;
   const kw = 1000, kh = kart.height * kw / kart.width; x.drawImage(kart, -kw / 2, -kh / 2, kw, kh); x.restore();
   x.fillStyle = "#d9c9ee"; x.font = "600 38px Figtree, sans-serif"; x.fillText("Karakterim:", W / 2, 1290);
@@ -2615,22 +2615,22 @@ async function vatHikaye(kart, s) {
 // ---------- ekran akışı ----------
 const VAT = { adim: 0, b: null };
 const vatKayit = () => { try { return JSON.parse(localStorage.getItem("porsuk-vatandas") || "null"); } catch { return null; } };
-const vatAdres = "https://porsukbaskan.com/danis/?vatandas=1";
+const vatAdres = "https://porsukbaskan.com/danis/?kimlik=1";
 function vatCiz() {
   const k = $("vatIc"); k.textContent = ""; k.scrollTop = 0; $("acilis").scrollTop = 0;
   const b = VAT.b;
   if (VAT.adim === 0) {
     const eski = vatKayit();
-    k.append(el("div", "vatlogo", "🪪"), el("h1", "", "Porsuk Başkan Vatandaşlık Başvurusu"),
-      el("p", "vatsoz", "Her önüne geleni vatandaş yapmıyoruz evlat. Önce bir karakterine bakalım."));
+    k.append(el("div", "vatlogo", "🪪"), el("h1", "", "Porsuk Başkan Kimlik Başvurusu"),
+      el("p", "vatsoz", "Her önüne gelene kimlik vermiyoruz evlat. Önce bir karakterine bakalım."));
     const l = el("div", "vatmaddeler"); for (const t of ["📝 7 soru", "⏱️ 1 dakika", "🦡 Ömür boyu racon"]) l.append(el("span", "", t)); k.append(l);
-    const bas = el("button", "vatana", "VATANDAŞLIK BAŞVURUSU YAP"); bas.type = "button";
+    const bas = el("button", "vatana", "KİMLİK BAŞVURUSU YAP"); bas.type = "button";
     bas.onclick = () => { VAT.b = { ad: eski?.b?.ad || "", il: eski?.b?.il || "", bornoz: eski?.b?.bornoz || "Mor", karakter: eski?.b?.karakter || "Karizmatik", cevap: [] }; VAT.adim = 1; vatCiz(); };
     k.append(bas);
     if (eski?.b?.cevap?.length === 7) { const g = el("button", "vatikinci", "🪪 Kartımı göster"); g.type = "button"; g.onclick = () => { VAT.b = eski.b; VAT.adim = 9; vatCiz(); }; k.append(g); }
     k.append(el("small", "vatnot", "Başvuru ücretsizdir. Karakterinizle yüzleşmenin bedeli size aittir."));
   } else if (VAT.adim === 1) {
-    k.append(el("h2", "", "Başvuru formu"), el("p", "vatsoz", "Telefon, kimlik, doğum tarihi istemiyoruz evlat. Başkan seni karakterinden tanır."));
+    k.append(el("h2", "", "Başvuru formu"), el("p", "vatsoz", "Telefon, TC numarası, doğum tarihi istemiyoruz evlat. Başkan seni karakterinden tanır."));
     const f = el("form", "vatform");
     const ad = el("input"); ad.maxLength = 22; ad.required = true; ad.placeholder = "Adın ya da lakabın"; ad.value = b.ad; ad.autocomplete = "nickname";
     const l1 = el("label", "", "Adın veya lakabın"); l1.append(ad);
@@ -2666,28 +2666,28 @@ async function vatSonuc() {
   if (VAT.adim !== 9 || $("acVatSayfa").hidden) return;
   k.textContent = "";
   k.append(el("small", "vatsayac", "🎉 Başvurun kabul edildi!"), el("h2", "", "Karakterin: " + VAT_SINIF[s.sinif][0]), el("p", "vatsoz", "“" + VAT_SINIF[s.sinif][1] + "”"));
-  const im = el("img", "vatkart"); im.alt = "Porsuk Başkan Cumhuriyeti Fahri Vatandaşlık Kartı: " + b.ad + ", " + VAT_SINIF[s.sinif][0]; im.src = kart.toDataURL("image/png"); k.append(im);
+  const im = el("img", "vatkart"); im.alt = "Porsuk Başkan Cumhuriyeti Fahri Kimlik Kartı: " + b.ad + ", " + VAT_SINIF[s.sinif][0]; im.src = kart.toDataURL("image/png"); k.append(im);
   const blob = c => new Promise(r => c.toBlob(r, "image/png"));
-  const dosyaAdi = "Porsuk-Baskan-Vatandaslik-" + (b.ad.replace(/[^\p{L}\p{N}]+/gu, "-") || "Kart");
+  const dosyaAdi = "Porsuk-Baskan-Kimlik-" + (b.ad.replace(/[^\p{L}\p{N}]+/gu, "-") || "Kart");
   const indir = async (c, ad) => { const u = URL.createObjectURL(await blob(c)), a = el("a"); a.href = u; a.download = ad + ".png"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); };
-  const metin = `Porsuk Başkan Cumhuriyeti'ne vatandaş oldum! Karakterim: ${VAT_SINIF[s.sinif][0]} 🦡 "${VAT_SINIF[s.sinif][1]}" Sen de başvur evlat: ${vatAdres}`;
+  const metin = `Porsuk Başkan kimliğimi aldım! Karakterim: ${VAT_SINIF[s.sinif][0]} 🦡 "${VAT_SINIF[s.sinif][1]}" Sen de başvur evlat: ${vatAdres}`;
   const d = el("div", "vatdugmeler");
   const dug = (ikon, yazi, fn, sinif = "") => { const x = el("button", "vatdug " + sinif); x.type = "button"; x.append(el("span", "", ikon), el("b", "", yazi)); x.onclick = fn; d.append(x); };
   dug("📥", "Kartımı indir", () => indir(kart, dosyaAdi));
   dug("📱", "Instagram hikâyemde paylaş", async () => {
     const f = new File([await blob(hik)], dosyaAdi + "-Hikaye.png", { type: "image/png" });
-    if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f], title: "Porsuk Başkan Vatandaşlık Kartı" }); } catch {} }
+    if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f], title: "Porsuk Başkan Kimlik Kartı" }); } catch {} }
     else { await indir(hik, dosyaAdi + "-Hikaye"); bildir("Hikâye görselin indirildi. Instagram'da hikâye oluşturup bu görseli seç evlat.", 4500); }
   }, "insta");
   dug("💬", "WhatsApp'tan gönder", () => window.open("https://wa.me/?text=" + encodeURIComponent(metin), "_blank", "noopener"), "wp");
   dug("☕", "Kartımı kupaya bastır", async () => {
     if (!sunucuVar() || navigator.onLine === false) return bildir("Kupa için internet gerekli.");
     const f = new File([await blob(kart)], "kart.png", { type: "image/png" });
-    acilisKapat(async () => { goster("dukkan"); kupaAc("", "gorsel"); await fotoYukle(f); $("kupaYaz").value = "Porsuk Başkan Cumhuriyeti\nFahri Vatandaşı"; $("kupaYaz").dispatchEvent(new Event("input")); });
+    acilisKapat(async () => { goster("dukkan"); kupaAc("", "gorsel"); await fotoYukle(f); $("kupaYaz").value = "Porsuk Başkan Cumhuriyeti\nFahri Evladı"; $("kupaYaz").dispatchEvent(new Event("input")); });
   });
   dug("🪪", "Fiziksel kartımı sipariş et", () => { window.open(VAT_FIZIKSEL, "_blank", "noopener"); });
-  dug("👥", "Arkadaşını vatandaşlığa davet et", async () => {
-    const veri = { title: "Porsuk Başkan Vatandaşlık Başvurusu", text: "Başkan seni vatandaşlığa davet ediyor evlat! 7 soru, 1 dakika, ömür boyu racon.", url: vatAdres };
+  dug("👥", "Arkadaşını kimlik başvurusuna davet et", async () => {
+    const veri = { title: "Porsuk Başkan Kimlik Başvurusu", text: "Başkan seni kimlik başvurusuna çağırıyor evlat! 7 soru, 1 dakika, ömür boyu racon.", url: vatAdres };
     if (navigator.share) { try { await navigator.share(veri); return; } catch (e) { if (e.name === "AbortError") return; } }
     try { await navigator.clipboard.writeText(veri.text + " " + vatAdres); bildir("Davet linki kopyalandı, arkadaşına yapıştır evlat."); } catch { window.open("https://wa.me/?text=" + encodeURIComponent(veri.text + " " + vatAdres), "_blank", "noopener"); }
   });
@@ -2700,7 +2700,7 @@ const VAT_FIZIKSEL = "https://www.shopier.com/porsukbaskan";
 function vatAc() { VAT.adim = 0; $("acilis").querySelector(".aic").hidden = true; $("acOyunSayfa").hidden = true; $("acVatSayfa").hidden = false; vatCiz(); }
 function vatKapat() { $("acVatSayfa").hidden = true; $("acilis").querySelector(".aic").hidden = false; $("acilis").scrollTop = 0; $("acVatan").focus(); }
 $("acVatan").onclick = vatAc;
-if (/[?&]vatandas=1\b/.test(location.search)) setTimeout(vatAc, 50);
+if (/[?&](vatandas|kimlik)=1\b/.test(location.search)) setTimeout(vatAc, 50);
 
 
 /* ---- Canlı Başkan: bornoz rengi sürekli değişir, modlar sırayla sahneye gelir ---- */
