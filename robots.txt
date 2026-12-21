@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /danis/sunucu.html
+Disallow: /android/
+Disallow: /ios/
+
+Sitemap: https://porsukbaskan.com/sitemap.xml
