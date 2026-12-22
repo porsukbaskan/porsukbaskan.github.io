@@ -1,4 +1,4 @@
-const V = "porsuk-danis-01eaeba6";
+const V = "porsuk-danis-4868ad06";
 const DOSYALAR = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(V).then(c => c.addAll(DOSYALAR.map(d => new Request(d, { cache: "reload" })))).then(() => self.skipWaiting())));
 // Yalnızca bu uygulamanın eski kayıtları silinir; aynı adresteki oyunlara dokunulmaz

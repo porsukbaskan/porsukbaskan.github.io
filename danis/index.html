@@ -1499,7 +1499,7 @@ function durumGuncelle() {
 }
 (navigator.onLine === false ? Promise.reject() : fetch("yz.json", { cache: "no-store" })).then(r => r.ok ? r.json() : null).then(j => {
   if (j && typeof j.adres === "string" && (j.adres === "" || j.adres.startsWith("https://"))) { yzAdres = j.adres; yaz("yzAdres", yzAdres); }
-}).catch(() => {}).finally(() => { durumGuncelle(); sayacGonder(); gdAl().then(gdYenile); talepKontrol(); try { if (!$("acKulupSayfa").hidden) { kulupCiz(); kulupYukle(); } if (!$("acSozlukSayfa").hidden && !SZ.liste && !SZ.enler && !SZ.konu) { szCiz(); szYukle(); } } catch {} });
+}).catch(() => {}).finally(() => { durumGuncelle(); sayacGonder(); gdAl().then(gdYenile); talepKontrol(); try { if (!$("acKulupSayfa").hidden) { kulupCiz(); kulupYukle(); } if (szAcik()) { szListeCiz(); szListeYukle(); if (SZ.id && !SZ.konu) { szKonuCiz(); szKonuYukle(); } } } catch {} });
 if (window.claude?.use) window.claude.use("sample").then(s => { claudeSample = s; durumGuncelle(); }).catch(() => {});
 addEventListener("online", durumGuncelle); addEventListener("offline", durumGuncelle);
 const temizle = s => s.replace(/\*\*|__|^#+\s*/gm, "").replace(/^\s*[-•]\s+/gm, "").trim().slice(0, 900);
