@@ -368,6 +368,7 @@ body.ciddi-mod .tesvik{display:none!important}
 .kduvar u{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #fff3}.kduvar b{font-weight:800}.kduvar small{margin-left:auto;color:#bfaedb;white-space:nowrap;font-size:12.5px}
 .kbos{color:#bfaedb;font-size:14.5px;margin:0}
 
+.szcvp{grid-column:2;display:grid;grid-template-columns:32px minmax(0,1fr) 44px;gap:10px;align-items:start;margin:8px 0 8px;padding:12px 4px 12px 12px;background:var(--y);border-radius:14px}.sze.bas .szcvp{background:var(--p)}.szcvp .szav{width:32px;height:32px;font-size:16px!important}.szcvp p{margin:0 0 5px;padding:0;font-size:15.5px;line-height:1.45;color:var(--m);text-align:left;overflow-wrap:anywhere}.szcvp span:not(.szav){display:block;font-size:12.5px;line-height:1.35;color:var(--s)}.szcvp b{display:block;font-size:13.5px;color:var(--m)}.szk .szcvp .szi{width:44px;height:44px;color:var(--s)}.szcvp .szi svg{width:19px;height:19px}
 .szkim .szper{display:block;font-size:12.5px;line-height:1.3}
 /* Porsuk Başkan Sözlük: tam ekran sözlük; telefonda tek, geniş ekranda iki bölme */
 .asecim.sozluk{background:linear-gradient(135deg,#a8d8ff,#5a9fe0)}.asecim.sozluk small{opacity:1;color:#0f2c4a}
@@ -3179,7 +3180,12 @@ function szEntry(e, muhur, konuAd) {
     const es = [e.begeni, e.oyladim]; e.oyladim = !e.oyladim; e.begeni += e.oyladim ? 1 : -1; ciz(); bal.disabled = true; if (e.oyladim) { bal.classList.remove("vur"); void bal.offsetWidth; bal.classList.add("vur"); try { navigator.vibrate?.(12); } catch {} }
     try { const j = await szGonder("oy", { id: e.id }); if (j.hata) { [e.begeni, e.oyladim] = es; bildir(j.hata); } else { e.begeni = j.begeni; e.oyladim = j.oyladim; } } catch { [e.begeni, e.oyladim] = es; bildir("Olmadı evlat, tekrar dene."); } ciz(); bal.disabled = false;
   };
-  alt.append(szAvatar(e), kim, bal, szIkon("daha", "Entry seçenekleri", () => szEntryMenu(e, e.konuAd || konuAd || "", e.konu || SZ.id))); d.append(metin, alt); return d;
+  alt.append(szAvatar(e), kim, bal, szIkon("daha", "Entry seçenekleri", () => szEntryMenu(e, e.konuAd || konuAd || "", e.konu || SZ.id))); d.append(metin, alt);
+  for (const y of e.yanitlar || []) {
+    const c = el("div", "szcvp"), i = el("div"), u = el("p", "", y.metin), k = el("span"); k.append(el("b", "", y.ad), SZ_PERSONEL[y.karakter] ? SZ_PERSONEL_YAZI : ""); i.append(u, k);
+    c.append(szAvatar(y), i, szIkon("daha", "Cevap seçenekleri", () => szEntryMenu(y, e.konuAd || konuAd || "", e.konu || SZ.id))); d.append(c);
+  }
+  return d;
 }
 function szEntryMenu(e, konuAd, konu) {
   const d = szSheet("Entry seçenekleri"), l = el("div", "liste"), url = "https://porsukbaskan.com/danis/?sozluk=" + konu;
