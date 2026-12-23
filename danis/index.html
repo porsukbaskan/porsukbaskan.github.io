@@ -368,6 +368,10 @@ body.ciddi-mod .tesvik{display:none!important}
 .kduvar u{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #fff3}.kduvar b{font-weight:800}.kduvar small{margin-left:auto;color:#bfaedb;white-space:nowrap;font-size:12.5px}
 .kbos{color:#bfaedb;font-size:14.5px;margin:0}
 
+.abugun{display:block;width:100%;box-sizing:border-box;border:0;border-radius:20px;background:#fff8e6;color:#1d1030;text-align:left;padding:16px 18px;font-family:Figtree,sans-serif;cursor:pointer}.abugun[hidden]{display:none}
+.abugun small{display:block;font-size:14px;font-weight:700;color:#5b34a0}.abugun>b{display:block;font:400 23px/1.16 "Alfa Slab One",Georgia,serif;margin:4px 0 8px;overflow-wrap:anywhere;text-wrap:balance}
+.abugun p{margin:0 0 12px;font-size:15.5px;line-height:1.42;color:#3d2f55;text-align:left}.abugun p span{display:block;font-size:13.5px;font-weight:600;color:#625576;margin-top:3px}.abugun em{display:block;font-style:normal;font-weight:800;font-size:15.5px;background:#ffc53d;color:#241338;border-radius:12px;padding:12px 14px;text-align:center}.abugun:focus-visible{outline:3px solid #ffc53d;outline-offset:2px}
+.szkim .szper{display:block;font-size:12.5px;line-height:1.3}
 /* Porsuk Başkan Sözlük: tam ekran sözlük; telefonda tek, geniş ekranda iki bölme */
 .asecim.sozluk{background:linear-gradient(135deg,#a8d8ff,#5a9fe0)}.asecim.sozluk small{opacity:1;color:#0f2c4a}
 .vatform textarea{font:500 17px/1.5 Figtree,sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid #cfc3e0;background:#fff;color:#2a1844;width:100%;box-sizing:border-box}
@@ -604,6 +608,7 @@ body.ciddi-mod .tesvik{display:none!important}
     <div class="abaskan" id="acResim" role="img" aria-label="Porsuk Başkan"></div>
     <h1>Başkan'a Danış</h1>
     <p>Hoş geldin evlat! Bugün ne yapıyoruz?</p>
+    <button type="button" class="abugun" id="acBugun" hidden></button>
     <a class="asecim dukkanim" id="acDukkan" href="https://www.shopier.com/porsukbaskan" target="_blank" rel="noopener"><img class="aikon" src="menu/dukkan.webp" alt="" width="72" height="80"><div><b>Başkanın Dükkânı</b><small>Kupalar, maskotlar, termoslar ve daha fazlası Shopier'de.</small></div><em aria-hidden="true">›</em></a>
 
     <button type="button" class="asecim kupa" id="acKupa"><img class="aikon" src="menu/kupa.webp" alt="" width="72" height="80"><div><b>Kupanı Tasarla</b><small>Sözünü yaz, modunu ve bornozunu seç; kupan anında Shopier'de, hemen al.</small></div><em aria-hidden="true">›</em></button>
@@ -2996,6 +3001,9 @@ if (/[?&]kulup=1\b/.test(location.search)) setTimeout(kulupAc, 60);
 /* ---- Porsuk Başkan Sözlük: iki bölme (başlıklar, konu), arama, A-Z dizin, takip, taslak, kart paylaşımı ---- */
 const SZ = { id: 0, sira: "gundem", esira: "ilk", sayfa: 1, ara: "", veri: {}, konu: null, hata: "", khata: "", n: 0, kn: 0, isik: 0 };
 const SZ_BOT = { baskan: "modlar/isaret-k.webp", kangal: "konuklar/kangal-k.webp" };
+// Porsuk Belediyesi personeli (kurgu karakterler): simge, zemin
+const SZ_PERSONEL = { oktay: ["🗂️", "#f3d9a4"], simge: ["☎️", "#f6c4cf"], suna: ["🫖", "#bfe3c8"], ceyda: ["🚧", "#c3d8f5"], emin: ["🪙", "#e2d2f5"] };
+const SZ_PERSONEL_YAZI = "Porsuk Belediyesi personeli · kurgu karakter";
 const SZ_RENK = ["#7a4a8c", "#2f6f8f", "#9a5b13", "#3f7a3a", "#a33d5e", "#4b56a8", "#8a4b2f", "#1f7a70"];
 const SZ_IKON = { geri: '<path d="M15 5l-7 7 7 7"/>', ara: '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>', zar: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 15h.01M12 12h.01M15 9h.01M9 15h.01" stroke-width="2.800"/>', kapat: '<path d="M6 6l12 12M18 6L6 18"/>',
   takip: '<path d="M7 4h10v16l-5-4-5 4z"/>', paylas: '<path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/>', daha: '<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3.400"/>' };
@@ -3041,7 +3049,7 @@ async function szListeYukle() {
   try {
     const j = await szAl(`/sozluk?sira=${sira}&ara=${encodeURIComponent(ara)}&cihaz=${cihazKimligi()}`);
     if (n !== SZ.n) return; const l = j.enler || j.basliklar; if (!l) throw 0;
-    SZ.veri[ara ? "ara" : sira] = l; SZ.hata = "";
+    SZ.veri[ara ? "ara" : sira] = l; SZ.hata = ""; if (j.bugun) SZ.bugun = j.bugun;
     if (!ara && sira === "gundem") yaz("szOnbellek", l.slice(0, 30));
     if (j.basliklar) { const t = oku("szTakip", {}); let d = 0; for (const b of l) if (t[b.id]) { t[b.id] = b; d = 1; } if (d) yaz("szTakip", t); }
   } catch { if (n !== SZ.n) return; SZ.hata = SZ_ULASMAZ; }
@@ -3059,7 +3067,7 @@ async function szKonuYukle() {
   } catch (e) { if (n !== SZ.kn) return; SZ.khata = /evlat|kaldırılmış/.test(e.message) ? e.message : SZ_ULASMAZ; if (SZ.konu) bildir(SZ.khata); }
   if (szAcik()) { szKonuCiz(); if (!szDar.matches) szGovde(); }
 }
-const szGunun = l => l.filter(b => b.tur === "baskan").sort((a, b) => b.id - a.id)[0] || l[0];
+const szGunun = l => l.find(b => b.id === SZ.bugun) || l.filter(b => b.tur === "baskan").sort((a, b) => b.id - a.id)[0] || l[0];
 
 /* Ortak parçalar */
 function szSekme(secenek, secili, fn) {
@@ -3073,7 +3081,8 @@ function szBos(baslik, yazi, dugme, fn, poz = "dusunceli") {
 const szIskelet = () => { const f = document.createDocumentFragment(); for (let i = 0; i < 5; i++) { const d = el("div", "sziskelet"); d.append(el("i"), el("i"), el("i")); f.append(d); } return f; };
 function szAvatar(x) {
   const av = el("span", "szav"); av.setAttribute("aria-hidden", "true");
-  if (x.karakter) { const i = el("img"); i.alt = ""; i.src = SZ_BOT[x.karakter] || `konuklar/${x.karakter}-k.webp`; av.append(i); }
+  const per = SZ_PERSONEL[x.karakter]; if (per) { av.textContent = per[0]; av.style.background = per[1]; av.style.fontSize = "21px"; }
+  else if (x.karakter) { const i = el("img"); i.alt = ""; i.src = SZ_BOT[x.karakter] || `konuklar/${x.karakter}-k.webp`; av.append(i); }
   else { av.textContent = [...(x.ad || "?")][0].toLocaleUpperCase("tr"); av.style.background = SZ_RENK[([...(x.ad || "?")].reduce((t, h) => t + h.codePointAt(0), 0)) % SZ_RENK.length]; }
   return av;
 }
@@ -3151,7 +3160,7 @@ function szGovde() {
   else if (sira === "az") { let h = ""; for (const b of [...l].sort((a, b) => a.baslik.localeCompare(b.baslik, "tr"))) { const x = [...b.baslik][0].toLocaleUpperCase("tr"); if (x !== h) g.append(el("h2", "szharf", h = x)); g.append(szSatir(b, true)); } }
   else {
     const o = sira === "gundem" ? szGunun(l) : null;
-    if (o) { const c = szDug("szhero" + (o.baslik.length > 34 ? " uzun" : ""), "", () => szKonuAc(o.id)), i = el("img"); i.src = "modlar/isaret.webp"; i.alt = ""; c.append(i, el("span", "et", "Başkan'ın gündemi"), el("b", "", o.baslik)); if (o.ozet) c.append(el("span", "oz", o.ozet)); c.append(el("span", "git", "Sen ne diyorsun?")); hero.append(c); }
+    if (o) { const c = szDug("szhero" + (o.baslik.length > 34 ? " uzun" : ""), "", () => szKonuAc(o.id)), i = el("img"); i.src = "modlar/isaret.webp"; i.alt = ""; c.append(i, el("span", "et", o.id === SZ.bugun ? "Bugünün başlığı" : "Başkan'ın gündemi"), el("b", "", o.baslik)); if (o.ozet) c.append(el("span", "oz", o.ozet)); c.append(el("span", "git", "Sen ne diyorsun?")); hero.append(c); }
     for (const b of l) if (b !== o) g.append(szSatir(b));
   }
   if (SZ.hata) g.append(el("p", "sznot", "Bağlantı yok, son görülen liste gösteriliyor.")); g.append(el("p", "sznot", "Yazılanlar yazanın görüşüdür."));
@@ -3168,7 +3177,7 @@ function szEntry(e, muhur, konuAd) {
   const d = el("article", "sze" + (e.konuAd ? " yer" : "") + (muhur ? " muh" : "") + (e.karakter === "baskan" ? " bas" : "") + (SZ.isik && e.id === SZ.isik ? " isik" : "")), alt = el("div", "szalt"), kim = el("div", "szkim"), metin = szMetin(e.metin); metin.style.gridColumn = 2;
   if (e.konuAd) d.append(szDug("szyer", e.konuAd, () => szKonuAc(e.konu))); else d.append(el("span", "szno", e.sira ? String(e.sira) : ""));
   if (muhur) d.insertAdjacentHTML("beforeend", SZ_MUHUR);
-  kim.append(el("b", "", e.ad), szTarih(e.zaman));
+  kim.append(el("b", "", e.ad)); if (SZ_PERSONEL[e.karakter]) kim.append(el("span", "szper", SZ_PERSONEL_YAZI)); kim.append(szTarih(e.zaman));
   const bal = szDug("szbal", ""), ciz = () => { bal.textContent = `🍯 ${szSayi(e.begeni)}`; bal.setAttribute("aria-pressed", !!e.oyladim); bal.setAttribute("aria-label", `Bal ver, ${e.begeni} bal`); }; ciz(); bal.disabled = !!e.benim;
   bal.onclick = async () => {   // önce ekranda değişir, sunucu olmaz derse geri alınır
     const es = [e.begeni, e.oyladim]; e.oyladim = !e.oyladim; e.begeni += e.oyladim ? 1 : -1; ciz(); bal.disabled = true; if (e.oyladim) { bal.classList.remove("vur"); void bal.offsetWidth; bal.classList.add("vur"); try { navigator.vibrate?.(12); } catch {} }
@@ -3179,7 +3188,7 @@ function szEntry(e, muhur, konuAd) {
 function szEntryMenu(e, konuAd, konu) {
   const d = szSheet("Entry seçenekleri"), l = el("div", "liste"), url = "https://porsukbaskan.com/danis/?sozluk=" + konu;
   const kart = szDug("szdg ana", "Resim kartı yap, paylaş", async () => { kart.disabled = true; kart.textContent = "Kart hazırlanıyor…"; try { await szKartPaylas(e, konuAd, url); d.close(); } catch { kart.disabled = false; kart.textContent = "Olmadı, tekrar dene"; } });
-  const kop = szDug("szdg", "Yazıyı kopyala", async () => { bildir(await panoya(`${konuAd}\n${e.metin}\n${e.ad}, Porsuk Başkan Sözlük\n${url}`) ? "Kopyalandı." : "Kopyalanamadı evlat."); d.close(); });
+  const kop = szDug("szdg", "Yazıyı kopyala", async () => { bildir(await panoya(`${konuAd}\n${e.metin}\n${e.ad}${SZ_PERSONEL[e.karakter] ? " (kurgu karakter)" : ""}, Porsuk Başkan Sözlük\n${url}`) ? "Kopyalandı." : "Kopyalanamadı evlat."); d.close(); });
   let emin = false; const is = szDug("szdg", e.benim ? "Entry'mi sil" : "Şikâyet et", async () => {
     if (!emin) { emin = true; is.textContent = e.benim ? "Silinsin mi? Tekrar dokun" : "Emin misin? Tekrar dokun"; is.style.color = "var(--k)"; return; }
     is.disabled = true;
@@ -3199,7 +3208,7 @@ async function szKartPaylas(e, konuAd, url) {
   const y = 130 + bl.length * ba + 40, [ml, ma, mb] = sig(e.metin, b => `600 ${b}px Figtree, sans-serif`, 52, 824, 900 - y, 1.38), h = ml.length * ma + 190;
   x.fillStyle = "#fff"; x.beginPath(); if (x.roundRect) x.roundRect(72, y, 936, h, 36); else x.rect(72, y, 936, h); x.fill();
   x.fillStyle = "#1d1030"; x.font = `600 ${mb}px Figtree, sans-serif`; ml.forEach((s, i) => x.fillText(s, 128, y + 52 + i * ma));
-  x.font = "800 36px Figtree, sans-serif"; x.fillStyle = "#5b34a0"; x.fillText(e.ad, 128, y + h - 88); if (e.begeni > 0) { x.textAlign = "right"; x.fillText(`🍯 ${szSayi(e.begeni)}`, 952, y + h - 88); x.textAlign = "left"; }
+  x.font = "800 36px Figtree, sans-serif"; x.fillStyle = "#5b34a0"; x.fillText(e.ad, 128, y + h - 88); if (SZ_PERSONEL[e.karakter]) { x.font = "600 24px Figtree, sans-serif"; x.fillStyle = "#625576"; x.fillText(SZ_PERSONEL_YAZI, 128, y + h - 44); x.font = "800 36px Figtree, sans-serif"; x.fillStyle = "#5b34a0"; } if (e.begeni > 0) { x.textAlign = "right"; x.fillText(`🍯 ${szSayi(e.begeni)}`, 952, y + h - 88); x.textAlign = "left"; }
   const bh = Math.max(330, Math.min(620, H - (y + h) + 120)), bw = bh * bas.naturalWidth / bas.naturalHeight; x.save(); x.beginPath(); x.rect(0, y + h, W, H); x.clip(); x.drawImage(bas, 1010 - bw, y + h + 24, bw, bh); x.restore();
   x.fillStyle = "#fff"; x.font = '400 46px "Alfa Slab One", serif'; x.fillText("Sen ne diyorsun?", 72, H - 176); x.fillStyle = "#ffc53d"; x.font = "800 38px Figtree, sans-serif"; x.fillText("porsukbaskan.com", 72, H - 108);
   const blob = await new Promise(r => c.toBlob(r, "image/png")), f = new File([blob], "porsuk-baskan-sozluk.png", { type: "image/png" });
@@ -3244,6 +3253,17 @@ function szKonuCiz() {
   }
   ic.append(el("p", "sznot", "Yazılanlar yazanın görüşüdür.")); const dip = el("div", "szdip"); dip.append(szYazForm(c)); k.append(dip); k.scrollTop = yer;
 }
+/* Ana ekran: Bugünün başlığı */
+async function szBugunCiz() {
+  if (!sunucuVar() || navigator.onLine === false) return;
+  try {
+    const j = await szAl("/sozluk/bugun"); if (!j.id) return; const k = $("acBugun"); k.textContent = "";
+    k.append(el("small", "", "Bugünün başlığı"), el("b", "", j.baslik));
+    if (j.son) { const p = el("p", "", `“${j.son.metin}”`); p.append(el("span", "", j.son.ad + (SZ_PERSONEL[j.son.karakter] ? ", kurgu karakter" : ""))); k.append(p); }
+    k.append(el("em", "", j.insan ? `${szSayi(j.insan)} entry yazıldı, sen de yaz` : "İlk sözü sen yaz evlat")); k.onclick = () => sozlukAc(j.id); k.hidden = false;
+  } catch {}
+}
+setTimeout(szBugunCiz, 400); addEventListener("online", () => setTimeout(szBugunCiz, 800));
 { const m = location.search.match(/[?&]sozluk=(\d+)/); if (m) setTimeout(() => sozlukAc(+m[1]), 60); }
 
 /* ---- Başkanın Dergisi: aylık sayılar uygulama içinde okunur, PDF olarak da indirilir ---- */
