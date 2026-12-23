@@ -368,9 +368,6 @@ body.ciddi-mod .tesvik{display:none!important}
 .kduvar u{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #fff3}.kduvar b{font-weight:800}.kduvar small{margin-left:auto;color:#bfaedb;white-space:nowrap;font-size:12.5px}
 .kbos{color:#bfaedb;font-size:14.5px;margin:0}
 
-.abugun{display:block;width:100%;box-sizing:border-box;border:0;border-radius:20px;background:#fff8e6;color:#1d1030;text-align:left;padding:16px 18px;font-family:Figtree,sans-serif;cursor:pointer}.abugun[hidden]{display:none}
-.abugun small{display:block;font-size:14px;font-weight:700;color:#5b34a0}.abugun>b{display:block;font:400 23px/1.16 "Alfa Slab One",Georgia,serif;margin:4px 0 8px;overflow-wrap:anywhere;text-wrap:balance}
-.abugun p{margin:0 0 12px;font-size:15.5px;line-height:1.42;color:#3d2f55;text-align:left}.abugun p span{display:block;font-size:13.5px;font-weight:600;color:#625576;margin-top:3px}.abugun em{display:block;font-style:normal;font-weight:800;font-size:15.5px;background:#ffc53d;color:#241338;border-radius:12px;padding:12px 14px;text-align:center}.abugun:focus-visible{outline:3px solid #ffc53d;outline-offset:2px}
 .szkim .szper{display:block;font-size:12.5px;line-height:1.3}
 /* Porsuk Başkan Sözlük: tam ekran sözlük; telefonda tek, geniş ekranda iki bölme */
 .asecim.sozluk{background:linear-gradient(135deg,#a8d8ff,#5a9fe0)}.asecim.sozluk small{opacity:1;color:#0f2c4a}
@@ -608,7 +605,6 @@ body.ciddi-mod .tesvik{display:none!important}
     <div class="abaskan" id="acResim" role="img" aria-label="Porsuk Başkan"></div>
     <h1>Başkan'a Danış</h1>
     <p>Hoş geldin evlat! Bugün ne yapıyoruz?</p>
-    <button type="button" class="abugun" id="acBugun" hidden></button>
     <a class="asecim dukkanim" id="acDukkan" href="https://www.shopier.com/porsukbaskan" target="_blank" rel="noopener"><img class="aikon" src="menu/dukkan.webp" alt="" width="72" height="80"><div><b>Başkanın Dükkânı</b><small>Kupalar, maskotlar, termoslar ve daha fazlası Shopier'de.</small></div><em aria-hidden="true">›</em></a>
 
     <button type="button" class="asecim kupa" id="acKupa"><img class="aikon" src="menu/kupa.webp" alt="" width="72" height="80"><div><b>Kupanı Tasarla</b><small>Sözünü yaz, modunu ve bornozunu seç; kupan anında Shopier'de, hemen al.</small></div><em aria-hidden="true">›</em></button>
@@ -3253,17 +3249,6 @@ function szKonuCiz() {
   }
   ic.append(el("p", "sznot", "Yazılanlar yazanın görüşüdür.")); const dip = el("div", "szdip"); dip.append(szYazForm(c)); k.append(dip); k.scrollTop = yer;
 }
-/* Ana ekran: Bugünün başlığı */
-async function szBugunCiz() {
-  if (!sunucuVar() || navigator.onLine === false) return;
-  try {
-    const j = await szAl("/sozluk/bugun"); if (!j.id) return; const k = $("acBugun"); k.textContent = "";
-    k.append(el("small", "", "Bugünün başlığı"), el("b", "", j.baslik));
-    if (j.son) { const p = el("p", "", `“${j.son.metin}”`); p.append(el("span", "", j.son.ad + (SZ_PERSONEL[j.son.karakter] ? ", kurgu karakter" : ""))); k.append(p); }
-    k.append(el("em", "", j.insan ? `${szSayi(j.insan)} entry yazıldı, sen de yaz` : "İlk sözü sen yaz evlat")); k.onclick = () => sozlukAc(j.id); k.hidden = false;
-  } catch {}
-}
-setTimeout(szBugunCiz, 400); addEventListener("online", () => setTimeout(szBugunCiz, 800));
 { const m = location.search.match(/[?&]sozluk=(\d+)/); if (m) setTimeout(() => sozlukAc(+m[1]), 60); }
 
 /* ---- Başkanın Dergisi: aylık sayılar uygulama içinde okunur, PDF olarak da indirilir ---- */
