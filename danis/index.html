@@ -2999,7 +2999,7 @@ const SZ = { id: 0, sira: "gundem", esira: "ilk", sayfa: 1, ara: "", veri: {}, k
 const SZ_BOT = { baskan: "modlar/isaret-k.webp", kangal: "konuklar/kangal-k.webp" };
 // Porsuk Belediyesi personeli (kurgu karakterler): simge, zemin
 const SZ_PERSONEL = { oktay: ["🗂️", "#f3d9a4"], simge: ["☎️", "#f6c4cf"], suna: ["🫖", "#bfe3c8"], ceyda: ["🚧", "#c3d8f5"], emin: ["🪙", "#e2d2f5"] };
-const SZ_PERSONEL_YAZI = "Porsuk Belediyesi personeli · kurgu karakter";
+const SZ_PERSONEL_YAZI = "Porsuk Belediyesi personeli";
 const SZ_RENK = ["#7a4a8c", "#2f6f8f", "#9a5b13", "#3f7a3a", "#a33d5e", "#4b56a8", "#8a4b2f", "#1f7a70"];
 const SZ_IKON = { geri: '<path d="M15 5l-7 7 7 7"/>', ara: '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>', zar: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 15h.01M12 12h.01M15 9h.01M9 15h.01" stroke-width="2.800"/>', kapat: '<path d="M6 6l12 12M18 6L6 18"/>',
   takip: '<path d="M7 4h10v16l-5-4-5 4z"/>', paylas: '<path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/>', daha: '<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3.400"/>' };
@@ -3184,7 +3184,7 @@ function szEntry(e, muhur, konuAd) {
 function szEntryMenu(e, konuAd, konu) {
   const d = szSheet("Entry seçenekleri"), l = el("div", "liste"), url = "https://porsukbaskan.com/danis/?sozluk=" + konu;
   const kart = szDug("szdg ana", "Resim kartı yap, paylaş", async () => { kart.disabled = true; kart.textContent = "Kart hazırlanıyor…"; try { await szKartPaylas(e, konuAd, url); d.close(); } catch { kart.disabled = false; kart.textContent = "Olmadı, tekrar dene"; } });
-  const kop = szDug("szdg", "Yazıyı kopyala", async () => { bildir(await panoya(`${konuAd}\n${e.metin}\n${e.ad}${SZ_PERSONEL[e.karakter] ? " (kurgu karakter)" : ""}, Porsuk Başkan Sözlük\n${url}`) ? "Kopyalandı." : "Kopyalanamadı evlat."); d.close(); });
+  const kop = szDug("szdg", "Yazıyı kopyala", async () => { bildir(await panoya(`${konuAd}\n${e.metin}\n${e.ad}${SZ_PERSONEL[e.karakter] ? " (Porsuk Belediyesi personeli)" : ""}, Porsuk Başkan Sözlük\n${url}`) ? "Kopyalandı." : "Kopyalanamadı evlat."); d.close(); });
   let emin = false; const is = szDug("szdg", e.benim ? "Entry'mi sil" : "Şikâyet et", async () => {
     if (!emin) { emin = true; is.textContent = e.benim ? "Silinsin mi? Tekrar dokun" : "Emin misin? Tekrar dokun"; is.style.color = "var(--k)"; return; }
     is.disabled = true;
@@ -3247,7 +3247,7 @@ function szKonuCiz() {
     const s = el("nav", "szsay"), git = n => async () => { SZ.sayfa = n; await szKonuYukle(); k.scrollTop = 0; }, o = szDug("szdg", "Önceki", git(c.sayfa - 1)), i = szDug("szdg", "Sonraki", git(c.sayfa + 1));
     o.disabled = c.sayfa <= 1; i.disabled = c.sayfa >= c.sayfaSay; s.setAttribute("aria-label", "Entry sayfaları"); s.append(o, el("span", "", `${c.sayfa} / ${c.sayfaSay}`), i); ic.append(s);
   }
-  ic.append(el("p", "sznot", "Yazılanlar yazanın görüşüdür.")); const dip = el("div", "szdip"); dip.append(szYazForm(c)); k.append(dip); k.scrollTop = yer;
+  ic.append(el("p", "sznot", "Yazılanlar yazanın görüşüdür." + (c.entryler.some(e => SZ_PERSONEL[e.karakter]) ? " Belediye personeli, Başkan'ın dünyasındaki karakterlerdir." : ""))); const dip = el("div", "szdip"); dip.append(szYazForm(c)); k.append(dip); k.scrollTop = yer;
 }
 { const m = location.search.match(/[?&]sozluk=(\d+)/); if (m) setTimeout(() => sozlukAc(+m[1]), 60); }
 
