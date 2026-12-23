@@ -3247,7 +3247,7 @@ function szKonuCiz() {
     const s = el("nav", "szsay"), git = n => async () => { SZ.sayfa = n; await szKonuYukle(); k.scrollTop = 0; }, o = szDug("szdg", "Önceki", git(c.sayfa - 1)), i = szDug("szdg", "Sonraki", git(c.sayfa + 1));
     o.disabled = c.sayfa <= 1; i.disabled = c.sayfa >= c.sayfaSay; s.setAttribute("aria-label", "Entry sayfaları"); s.append(o, el("span", "", `${c.sayfa} / ${c.sayfaSay}`), i); ic.append(s);
   }
-  ic.append(el("p", "sznot", "Yazılanlar yazanın görüşüdür." + (c.entryler.some(e => SZ_PERSONEL[e.karakter]) ? " Belediye personeli, Başkan'ın dünyasındaki karakterlerdir." : ""))); const dip = el("div", "szdip"); dip.append(szYazForm(c)); k.append(dip); k.scrollTop = yer;
+  ic.append(el("p", "sznot", "Yazılanlar yazanın görüşüdür.")); const dip = el("div", "szdip"); dip.append(szYazForm(c)); k.append(dip); k.scrollTop = yer;
 }
 { const m = location.search.match(/[?&]sozluk=(\d+)/); if (m) setTimeout(() => sozlukAc(+m[1]), 60); }
 
