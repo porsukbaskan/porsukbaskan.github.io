@@ -427,6 +427,13 @@ body.ciddi-mod .tesvik{display:none!important}
 .szsheet .liste{display:flex;flex-direction:column;gap:10px}.szbenzer{font-size:14.5px;color:var(--s);display:flex;flex-direction:column;gap:8px;align-items:flex-start}.szbenzer:empty{display:none}
 .sziskelet{padding:18px;border-bottom:1px solid var(--c)}.sziskelet i{display:block;height:14px;border-radius:6px;background:var(--c);margin-bottom:10px;animation:sziz 1.2s ease-in-out infinite alternate}.sziskelet i:first-child{width:55%;height:19px}.sziskelet i:last-child{width:80%;margin:0}@keyframes sziz{to{opacity:.45}}
 @media (min-width:900px){.szk{grid-template-columns:minmax(340px,420px) minmax(0,1fr)}.szk .szliste,.szk .szkonu{display:flex!important}.szliste{border-right:1px solid var(--c)}.szk .szkonu .szgeri{display:none}.szkonu>.szic{width:min(100%,760px);margin:0 auto}.szkonu .szdip>*{max-width:732px;margin:0 auto}.szkonu .szbar{padding-left:22px}.szbas{padding-top:34px}.szbas h1{font-size:40px}.szsheet{margin:auto;border-radius:20px}}
+.asecim.cik{background:linear-gradient(135deg,#d9c2ff,#a47be8)}.asecim.cik small{opacity:1;color:#2a1450}
+#acCikSayfa{grid-template-columns:minmax(0,1fr)}.cikhero{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--d);color:#fff;padding:4px 14px 10px 20px;overflow:hidden}.cikhero b{display:block;font:400 27px/1.14 "Alfa Slab One",Georgia,serif;color:var(--b);text-wrap:balance}.cikhero p{margin:8px 0 0;font-size:15.5px;line-height:1.4;color:#efe7fa}.cikhero img{flex:none;width:150px;height:150px}
+.cikbas{padding:20px 18px 6px}.cikbas h2{margin:0;font:400 23px/1.2 "Alfa Slab One",Georgia,serif;color:var(--m)}.cikbas p{margin:4px 0 0;color:var(--s);font-size:15px}
+.cikizgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;padding:10px 12px}.cikizgara button{border:0;background:var(--y);border-radius:16px;padding:6px;display:block;transition:transform .15s}.cikizgara button:active{transform:scale(.94)}.cikizgara img{display:block;width:100%;height:auto;aspect-ratio:1}
+.cikbuyuk{display:block;width:min(66vw,270px);height:auto;margin:4px auto 16px}.cikipucu{margin:2px 0;color:var(--s);font-size:14.5px;line-height:1.45}
+.cikadim{list-style:none;margin:0 0 16px;padding:0;counter-reset:a;display:flex;flex-direction:column;gap:20px}.cikadim li{counter-increment:a;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px}.cikadim li::before{content:counter(a);font:400 19px/34px "Alfa Slab One",Georgia,serif;text-align:center;height:34px;border-radius:50%;background:var(--b);color:#241338}.cikadim b{display:block;font-size:17.5px;line-height:34px}.cikadim span{display:block;color:var(--s);font-size:15px;line-height:1.45}.cikadim .szdg{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;margin-top:10px;text-decoration:none;color:var(--m)}
+@media (min-width:900px){#cikIc>*{width:100%;box-sizing:border-box}.cikizgara{grid-template-columns:repeat(6,1fr);max-width:1000px;margin:0 auto}.cikhero,.cikbas,#cikIc .szsek{padding-inline:max(18px,calc(50% - 488px))}}
 @media (prefers-reduced-motion:reduce){.szk *,.szsheet[open]{animation:none!important}}
 </style>
 </head>
@@ -611,6 +618,7 @@ body.ciddi-mod .tesvik{display:none!important}
     <button type="button" class="asecim sozluk" id="acSozluk"><img class="aikon" src="menu/sozluk.webp" alt="" width="72" height="80"><div><b>Porsuk Başkan Sözlük</b><small>Gündemi Başkan açar, sözü sen söylersin.</small></div><i>YENİ</i></button>
     <button type="button" class="asecim danis" id="acDanis"><img class="aikon" id="acDanisResim" src="menu/danis.webp" alt="" width="72" height="80"><div><b>Başkan'a Danış</b><small>Derdini anlat, Başkan raconunu kessin. Fal, hüküm, anket hepsi burada.</small></div><em aria-hidden="true">›</em></button>
     <button type="button" class="asecim oyun" id="acOyunlar"><img class="aikon" src="menu/oyunlar.webp" alt="" width="72" height="80"><div><b>Başkanın Oyunları</b><small>Padel, futbol, basketbol… Başkan sahada, sıra sende.</small></div><em aria-hidden="true">›</em></button>
+    <button type="button" class="asecim cik" id="acCik"><img class="aikon" src="menu/cikartma.webp" alt="" width="72" height="80"><div><b>Başkanın Çıkartmaları</b><small>120 WhatsApp çıkartması. Ücretsiz indir, sohbete at.</small></div><i>YENİ</i></button>
     <button type="button" class="asecim dergi" id="acDergi"><img class="aikon dikon" src="menu/dergi.webp" alt="" width="64" height="72"><div><b>Başkanın Dergisi</b><small>Aylık dergiler burada paylaşılır evlat.</small></div><i>YENİ</i></button>
     <button type="button" class="asecim vatan" id="acVatan"><span class="vatikon" aria-hidden="true">🪪</span><div><b>Kimlik Başvurusu</b><small>7 soru, 1 dakika, ömür boyu racon. Porsuk Başkan kimlik kartını al, paylaş.</small></div><i>YENİ</i></button>
     <button type="button" class="asecim kulup" id="acKulup"><span class="vatikon" aria-hidden="true">🍯</span><div><b>Bal Porsuğu Sevenler Kulübü</b><small>Kulübe katıl, üye numaranı al, şehrini yarışta öne geçir.</small></div><i>YENİ</i></button>
@@ -618,6 +626,7 @@ body.ciddi-mod .tesvik{display:none!important}
     <p class="asosbas">Başkan'ı takip et evlat</p><nav class="asosyal" aria-label="Porsuk Başkan sosyal medya hesapları"><a href="https://www.instagram.com/porsukbaskan/" target="_blank" rel="noopener me" aria-label="Porsuk Başkan Instagram: @porsukbaskan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a><a href="https://www.youtube.com/@porsukbaskan" target="_blank" rel="noopener me" aria-label="Porsuk Başkan YouTube: @porsukbaskan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9v6l5.2-3z" fill="#2a1844"/></svg><span>YouTube</span></a><a href="https://www.tiktok.com/@porsukbaskan" target="_blank" rel="noopener me" aria-label="Porsuk Başkan TikTok: @porsukbaskan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h3c.3 2.2 1.7 3.6 4 3.9v3.1c-1.6 0-3-.5-4-1.2V15a6 6 0 1 1-6-6h.5v3.2H11a2.8 2.8 0 1 0 3 2.8z" fill="currentColor"/></svg><span>TikTok</span></a><a href="https://x.com/porsuk_baskan" target="_blank" rel="noopener me" aria-label="Porsuk Başkan X: @porsuk_baskan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4.6l4 5.6L17.4 4H20l-6.2 7.2L20.5 20h-4.6l-4.4-6-5.2 6H3.7l6.6-7.6z" fill="currentColor"/></svg><span>X</span></a></nav>
  </div>
   <div class="szk" id="acSozlukSayfa" data-gorunum="liste" hidden><section class="szbol szliste" id="szListe" aria-label="Sözlük başlıkları"></section><section class="szbol szkonu" id="szKonu" aria-label="Sözlük konusu"></section></div>
+  <div class="szk" id="acCikSayfa" hidden><section class="szbol" id="cikIc" aria-label="Başkanın Çıkartmaları"></section></div>
   <div class="aic vat" id="acKulupSayfa" hidden><div class="vatic" id="kulupIc" aria-live="polite"></div></div>
   <div class="aic" id="acDergiSayfa" hidden>
     <img class="draf-ikon" src="menu/dergi.webp" alt="" width="108" height="120">
@@ -2539,7 +2548,7 @@ $("kur").onclick = async () => { if (!kurOlayi) return; kurOlayi.prompt(); await
 
 ayarCiz(); sohbetCiz(); goster("danis"); sesDurumu();
 /* Açılış ekranı: her açılışta Kupanı Tasarla ve Başkan'a Danış */
-function acilisAc() { sus(); $("acOyunSayfa").hidden = true; $("acVatSayfa").hidden = true; $("acDergiSayfa").hidden = true; $("acKulupSayfa").hidden = true; $("acSozlukSayfa").hidden = true; $("acilis").querySelector(".aic").hidden = false; const a = $("acilis"); a.classList.remove("cik"); a.hidden = false; a.scrollTop = 0; setTimeout(() => $("acDukkan")?.focus(), 50); }
+function acilisAc() { sus(); $("acOyunSayfa").hidden = true; $("acVatSayfa").hidden = true; $("acDergiSayfa").hidden = true; $("acKulupSayfa").hidden = true; $("acSozlukSayfa").hidden = true; $("acCikSayfa").hidden = true; $("acilis").querySelector(".aic").hidden = false; const a = $("acilis"); a.classList.remove("cik"); a.hidden = false; a.scrollTop = 0; setTimeout(() => $("acDukkan")?.focus(), 50); }
 function acilisKapat(sonra) { const a = $("acilis"); a.classList.add("cik"); setTimeout(() => { a.hidden = true; a.classList.remove("cik"); sonra?.(); }, 260); }
 $("acDukkan").addEventListener("click", () => setTimeout(() => acilisKapat(() => goster("dukkan")), 300));
 function acSayfa(oyun) { $("acOyunSayfa").hidden = !oyun; $("acilis").querySelector(".aic").hidden = oyun; $("acilis").scrollTop = 0; (oyun ? $("acOyunGeri") : $("acOyunlar")).focus(); }
@@ -2547,7 +2556,7 @@ $("acOyunlar").onclick = () => acSayfa(true);
 $("acOyunGeri").onclick = () => acSayfa(false);
 $("acDanis").onclick = () => acilisKapat(() => { goster("danis"); $("dert").focus(); });
 $("acKupa").onclick = () => acilisKapat(() => { goster("dukkan"); const ac = son => { if (sunucuVar() && navigator.onLine !== false) kupaTurSec(); else if (!son) setTimeout(() => ac(true), 1500); else bildir("Kupa tasarlamak için internet gerekli.", 3500); }; ac(false); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("acilis").hidden) { if (!$("okuyucu").hidden) return dergiKapat(); if (!$("acSozlukSayfa").hidden) sozlukKapat(); else if (!$("acKulupSayfa").hidden) kulupKapat(); else if (!$("acDergiSayfa").hidden) dergiRafKapat(); else if (!$("acVatSayfa").hidden) vatKapat(); else if (!$("acOyunSayfa").hidden) acSayfa(false); else $("acDanis").click(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("acilis").hidden) { if (!$("okuyucu").hidden) return dergiKapat(); if (!$("acCikSayfa").hidden) cikKapat(); else if (!$("acSozlukSayfa").hidden) sozlukKapat(); else if (!$("acKulupSayfa").hidden) kulupKapat(); else if (!$("acDergiSayfa").hidden) dergiRafKapat(); else if (!$("acVatSayfa").hidden) vatKapat(); else if (!$("acOyunSayfa").hidden) acSayfa(false); else $("acDanis").click(); } });
 /* ---- Kimlik Başvurusu: 7 soru, karakter kartı, paylaşım ---- */
 const VAT_ILLER = "Adana,Adıyaman,Afyonkarahisar,Ağrı,Aksaray,Amasya,Ankara,Antalya,Ardahan,Artvin,Aydın,Balıkesir,Bartın,Batman,Bayburt,Bilecik,Bingöl,Bitlis,Bolu,Burdur,Bursa,Çanakkale,Çankırı,Çorum,Denizli,Diyarbakır,Düzce,Edirne,Elazığ,Erzincan,Erzurum,Eskişehir,Gaziantep,Giresun,Gümüşhane,Hakkari,Hatay,Iğdır,Isparta,İstanbul,İzmir,Kahramanmaraş,Karabük,Karaman,Kars,Kastamonu,Kayseri,Kilis,Kırıkkale,Kırklareli,Kırşehir,Kocaeli,Konya,Kütahya,Malatya,Manisa,Mardin,Mersin,Muğla,Muş,Nevşehir,Niğde,Ordu,Osmaniye,Rize,Sakarya,Samsun,Şanlıurfa,Siirt,Sinop,Şırnak,Sivas,Tekirdağ,Tokat,Trabzon,Tunceli,Uşak,Van,Yalova,Yozgat,Zonguldak".split(",");
 // Porsuk karakteri -> Başkan'ın modu (poz)
@@ -3332,6 +3341,65 @@ $("okuyucu").addEventListener("keydown", e => {
 addEventListener("resize", () => { if (dergiAcik) { const k = $("oSayfalar"); k.scrollLeft = oSayfa() * k.clientWidth; } });
 { const m = location.search.match(/[?&]dergi=(\w+)/); if (m) { const d = DERGILER.find(x => x.no === m[1]) || DERGILER[0]; setTimeout(() => { dergiRafAc(); dergiAc(d); }, 60); } }
 window.porsukTest = Motor;
+
+/* Başkanın Çıkartmaları: WhatsApp çıkartma paketleri (dosyalar: cikartma/<paket>/01.webp, k/01.webp ve cikartma/<paket>.wastickers) */
+const CIK_PAKET = [{"kod": "gunluk", "ad": "Günlük Haller", "kisa": "Günlük", "dosya": "Gunluk-Haller", "yuz": 1, "v": "a9baba", "soz": ["Hallederiz", "La bizi kim alabilir", "Günaydın evlat", "Gene mi sen?", "Uyandırma beni", "Sen, gel buraya", "Çayı sen koy", "Suçlu bu", "Hesap sende", "Bi düşüneyim", "Kime küssem?", "Şüpheli bu iş", "Pazartesi…", "Yok artık!", "Kaç para?!", "Kim dedi onu?", "Maaş yattı mı?", "Maaş bitti", "Annem arıyor", "Şarjım %1", "Yine mi toplantı?", "Bana ne", "Kısmet", "Ben demiştim", "Koptum", "Güldürme beni", "Oldu bu iş", "Cuma geldi!", "Ballar benden", "Mutlu yıllar"]}, {"kod": "is", "ad": "İş, Para, Hayat", "kisa": "İş ve para", "dosya": "Is-Para-Hayat", "yuz": 1, "v": "d51aac", "soz": ["Mail attım, görmedin mi?", "Patron kim? Ben.", "Mesai bitti", "5 dakika mola", "Paramı ver", "Zam gelmiş", "Param yok", "Zam mı dedin?", "Geç kaldım", "Çay molası", "Evrak eksik", "Okudum, anlamadım", "Benlik değil", "Bugün müydü?", "Maaş yattı!", "Bitti gitti", "Acelesi yok", "Bi fikrim var", "Patron arıyor", "Bu işi sen yap", "Toplantıdayım", "Yarın bakarız", "Güldük, çalışalım", "Kim silmiş?", "Not aldım", "Hesap uymadı", "Ay sonu geldi", "Sıradaki!", "Haberim yok", "Ayın elemanı"]}, {"kod": "ask", "ad": "Aşk ve Arkadaşlık", "kisa": "Aşk", "dosya": "Ask-ve-Arkadaslik", "yuz": 0, "v": "a2cf7d", "soz": ["Seviyorum evlat", "Sana diyorum", "Aklımdasın", "Küstün mü?", "Barışalım mı?", "Çok tatlısın", "Bana mı yazdın?", "Trip atma", "Al, senin", "Kim o?", "Yaz bana", "Niye açmıyorsun?", "Kıskanma", "Gel sarıl", "Kanka!", "Karnım ağrıdı", "Görüldü atmış!", "Yazıyor…", "Özledik", "Engellerim bak", "Özür dilerim", "Sen bilirsin", "Deli misin sen", "Buluşuyoruz!", "Çaya gel", "Dedikodu mu?", "Anlat anlat", "Sen var ya sen", "Merak ettim", "İyi ki varsın"]}, {"kod": "kutlama", "ad": "Kutlama ve Özel Günler", "kisa": "Kutlama", "dosya": "Kutlama", "yuz": 6, "v": "e260f0", "soz": ["İyi ki doğdun", "Doğum günü çocuğu", "Tebrikler!", "İyi geceler", "Günaydın", "Şampiyon!", "Kral benim", "Davetlisin", "Şerefe!", "Kar yağıyor", "Şemsiye yok", "Çok sıcak", "Parti başlasın", "Tatil bitti", "Tatildeyim", "Ne hediye alsam?", "Pasta nerede?", "Geçmiş olsun", "Kolay gelsin", "Hoş geldin", "Afiyet olsun", "Goool!", "İyi bayramlar", "Hafta sonu!", "Pazar bitti", "Helal sana", "Hayırlı olsun", "2027 mi?", "Yeni yılın kutlu olsun", "Hoş geldin 2027"]}];
+const CIK_ADRES = "https://porsukbaskan.com/danis/?cikartma=", CIK = { p: CIK_PAKET[0].kod };
+const cikIos = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), cikAndroid = /Android/.test(navigator.userAgent);
+const CIK_UYG = cikIos ? ["App Store'dan Sticker Maker'ı kur", "https://apps.apple.com/app/id1443326857"] : ["Google Play'den Sticker Maker'ı kur", "https://play.google.com/store/apps/details?id=com.marsvard.stickermakerforwhatsapp"];
+const cikNo = i => String(i + 1).padStart(2, "0"), cikYol = (p, i, k) => `cikartma/${p.kod}/${k ? "k/" : ""}${cikNo(i)}.webp?${p.v}`;
+function cikIndir(blob, ad) { const a = el("a"), u = typeof blob === "string" ? blob : URL.createObjectURL(blob); a.href = u; a.download = ad; document.body.append(a); a.click(); a.remove(); if (typeof blob !== "string") setTimeout(() => URL.revokeObjectURL(u), 60000); }
+const cikPaylasir = f => { try { return !!navigator.canShare?.({ files: [f] }); } catch { return false; } };
+function cikAc(kod) {
+  const p = CIK_PAKET.find(x => x.kod === kod); if (p) CIK.p = p.kod;
+  for (const s of ["acOyunSayfa", "acVatSayfa", "acDergiSayfa", "acKulupSayfa", "acSozlukSayfa"]) $(s).hidden = true;
+  $("acilis").querySelector(".aic").hidden = true; $("acCikSayfa").hidden = false; if (!history.state?.cik) try { history.pushState({ cik: 1 }, "", location.pathname); } catch {}
+  cikCiz(); $("cikIc").scrollTop = 0;
+}
+function cikGizle() { document.querySelectorAll("#acCikSayfa dialog").forEach(d => d.close()); $("acCikSayfa").hidden = true; $("acilis").querySelector(".aic").hidden = false; $("acilis").scrollTop = 0; $("acCik").focus(); }
+function cikKapat() { if (document.querySelector("#acCikSayfa dialog[open]")) return; if (history.state?.cik) history.back(); else cikGizle(); }
+addEventListener("popstate", () => { if (!$("acCikSayfa").hidden && !history.state?.cik) cikGizle(); });
+function cikCiz() {
+  const k = $("cikIc"), p = CIK_PAKET.find(x => x.kod === CIK.p); k.textContent = "";
+  const bar = el("header", "szbar"), ad = el("h1", "szad"); ad.append(el("small", "", "Porsuk Başkan"), "Çıkartmalar");
+  bar.append(szIkon("geri", "Ana menüye dön", cikKapat), ad, szIkon("paylas", "Çıkartmaları paylaş", () => szPaylas("Porsuk Başkan'ın WhatsApp çıkartmaları, hepsi ücretsiz:", CIK_ADRES + p.kod)));
+  const h = el("div", "cikhero"), hy = el("div"); hy.append(el("b", "", `${CIK_PAKET.reduce((t, x) => t + x.soz.length, 0)} çıkartma, hepsi Başkan`), el("p", "", "WhatsApp'ta kullan. Ücretsiz, üyelik yok.")); h.append(hy);
+  const him = el("img"); him.src = cikYol(p, p.yuz); him.alt = ""; him.width = him.height = 150; h.append(him);
+  const sek = el("div", "szsek"); sek.setAttribute("role", "group"); sek.setAttribute("aria-label", "Paketler");
+  for (const x of CIK_PAKET) { const b = szDug("", x.kisa, () => { CIK.p = x.kod; const y = $("cikIc").scrollTop; cikCiz(); $("cikIc").scrollTop = Math.min(y, h.offsetHeight + 1); $("cikIc").querySelector('.szsek [aria-pressed="true"]').focus({ preventScroll: true }); }); b.setAttribute("aria-pressed", x === p); sek.append(b); }
+  const gv = el("div", "szgov"), ust = el("div", "cikbas"); ust.append(el("h2", "", p.ad), el("p", "", `${p.soz.length} çıkartma. Birine dokun, tek başına al.`));
+  const iz = el("div", "cikizgara");
+  p.soz.forEach((s, i) => { const b = szDug("", null, () => cikTek(p, i)), im = el("img"); im.src = cikYol(p, i, 1); im.alt = s; im.loading = i < 9 ? "eager" : "lazy"; im.width = im.height = 240; b.append(im); iz.append(b); });
+  gv.append(ust, iz, el("p", "sznot", "Çıkartmaları arkadaşlarına serbestçe gönderebilirsin. Satmak ya da ürüne basmak yasak evlat."));
+  const dip = el("div", "szdip"); dip.append(szDug("szdg ana", "Paketi WhatsApp'a ekle", () => cikPaket(p)));
+  k.append(bar, h, sek, gv, dip);
+  const a = sek.querySelector('[aria-pressed="true"]'); sek.scrollLeft = a.offsetLeft - (sek.clientWidth - a.offsetWidth) / 2;
+}
+const cikSheet = (b, y) => { const d = szSheet(b, y); $("acCikSayfa").append(d); return d; };
+function cikPaket(p) {
+  const d = cikSheet("WhatsApp'a ekle", `${p.ad}, ${p.soz.length} çıkartma.`), l = el("ol", "cikadim"), ad = `Porsuk-Baskan-${p.dosya}.wastickers`, url = `cikartma/${p.kod}.wastickers?${p.v}`;
+  const adim = (b, y, ...x) => { const li = el("li"), i = el("div"); i.append(el("b", "", b)); if (y) i.append(el("span", "", y)); i.append(...x); li.append(i); l.append(li); };
+  const uy = el("a", "szdg", cikIos ? "App Store'da aç" : "Google Play'de aç"); uy.href = CIK_UYG[1]; uy.target = "_blank"; uy.rel = "noopener";
+  adim("Sticker Maker'ı kur", "Ücretsiz bir uygulama, bir kez kurman yeter. Bizim uygulamamız değil; şifre ya da ödeme isterse verme.", uy);
+  const ind = szDug("szdg ana", "Paketi indir", () => { cikIndir(url, ad); bildir("Paket iniyor ⬇️", 3000); });
+  if (cikIos) {
+    // iPhone'da paket hazırsa doğrudan paylaşım menüsünden Sticker Maker'a verilir; olmazsa Dosyalar'a iner
+    let dosya = null; const ver = szDug("szdg ana", "Paketi gönder", async () => { try { await navigator.share({ files: [dosya] }); } catch (e) { if (e.name !== "AbortError") cikIndir(url, ad); } }); ver.hidden = true;
+    fetch(url).then(r => r.ok ? r.blob() : null).then(b => { if (!b) return; const f = new File([b], ad, { type: "application/octet-stream" }); if (cikPaylasir(f)) { dosya = f; ver.hidden = false; ind.className = "szdg"; l.children[1].querySelector("span").textContent = "“Paketi gönder”e basıp listeden Sticker Maker'ı seç. Listede yoksa indir; paket Dosyalar'daki İndirilenler'e gelir, oradan paylaş."; } }).catch(() => {});
+    adim("Paketi al", "Paket, Dosyalar uygulamasındaki İndirilenler'e gelir. Üstüne basılı tut, Paylaş'tan Sticker Maker'ı seç.", ver, ind);
+  } else adim("Paketi indir", cikAndroid ? "Dosya, İndirilenler klasörüne gelir." : "Telefonunda açarsan paket doğrudan telefona iner.", ind);
+  adim("Sticker Maker ile aç", (cikIos ? "" : "İnen dosyaya dokun, Sticker Maker'ı seç. ") + "Sonra “Add to WhatsApp” ya da “WhatsApp'a ekle” düğmesine bas. Bitti evlat.");
+  d.append(l); const a = el("div", "ikili"); a.append(szDug("szdg", "Kapat", () => d.close())); d.append(a); d.showModal();
+}
+function cikTek(p, i) {
+  const s = p.soz[i], d = cikSheet(s), im = el("img", "cikbuyuk"), ad = `Porsuk-Baskan-${p.kod}-${cikNo(i)}`; im.src = cikYol(p, i); im.alt = s; im.width = im.height = 512; d.append(im);
+  const ipucu = el("p", "cikipucu", "Çıkartma olarak kullanmak için: resmi kaydet, WhatsApp'ta çıkartma simgesine dokun, “Oluştur”u seç ve bu resmi aç.");
+  let png = null; const l = el("div", "liste"), pay = szDug("szdg ana", "Gönder", async () => { try { await navigator.share({ files: [png] }); } catch {} }), kay = szDug("szdg ana", "Resmi kaydet", () => { if (png) { cikIndir(png, ad + ".png"); bildir("Resim iniyor ⬇️"); } else bildir("Resim hazırlanıyor, bir daha dokun."); }); pay.hidden = true;
+  im.decode().then(() => { const c = el("canvas"); c.width = c.height = 512; c.getContext("2d").drawImage(im, 0, 0, 512, 512); c.toBlob(b => { if (!b) return; png = new File([b], ad + ".png", { type: "image/png" }); if (cikPaylasir(png)) { pay.hidden = false; kay.className = "szdg"; if (cikIos) ipucu.textContent = "Çıkartma olarak kullanmak için: “Gönder”e bas, “Görüntüyü Kaydet”i seç. Sonra WhatsApp'ta çıkartma simgesine dokun, “Oluştur”u seç ve bu resmi aç."; } }, "image/png"); }).catch(() => {});
+  l.append(pay, kay, ipucu, szDug("szdg", "Bütün paketi al", () => { d.close(); cikPaket(p); }), szDug("szdg", "Kapat", () => d.close())); d.append(l); d.showModal();
+}
+$("acCik").onclick = () => cikAc();
+{ const m = location.search.match(/[?&]cikartma(?:=(\w+))?/); if (m) setTimeout(() => cikAc(m[1]), 60); }
 })();
 
 </script>
