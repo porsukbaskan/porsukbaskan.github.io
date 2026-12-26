@@ -5,3 +5,4 @@ Disallow: /android/
 Disallow: /ios/
 
 Sitemap: https://porsukbaskan.com/sitemap.xml
+Sitemap: https://porsukbaskan.com/sozluk/sitemap.xml

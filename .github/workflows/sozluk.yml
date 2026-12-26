@@ -1,0 +1,32 @@
+name: Sözlük sayfaları
+on:
+  schedule:
+    - cron: '17 * * * *'
+  push:
+    branches: [main]
+    paths: ['araclar/sozluk_uret.py', '.github/workflows/sozluk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: sozluk
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Başlık sayfalarını üret
+        run: python3 araclar/sozluk_uret.py
+      - name: Değişiklik varsa yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A sozluk
+          if git diff --cached --quiet; then echo "Yeni bir şey yok."; exit 0; fi
+          git config user.name "Porsuk Başkan Sözlük"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Sözlük sayfaları güncellendi"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Yayın isteği kabul edilmedi; dal yayını kendisi başlatır."
