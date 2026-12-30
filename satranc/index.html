@@ -185,6 +185,8 @@ body.s-karakter .tas .yuz{display:block}
 .tas .yuz{display:none;width:100%;height:100%;border-radius:50%;object-fit:cover}
 .tas .rz{display:none}
 body.s-karakter .tas .rz{display:flex;position:absolute;right:-9%;bottom:-9%;width:44%;height:44%;border-radius:50%;background:var(--renk);color:#fff;align-items:center;justify-content:center;font-size:clamp(9px,2.6vw,15px);line-height:1;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",sans-serif}
+/* dokunulan taşı bulurken taşın boyalı yeri de sayılır */
+#tahta.olc .tas svg *{pointer-events:visiblePainted}#tahta.olc .tas .yuz{pointer-events:auto}
 /* 3B görünüm */
 body.g-3b .tahtakap{perspective:900px;perspective-origin:50% 20%;padding:7px 7px 16px}
 body.g-3b #tahta{transform:rotateX(32deg) scale(.94);transform-origin:50% 60%;transform-style:preserve-3d;overflow:visible;box-shadow:0 30px 30px -10px #0009}
@@ -1039,7 +1041,7 @@ function ciz() {
   for (let i = 0; i < 64; i++) {
     const k = KARELER[i]; k.innerHTML = "";
     k.classList.toggle("son", !!son && (i === son.f || i === son.t));
-    k.classList.toggle("sec", i === secili); k.classList.toggle("ipucu", !!ipucu && (i === ipucu.f || i === ipucu.t)); k.classList.toggle("sah", i === sahK);
+    k.classList.toggle("sec", i === secili || i === bekSec); k.classList.toggle("ipucu", !!ipucu && (i === ipucu.f || i === ipucu.t)); k.classList.toggle("sah", i === sahK);
     const v = tersMi() ? 63 - i : i;
     if (AYAR.koord && sut(v) === 0) k.insertAdjacentHTML("beforeend", `<span class="ko s">${8 - sat(i)}</span>`);
     if (AYAR.koord && sat(v) === 7) k.insertAdjacentHTML("beforeend", `<span class="ko h">${"abcdefgh"[sut(i)]}</span>`);
@@ -1126,10 +1128,37 @@ function rakipSoyle(t, sure = 5000) { rakipBalon = t; oyuncuCiz(gorunenDurum());
 
 /* ---------- Dokunma ve sürükle-bırak ---------- */
 let surukle = null;
-function kareBul(x, y) { const e = document.elementFromPoint(x, y); const k = e && e.closest && e.closest(".kare"); return k ? +k.dataset.i : -1; }
-$("tahta").addEventListener("pointerdown", e => {
+// 3B'de tahta ile kareler aynı düzlemde: elementFromPoint kareyi değil tahtayı verebiliyor, bu yüzden noktadaki bütün öğelere bakılır
+function kareBul(x, y) { for (const e of document.elementsFromPoint(x, y)) { const k = e.closest(".kare"); if (k) return +k.dataset.i; } return -1; }
+// Taşın başı arkadaki kareye taşar (3B'de çok): parmağın altındaki kare değil, görünen taş esas alınır
+function tasBul(x, y) { const t = $("tahta"); t.classList.add("olc"); const e = document.elementsFromPoint(x, y).find(e => e.closest(".tas")); t.classList.remove("olc"); const k = e && e.closest(".kare"); return k ? +k.dataset.i : -1; }
+function dokunulan(x, y, benim) {
+  const i = kareBul(x, y), v = tasBul(x, y), git_ = j => secili >= 0 && hedefler.some(m => m.t === j), bizim = j => j >= 0 && renkOf(D.b[j]) === benim;
+  if (git_(i) && (v < 0 || v === i || v === secili || !bizim(v))) return i;
+  if (git_(i)) { const r = KARELER[i].getBoundingClientRect(); return y > r.top + r.height*.65 ? v : i; }
+  if (bizim(v) || git_(v)) return v;
+  if (secili >= 0 || bizim(i)) return i;
+  const g = $("tahta").offsetWidth/8*.24;   // hiçbir taşa denk gelmediyse çok yakındaki kendi taşı
+  for (const [a, b] of [[0, 1], [0, -1], [1, 0], [-1, 0], [.7, .7], [-.7, .7], [.7, -.7], [-.7, -.7]]) { const n = tasBul(x + a*g, y + b*g); if (bizim(n)) return n; }
+  return i;
+}
+// Rakip düşünürken dokunulan taş, sıra gelince seçili olur
+let bekSec = -1, bekSayac = 0;
+function bekleSec(i) {
+  clearInterval(bekSayac); bekSec = i === bekSec ? -1 : i; ciz(); if (bekSec < 0) return; sesCal("sec"); const no = OYUN.no;
+  bekSayac = setInterval(() => {
+    const dur = () => { clearInterval(bekSayac); bekSec = -1; };
+    if (!OYUN || OYUN.no !== no || bitti) return dur(); if (GOSTER !== null) { dur(); return ciz(); }
+    if (renkOf(D.b[bekSec]) !== OYUN.takim) { dur(); return ciz(); }
+    if (!insanSirasi() || dusunuyor || bekleyenTerfi) return;
+    const j = bekSec; dur(); if (secili < 0) { secili = j; hedefler = yasal(D).filter(m => m.f === j); } ciz();
+  }, 100);
+}
+document.querySelector(".tahtakap").addEventListener("pointerdown", e => {
   if (GOSTER !== null) { git(SANLAR.length); return; }
-  const i = kareBul(e.clientX, e.clientY); if (i < 0 || !insanSirasi() || dusunuyor || bekleyenTerfi) return;
+  if (OYUN && !bitti && !bekleyenTerfi && ["bil", "ajan", "insan"].includes(OYUN.tur) && (D.s !== OYUN.takim || dusunuyor)) { const j = dokunulan(e.clientX, e.clientY, OYUN.takim); if (j >= 0 && renkOf(D.b[j]) === OYUN.takim) bekleSec(j); return; }
+  if (!insanSirasi() || dusunuyor || bekleyenTerfi) return;
+  const i = dokunulan(e.clientX, e.clientY, D.s); if (i < 0) return;
   const hm = hedefler.filter(m => m.t === i);
   if (secili >= 0 && hm.length) { hamleSec(hm); return; }
   if (renkOf(D.b[i]) === D.s) {
