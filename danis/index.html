@@ -190,6 +190,8 @@ nav button[aria-current="page"] svg{width:44px;padding:2px 10px}
 .kturyuz{display:grid;place-items:center;flex:none;width:58px;height:84px}.kturb .kturyuz img{width:62px;height:62px;filter:drop-shadow(0 2px 3px #0003)}
 .kkonuk .renkb{width:66px}.kkonuk .renkb i{width:54px;height:54px;border-radius:14px;background:#f4ece4 center/contain no-repeat;background-image:var(--g);box-shadow:inset 0 0 0 1px #0001}
 #kupaKonuk .renkb[hidden]{display:none}
+/* Kupa resminin üst ve alt boşluğu kırpılır, kupa kaydırmadan görünsün */
+#kupaPerde img#kupaOn{aspect-ratio:1200/880;object-fit:cover;object-position:50% 54%}
 .kkonuk .renkb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:66px}
 .krenk .renkb[disabled]{opacity:.35;pointer-events:none}
 .kkonuk .renkb.yilbasi i{background-color:#fde8e4;box-shadow:inset 0 0 0 2px #c0392b}.kkonuk .renkb.yilbasi span{color:#c0392b;font-weight:800}
@@ -2072,10 +2074,11 @@ function kupaModu(mod) {
   $("kupaRenkSatir").hidden = konuk || fotolu; $("kupaKonukSatir").hidden = !konuk; $("kupaFotoSatir").hidden = !fotolu;
   if (!fotolu) fotoAyarla(null);
   $("kupaBaslik").textContent = konuk ? "🐾 Konuk kupanı tasarla" : fotolu ? "📷 Kendi görselinle kupa" : "☕ Kupanı tasarla";
-  $("kupaNot").innerHTML = fotolu ? "Görselini ekle; kupanın iki yüzüne de basılsın. İstersen altına sözünü yaz ve <b>Shopier'e gönder</b>. Gönderince kupan Shopier'de hemen satışa çıkar, anında alabilirsin. Porselen kupa." : konuk ? "Konuğunu seç; kupaya hazır sözü gelir, istersen değiştir. Sonra <b>Shopier'e gönder</b>. Gönderince kupan Shopier'de hemen satışa çıkar, anında alabilirsin. Porselen kupa." : "Sözünü yaz (ya da boş bırak), bornoz rengini seç ve <b>Shopier'e gönder</b>. Gönderince kupan Shopier'de hemen satışa çıkar, anında alabilirsin. Porselen kupa, istediğin kadar tasarla.";
+  $("kupaNot").innerHTML = fotolu ? "Görselini ekle; kupanın iki yüzüne de basılsın. İstersen altına sözünü yaz ve <b>Shopier'e gönder</b>. Gönderince kupan Shopier'de hemen satışa çıkar, anında alabilirsin. Porselen kupa." : konuk ? "Konuğunu seç, sözü hazır gelir; istersen değiştir. <b>Shopier'e gönder</b>ince porselen kupan hemen satışa çıkar." : "Sözünü yaz (ya da boş bırak), bornoz rengini seç ve <b>Shopier'e gönder</b>. Gönderince kupan Shopier'de hemen satışa çıkar, anında alabilirsin. Porselen kupa, istediğin kadar tasarla.";
   const secili = konuk ? KONUKLAR[0][1] : "Mor"; KUPA.renk = secili; KUPA.poz = "klasik";
   $("kupaPozSatir").hidden = konuk || fotolu; $("kupaPoz").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.poz === "klasik")); $("kupaPoz").scrollLeft = 0;
   $(konuk ? "kupaKonuk" : "kupaRenk").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", konuk ? i === 0 : b.title === "Mor"));
+  $("kupaYaz").rows = konuk ? 2 : 3;
   if (konuk) { $("kupaKonuk").scrollLeft = 0; konukSor(); }
 }
 function fotoAyarla(foto) {
