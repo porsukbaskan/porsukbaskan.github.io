@@ -189,7 +189,7 @@ nav button[aria-current="page"] svg{width:44px;padding:2px 10px}
 .kturb img{height:84px;width:52px;object-fit:contain;flex:none}.kturb b{display:block;font:400 17px/1.2 "Alfa Slab One",serif}.kturb small{display:block;margin-top:3px;font-size:12.5px;opacity:.85}
 .kturyuz{display:grid;place-items:center;flex:none;width:58px;height:84px}.kturb .kturyuz img{width:62px;height:62px;filter:drop-shadow(0 2px 3px #0003)}
 .kkonuk .renkb{width:66px}.kkonuk .renkb i{width:54px;height:54px;border-radius:14px;background:#f4ece4 center/contain no-repeat;background-image:var(--g);box-shadow:inset 0 0 0 1px #0001}
-#kupaKonuk{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);justify-content:start}#kupaKonuk .renkb[hidden]{display:none}
+#kupaKonuk .renkb[hidden]{display:none}
 .kkonuk .renkb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:66px}
 .krenk .renkb[disabled]{opacity:.35;pointer-events:none}
 .kkonuk .renkb.yilbasi i{background-color:#fde8e4;box-shadow:inset 0 0 0 2px #c0392b}.kkonuk .renkb.yilbasi span{color:#c0392b;font-weight:800}
@@ -1899,20 +1899,20 @@ const KONUKLAR = [...YILBASI,
   ["salyangoz", "Salyangoz", "Kargo yolda,\nacele etme.", "#1f7a7a"],
   ["orumcek", "Örümcek", "Ağım var,\ninternetim yok.", "#4a4a5a"],
   ["karinca", "Karınca", "Yazın çalıştım,\nkışın kira geldi.", "#b07800"],
-  ["van-kedisi", "Van Kedisi", "İki gözüm,\niki ayrı görüş.", "#7d4fb3"],
-  ["marti", "Martı", "Simit gördüm,\ndayanamadım.", "#1f3a6b"],
-  ["ankara-kecisi", "Ankara Keçisi", "Evrak eksik.\nYarın gel.", "#8b6b3d"],
-  ["ari", "Arı", "O bal benim,\nBaşkan.", "#b07800"],
-  ["kaplan", "Kaplan", "Çizgilerim var,\nçizgimi bilirim.", "#d35400"],
-  ["leopar", "Leopar", "Zabıta görevi,\nkaçmak yok.", "#1f2f5c"],
-  ["zurafa", "Zürafa", "Ben olayın\nüstündeyim.", "#b5651d"],
-  ["zebra", "Zebra", "Her şey siyah beyaz\ndeğildir evlat.", "#a8790a"],
-  ["su-aygiri", "Su Aygırı", "Önce bir\nmola verelim.", "#2e5fa8"],
-  ["gergedan", "Gergedan", "Ben dalarım,\nsonra düşünürüm.", "#c0392b"],
-  ["kobra", "Kobra", "Zehrim boldur,\nbir kepçe daha doldur.", "#6b6b1f"],
-  ["goril", "Goril", "Az konuşurum,\nçok kaldırırım.", "#4a4a4a"],
-  ["rakun", "Rakun", "Çöp değil,\nfırsat.", "#3c3c4a"],
-  ["tavsan", "Tavşan", "Hızlıyım ama\nönce havuç.", "#2e5fa8"]
+  ["van-kedisi-2", "Van Kedisi", "İki gözüm,\niki ayrı görüş.", "#7d4fb3"],
+  ["marti-2", "Martı", "Simit gördüm,\ndayanamadım.", "#1f3a6b"],
+  ["ankara-kecisi-2", "Ankara Keçisi", "Evrak eksik.\nYarın gel.", "#8b6b3d"],
+  ["ari-2", "Arı", "O bal benim,\nBaşkan.", "#b07800"],
+  ["kaplan-2", "Kaplan", "Çizgilerim var,\nçizgimi bilirim.", "#d35400"],
+  ["leopar-2", "Leopar", "Zabıta görevi,\nkaçmak yok.", "#1f2f5c"],
+  ["zurafa-2", "Zürafa", "Ben olayın\nüstündeyim.", "#b5651d"],
+  ["zebra-2", "Zebra", "Her şey siyah beyaz\ndeğildir evlat.", "#a8790a"],
+  ["su-aygiri-2", "Su Aygırı", "Önce bir\nmola verelim.", "#2e5fa8"],
+  ["gergedan-2", "Gergedan", "Ben dalarım,\nsonra düşünürüm.", "#c0392b"],
+  ["kobra-2", "Kobra", "Zehrim boldur,\nbir kepçe daha doldur.", "#6b6b1f"],
+  ["goril-2", "Goril", "Az konuşurum,\nçok kaldırırım.", "#4a4a4a"],
+  ["rakun-2", "Rakun", "Çöp değil,\nfırsat.", "#3c3c4a"],
+  ["tavsan-2", "Tavşan", "Hızlıyım ama\nönce havuç.", "#2e5fa8"]
 ];
 // 2 Ocak 2027'de eklenen konuklar: sunucu adı tanıyana kadar listede gizli durur (yoksa Shopier'de Başkan kupası diye açılır)
 const YENI_KONUK = new Set(["Dağ Keçisi", "Karga", "Kirpi", "Deve", "İnek", "Koyun", "Boğa", "At", "Ördek", "Kaz", "Hindi", "Tavuk", "Güvercin", "Leylek", "Flamingo", "Papağan", "Kartal", "Sincap", "Köstebek", "Yarasa", "Geyik", "Ceylan", "Lama", "Tembel Hayvan", "Kanguru", "Devekuşu", "Bukalemun", "Ahtapot", "Köpekbalığı", "Yunus", "Yengeç", "Kurbağa", "Salyangoz", "Örümcek", "Karınca"]);
@@ -2175,6 +2175,8 @@ for (const [kimlik, ad, soz] of KONUKLAR) {
 $("konukSayi").textContent = YILBASI.length ? `(${KONUKLAR.length - YILBASI.length} konuk + 🎄 ${YILBASI.length} yılbaşı)` : `(${KONUKLAR.length} konuk)`;
 if (YILBASI.length) $("kturKonukNot").textContent = "🎄 Sınırlı Yılbaşı Serisi geldi! Son gün 31 Aralık!";
 konukTazele(oku("konukAdlari", []));
+// Farede tekerlek tek satırlık listeyi yana kaydırır (telefonda parmakla kayar)
+$("kupaKonuk").addEventListener("wheel", e => { const k = $("kupaKonuk"); if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return; const o = k.scrollLeft; k.scrollLeft += e.deltaY; if (k.scrollLeft !== o) e.preventDefault(); }, { passive: false });
 $("kturBaskanImg").src = $("karakter").src;
 KONUKLAR.slice(YILBASI.length ? 5 : 1, YILBASI.length ? 6 : 2).forEach(([kimlik]) => { const i = el("img"); i.src = `konuklar/${kimlik}-k.webp`; i.alt = ""; $("kturKonukYuz").append(i); });
 $("kturBaskan").onclick = () => { $("kupaTurPerde").hidden = true; kupaAc("", "baskan"); };
